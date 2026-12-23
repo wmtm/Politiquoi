@@ -1159,3 +1159,188 @@
   publie_le: '2026-12-13'
   consulte_le: 2026-12-23
   lecture: original
+- id: t-rn-referendum
+  titre: "Plus de cent constitutionnalistes critiquent le référendum pour changer la Constitution tel que proposé par Marine Le Pen"
+  editeur: "franceinfo"
+  type: presse
+  url: https://www.franceinfo.fr/politique/marine-le-pen/plus-de-cent-constitutionnalistes-critiquent-le-referendum-pour-changer-la-constitution-tel-que-propose-par-marine-le-pen_8278388.html
+  publie_le: '2026-11-11'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: t-rn-mayotte
+  titre: "Marine Le Pen mise tout sur l'immigration à Mayotte"
+  editeur: "franceinfo"
+  type: presse
+  url: https://www.franceinfo.fr/elections/marine-le-pen-mise-tout-sur-l-immigration-a-mayotte_8328819.html
+  publie_le: '2026-12-14'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: t-rn-regle-or
+  titre: "Budget: comment fonctionnerait la \"règle d'or\" que Marine Le Pen veut faire adopter par référendum"
+  editeur: "LCP"
+  type: presse
+  url: https://lcp.fr/actualites/budget-comment-fonctionnerait-la-regle-d-or-que-marine-le-pen-veut-faire-adopter-par
+  publie_le: '2026-10-02'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: t-rn-logement
+  titre: "VIDEO. Marine Le Pen, candidate du RN à la présidentielle, détaille une série de propositions sur le logement, qui sera l'\"un des grands chantiers\" de son quinquennat si elle est élue"
+  editeur: "franceinfo"
+  type: presse
+  url: https://www.franceinfo.fr/politique/marine-le-pen/video-marine-le-pen-candidate-du-rn-a-la-presidentielle-2027-detaille-une-serie-de-propositions-sur-le-logement-qui-sera-un-des-grands-chantiers-de-son-quinquennat-si-elle-est-elue_8190839.html
+  publie_le: '2026-09-13'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: t-ordre
+  titre: "Violences du 17 octobre: qui propose quoi sur le maintien de l'ordre?"
+  editeur: "LCP"
+  type: presse
+  url: https://lcp.fr/actualites/violences-du-17-octobre-qui-propose-quoi-sur-le-maintien-de-l-ordre-444073
+  publie_le: '2026-10-19'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: t-rn-livret-securite
+  titre: "La sécurité (livret du programme de Marine Le Pen)"
+  editeur: "Rassemblement national"
+  type: parti
+  url: https://rassemblementnational.fr/documents/projet/projet-la-securite.pdf
+  publie_le: '2022-02-08'
+  consulte_le: 2026-12-23
+  lecture: original
+  limites: Livret publié en 2022, cité par LCP en octobre 2026 comme celui du programme.
+- id: t-lr-constitution
+  titre: "Présidentielle 2027 : Bruno Retailleau veut « renverser la table » avec une profonde réforme constitutionnelle"
+  editeur: "Public Sénat"
+  type: presse
+  url: https://www.publicsenat.fr/actualites/politique/presidentielle-2027-bruno-retailleau-veut-renverser-la-table-avec-une-profonde-reforme-constitutionnelle
+  publie_le: '2026-09-03'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: t-lr-referendum
+  titre: "Référendum sur l’immigration, primauté du droit national : le projet de Bruno Retailleau est-il faisable ?"
+  editeur: "Public Sénat"
+  type: presse
+  url: https://www.publicsenat.fr/actualites/politique/referendum-sur-limmigration-primaute-du-droit-national-le-projet-de-bruno-retailleau-est-il-faisable
+  publie_le: '2026-02-13'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: t-hor-immigration
+  titre: "Édouard Philippe veut \"diviser par deux\" l'immigration légale et propose un moratoire sur le regroupement familial"
+  editeur: "LCP"
+  type: presse
+  url: https://lcp.fr/actualites/edouard-philippe-veut-diviser-par-deux-l-immigration-legale-et-propose-un-moratoire-sur
+  publie_le: '2026-10-09'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: t-hor-programme
+  titre: "Présidentielle 2027: Édouard Philippe promet \"des réformes radicales\" pour relancer sa campagne, loin des discussions sur la primaire"
+  editeur: "LCP"
+  type: presse
+  url: https://lcp.fr/actualites/presidentielle-2027-edouard-philippe-promet-des-reformes-radicales-pour-relancer-sa
+  publie_le: '2026-11-18'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: t-hor-votations
+  titre: "Présidentielle 2027: Edouard Philippe veut des \"votations annuelles\" pour consulter les Français"
+  editeur: "LCP"
+  type: presse
+  url: https://lcp.fr/actualites/presidentielle-2027-edouard-philippe-veut-des-votations-annuelles-pour-consulter-les
+  publie_le: '2026-12-11'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: t-att-meeting
+  titre: "« Un an pour convaincre » : pour son premier grand meeting, Gabriel Attal mise sur « l’espoir » et joue sa différence avec Edouard Philippe"
+  editeur: "Public Sénat"
+  type: presse
+  url: https://www.publicsenat.fr/actualites/politique/un-an-pour-convaincre-pour-son-premier-grand-meeting-gabriel-attal-mise-sur-lespoir-et-joue-sa-difference-avec-edouard-philippe
+  publie_le: '2026-05-30'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: t-att-republique
+  titre: "à Arras, Gabriel Attal prône \"une nouvelle République\" en vue de l'élection présidentielle de 2027"
+  editeur: "LCP"
+  type: presse
+  url: https://lcp.fr/actualites/a-arras-gabriel-attal-prone-une-nouvelle-republique-en-vue-de-l-election-presidentielle
+  publie_le: '2025-09-21'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: t-att-europe
+  titre: "Gabriel Attal veut construire « les Etats-Unis d’Europe », proposition choc pour « relancer l’idéal européen »"
+  editeur: "Public Sénat"
+  type: presse
+  url: https://www.publicsenat.fr/actualites/politique/gabriel-attal-veut-construire-les-etats-unis-deurope-proposition-choc-pour-relancer-lideal-europeen
+  publie_le: '2026-09-17'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: t-dette-candidats
+  titre: "Que proposent les candidats à la présidentielle pour réduire la dette publique ?"
+  editeur: "franceinfo"
+  type: presse
+  url: https://www.franceinfo.fr/economie/crise/crise-de-la-dette/que-proposent-les-candidats-a-la-presidentielle-pour-reduire-la-dette-publique_8215481.html
+  publie_le: '2026-09-29'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: t-debat-lci
+  titre: "Logement, associations, jeunesse...: ce qu'il faut retenir du débat présidentiel sur LCI"
+  editeur: "LCP"
+  type: presse
+  url: https://lcp.fr/actualites/logement-associations-jeunesse-ce-qu-il-faut-retenir-du-debat-presidentiel-sur-lci
+  publie_le: '2026-11-17'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: t-debat-restos
+  titre: "Présidentielle 2027 : pauvreté, pouvoir d’achat, logement… Le Pen, Melenchon, Glucksmann,  Retailleau, Attal  confrontent leurs visions de la solidarité aux Restos du Cœur"
+  editeur: "Public Sénat"
+  type: presse
+  url: https://www.publicsenat.fr/actualites/politique/presidentielle-2027-pauvrete-pouvoir-dachat-logement-le-pen-melenchon-glucksmann-retailleau-attal-confrontent-leurs-visions-de-la-solidarite-aux-restos
+  publie_le: '2026-11-17'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: t-lfi-budget
+  titre: "Présidentielle 2027 : Jean-Luc Mélenchon table sur 106 milliards de recettes supplémentaires et 82 milliards de dépenses nouvelles pour 2027"
+  editeur: "Public Sénat"
+  type: presse
+  url: https://www.publicsenat.fr/actualites/politique/presidentielle-2027-jean-luc-melenchon-table-sur-106-milliards-de-recettes-supplementaires-et-82-milliards-de-depenses-nouvelles-pour-2027
+  publie_le: '2026-10-14'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: t-gluck-proportionnelle
+  titre: "Présidentielle 2027: Raphaël Glucksmann promet la proportionnelle avant de dissoudre l’Assemblée"
+  editeur: "LCP"
+  type: presse
+  url: https://lcp.fr/actualites/presidentielle-2027-raphael-glucksmann-promet-la-proportionnelle-avant-de-dissoudre-l
+  publie_le: '2026-12-07'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: t-gluck-ecologie
+  titre: "Présidentielle 2027 : Raphaël Glucksmann met 200 milliards sur la table et invite le Sénat à voter en faveur d’une future « République écologique »"
+  editeur: "Public Sénat"
+  type: presse
+  url: https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique
+  publie_le: '2026-11-09'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: t-mod-proportionnelle
+  titre: "Proportionnelle aux élections législatives : qu'en pensent les différents partis politiques ?"
+  editeur: "franceinfo"
+  type: presse
+  url: https://www.franceinfo.fr/politique/proportionnelle-aux-elections-legislatives-qu-en-pensent-les-differents-partis-politiques_7271859.html
+  publie_le: '2025-05-26'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: t-mod-bayrou
+  titre: "François Bayrou : « Je dis aux jeunes que c'est contre eux que le piège est dressé, le piège de la dette, de l'extrémisme et de la haine entre Français. »"
+  editeur: "Mouvement démocrate"
+  type: parti
+  url: https://www.mouvementdemocrate.fr/actualites/francois-bayrou-je-dis-aux-jeunes-que-cest-contre-eux-que-le-piege-est-dresse-le-piege
+  publie_le: '2026-06-18'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: t-mod-bayrou-tv
+  titre: "\"La France est le pays du monde qui a le plus d'impôts, et on ne peut pas dire que l'on se porte mieux\", déclare François Bayrou, ancien Premier ministre et président du MoDem"
+  editeur: "franceinfo"
+  type: presse
+  url: https://www.franceinfo.fr/politique/la-france-est-le-pays-du-monde-qui-a-le-plus-d-impots-et-on-ne-peut-pas-dire-que-l-on-se-porte-mieux-la-question-c-est-la-reorganisation-complete-de-notre-action-publique-declare-francois-bayrou-ancien-premier-ministre-et-president-du-modem_8073506.html
+  publie_le: '2026-06-22'
+  consulte_le: 2026-12-23
+  lecture: original
