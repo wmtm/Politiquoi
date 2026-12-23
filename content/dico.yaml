@@ -12,3 +12,53 @@
 - { id: majorite, mot: Majorité absolue, def: "Plus de la moitié des sièges. Avec 577 députés, c'est 289. Les sièges vacants ne comptent pas, donc le seuil peut baisser un peu.", exemple: "Beaucoup de textes passent avec moins : il suffit d'avoir plus de voix pour que contre parmi les votants.", theme: institutions }
 - { id: cavalier, mot: Cavalier législatif, def: "Une mesure glissée dans une loi qui parle d'autre chose. Le Conseil constitutionnel peut la retirer.", exemple: "C'est ce qui est arrivé en mai 2026 à la suppression des ZFE.", theme: institutions }
 - { id: zfe, mot: ZFE, def: "Zone à faibles émissions. Un périmètre, souvent une grande ville, où les véhicules les plus polluants ne peuvent pas circuler librement.", exemple: "La vignette Crit'Air sert à savoir quels véhicules sont concernés.", theme: climat-energie }
+- id: inflation
+  mot: Inflation
+  def: Une hausse générale et durable des prix. Pas seulement celle du café.
+  exemple: Si presque tout augmente mois après mois, c'est de l'inflation. Si seules les tomates montent, non.
+  theme: economie
+- id: pouvoir
+  mot: Pouvoir d'achat
+  def: Tout ce que ton revenu permet vraiment d'acheter.
+  exemple: "Tu gagnes plus, mais tout coûte encore plus cher : ton pouvoir d'achat baisse."
+  theme: economie
+- id: smic
+  mot: SMIC
+  def: Le salaire minimum légal pour une heure de travail.
+  exemple: 12,51 € brut depuis le 1er décembre 2026.
+  theme: economie
+- id: brut
+  mot: Brut et net
+  def: "Brut : avant les cotisations. Net : ce qui arrive sur ton compte, avant ou après l'impôt selon la ligne que tu lis."
+  exemple: Deux personnes au même salaire brut peuvent recevoir un net différent.
+  theme: economie
+- id: cout
+  mot: Coût du travail
+  def: "Tout ce que paie l'employeur : le salaire brut, plus ses propres cotisations."
+  exemple: Un salaire peut rester le même pendant que son coût change.
+  theme: economie
+- id: prime
+  mot: Prime d'activité
+  def: Une aide versée à des personnes qui travaillent avec des revenus modestes.
+  exemple: Elle dépend du salaire et du foyer. Elle peut donc baisser quand le salaire monte.
+  theme: economie
+- id: median
+  mot: Salaire médian
+  def: La moitié des salariés gagne plus, l'autre moitié gagne moins.
+  exemple: Un très gros salaire fait grimper la moyenne, presque pas la médiane.
+  theme: economie
+- id: art49
+  mot: "49.3"
+  def: Un article de la Constitution. Le gouvernement fait passer un texte sans vote des députés sur ce texte, sauf s'ils le renversent.
+  exemple: Il a servi pour le budget 2027.
+  theme: institutions
+- id: censure
+  mot: Motion de censure
+  def: Un vote des députés pour faire tomber le gouvernement.
+  exemple: Il faut la majorité absolue. Ne pas voter revient à ne pas la soutenir.
+  theme: institutions
+- id: veto
+  mot: Veto
+  def: Le droit de bloquer une décision, même si les autres sont d'accord.
+  exemple: "Dans un groupe d'amis : celui qui peut dire non au resto choisi par tous."
+  theme: institutions

@@ -25,3 +25,9 @@ export const themes = readdirSync(join(racine, 'themes')).filter((f) => f.endsWi
 export type Theme = (typeof themes)[number];
 export type Position = Theme['positions'][number];
 export type SourceT = (typeof sources)[number];
+export const lecon = lire('lecon.yaml', S.Lecon);
+export const debat = lire('debat-smic.yaml', S.Debat);
+export const profils = lire('profils.yaml', S.Profils);
+export const calendrier = lire('dates.yaml', S.Dates);
+export const declics = lire('declics.yaml', S.Declics);
+export const vraiFaux = lire('vrai-faux.yaml', S.VraiFaux);

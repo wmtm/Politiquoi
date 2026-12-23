@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import Dessin from '../../components/Dessin.astro';
+import { debat } from '../../lib/contenu.ts';
+import { dateFr, l } from '../../lib/liens.ts';
+import { MARQUE } from '../../lib/marque.ts';
+const carte = {
+  intro: 'Le SMIC est le salaire minimum. Il a monté de 1,6 % le 1er décembre 2026.',
+  pour: 'Ça augmente directement la paie de personnes qui gagnent peu.',
+  contre: 'Une heure de travail plus chère peut freiner des embauches. Les études donnent des résultats variables.',
+  oublie: 'Les écarts avec les salaires juste au-dessus se resserrent.',
+  question: 'Pour toi, un salaire juste, ça se décide comment ?',
+};
+const verifie = `Vérifié le ${dateFr(debat.maj)}. Brouillon non relu.`;
+---
+<Base titre="La question de l'apéro" description="Une carte à partager : un argument de chaque côté, ce qu'on oublie souvent et une question." univers="questionne">
+  <div class="page"><div class="large">
+    <a class="retour" href="../">‹ Je me questionne</a>
+    <h1 class="sr">La question de l'apéro</h1>
+    <article class="carte-partage f-jaune" id="carte"><Dessin nom="apero" /><div class="f-papier">
+      <p><strong>☕ La question de l'apéro</strong></p>
+      <h2>{debat.titre}</h2>
+      <p>{carte.intro}</p>
+      <p><strong>Pour :</strong> {carte.pour}</p>
+      <p><strong>Contre :</strong> {carte.contre}</p>
+      <p><strong>Souvent oublié :</strong> {carte.oublie}</p>
+      <p class="gros-texte">{carte.question}</p>
+      <p class="petit doux">{verifie} Les sources sont dans le débat complet.</p>
+      <p class="marque">{MARQUE.debut} <b>{MARQUE.fin}</b></p>
+    </div></article>
+    <p class="rang" style="justify-content:center;margin-top:22px"><button type="button" class="bouton" id="copier">Copier le texte</button><button type="button" class="bouton clair" id="imprimer">Imprimer</button><a class="bouton clair" href={l('questionne/smic/')}>Voir le débat complet</a></p>
+    <label class="sr" for="texte">Texte à copier</label><textarea id="texte" rows="12" readonly hidden></textarea>
+  </div></div>
+</Base>
+<script>
+  const texte = () => `${document.querySelector<HTMLElement>('#carte > div')!.innerText}\n\n${location.href}`;
+  document.getElementById('imprimer')!.addEventListener('click', () => print());
+  document.getElementById('copier')!.addEventListener('click', async () => {
+    const z = document.getElementById('dit')!, champ = document.getElementById('texte') as HTMLTextAreaElement;
+    try { await navigator.clipboard.writeText(texte()); z.textContent = 'Copié, nuance comprise.'; setTimeout(() => { z.textContent = ''; }, 2600); }
+    catch { champ.value = texte(); champ.hidden = false; champ.select(); }
+  });
+</script>
+<style>
+  .marque { font: 800 21px/1 var(--titre); letter-spacing: -0.05em; } .marque b { color: var(--violet); } h2 { font-size: 34px; margin: 0; } textarea { width: 100%; max-width: 470px; display: block; margin: 18px auto 0; padding: 12px; border: var(--bord); border-radius: 12px; }
+</style>

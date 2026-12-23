@@ -1,0 +1,56 @@
+---
+// Les cinq pages d'entrée. Elles ne listent que ce qui existe, puis disent ce qui est en préparation.
+import Base from '../layouts/Base.astro';
+import Dessin from '../components/Dessin.astro';
+import { PORTES, type PorteId } from '../lib/portes.ts';
+import { l } from '../lib/liens.ts';
+export function getStaticPaths() { return PORTES.map((p) => ({ params: { porte: p.id } })); }
+const porte = PORTES.find((p) => p.id === Astro.params.porte)!;
+type Page = { titre: string; intro: string; liens: [string, string, string][]; bientot: string };
+const pages: Record<PorteId, Page> = {
+  decouvre: { titre: 'On commence où tu veux.', intro: 'Aucun ordre imposé, aucun prérequis. Une minute suffit pour repartir avec une idée claire.', liens: [
+    ['decouvre/gauche-droite/', 'Gauche, droite… et le reste ?', 'La leçon complète, avec six lignes à explorer. 4 min'],
+    ['la-mecanique/', 'Qui décide quoi ?', "L'Assemblée, les majorités, les lois. 2 min"],
+    ['joue/vrai-faux/', 'Vrai, faux ou ça dépend ?', 'Quatre phrases pour tester tes réflexes. 2 min'],
+    ['joue/panier/', "Pourquoi je gagne plus et j'achète moins ?", "L'économie en deux curseurs. 3 min"],
+    ['dico/', 'Le dico', 'Les mots qui font hocher la tête sans comprendre'],
+  ], bientot: "les familles politiques, les élections, la fabrique d'une loi, les droits, l'Europe, débattre sans se fâcher" },
+  informe: { titre: "L'actu, sans le stress.", intro: "Ni direct, ni alerte. On attend de comprendre, puis on t'explique.", liens: [
+    ['actu/#budget-2027', 'Budget 2027 : adopté sans vote sur le texte', "Ce qui s'est passé, et ce qu'on ne sait pas encore. 2 min"],
+    ['actu/', "Toute l'actu en clair", 'Les autres événements expliqués'],
+    ['calendrier/', 'Les dates qui comptent', 'Avec ce qui est sûr et ce qui peut bouger. 1 min'],
+  ], bientot: 'la semaine en cinq minutes, les chiffres clés' },
+  questionne: { titre: "Pas besoin d'être d'accord pour comprendre.", intro: 'Choisis une question. On te montre les arguments, les preuves et ce qui se cache dessous.', liens: [
+    ['questionne/smic/', 'Faut-il augmenter fortement le SMIC ?', 'Le débat complet, en huit parties à ouvrir. 6 min'],
+    ['les-idees/climat-energie/', 'Climat et énergie', 'Le grand dossier : chiffres, désaccords, partis. À ouvrir par morceaux'],
+    ['questionne/smic/#face-cachee', 'La face cachée du SMIC', 'Un iceberg et quatre chemins possibles. 3 min'],
+    ['questionne/profils/', "Et pour quelqu'un d'autre ?", 'La même mesure, neuf vies différentes. 2 min'],
+    ['questionne/apero/', "La question de l'apéro", "Une carte à partager autour d'un verre. 1 min"],
+  ], bientot: 'quel modèle de société voulons-nous ?, les réseaux sociaux avant 15 ans, le 49.3, les retraites' },
+  compare: { titre: 'Mêmes questions, pour tout le monde.', intro: "Huit partis, traités pareil. L'ordre est tiré au sort. On ne te dira jamais lequel choisir.", liens: [
+    ['qui-pense-quoi/', 'Qui pense quoi ?', 'Les réponses des huit partis, question par question'],
+    ['les-idees/climat-energie/#commun', "On est d'accord, en fait ?", 'Ce que des partis différents ont en commun'],
+    ['partis/', 'Les partis', 'Qui sont les huit, et pourquoi eux'],
+    ['la-mecanique/', 'Trouve une majorité', "Qui peut s'additionner avec qui, en sièges"],
+  ], bientot: 'dit, voté, fait ; ce qui a été essayé ailleurs' },
+  joue: { titre: 'Apprendre, sans interro.', intro: 'Aucune note, aucun classement. Se tromper fait partie du jeu.', liens: [
+    ['joue/vrai-faux/', 'Vrai, faux ou ça dépend ?', 'Quatre phrases, quatre explications. 2 min'],
+    ['on-joue/fait-ou-opinion/', 'Fait ou opinion ?', 'Neuf phrases à trier. 3 min'],
+    ['joue/panier/', 'Le panier qui rétrécit', 'Joue avec un salaire et des prix imaginaires. 3 min'],
+    ['la-mecanique/', 'Trouve une majorité', 'Le puzzle des 577 sièges. 2 min'],
+    ['surprise/', 'Surprends-moi !', 'Un petit déclic au hasard. 30 secondes'],
+  ], bientot: "le parcours d'une loi, À l'aveugle" },
+};
+const p = pages[porte.id];
+---
+<Base titre={porte.nom} description={p.intro} univers={porte.id}>
+  <section class={porte.teinte}><div class="page large tete-porte"><div class="pile"><h1>{p.titre}</h1><p class="gros-texte">{p.intro}</p></div><div class="image"><Dessin nom={porte.dessin} /></div></div></section>
+  <div class="page"><div class="lire">
+    <ul class="entrees-liste">{p.liens.map(([vers, titre, sous]) => <li><a href={l(vers)}><b>{titre}</b><span>{sous}</span></a></li>)}</ul>
+    <p class="doux" style="margin-top:26px"><b>En préparation :</b> {p.bientot}.</p>
+  </div></div>
+</Base>
+<style>
+  .tete-porte { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px 40px; align-items: center; padding-bottom: clamp(24px, 5vw, 60px); } .image { max-width: 380px; justify-self: end; width: 100%; }
+  @media (max-width: 700px) { .tete-porte { grid-template-columns: minmax(0, 1fr); } .image { max-width: 210px; justify-self: start; } }
+</style>

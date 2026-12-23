@@ -434,3 +434,94 @@
   consulte_le: 2026-12-23
   lecture: extrait
   limites: "Seule source trouvée pour le devis initial de 3,3 milliards : il ne figure pas dans le rapport de la Cour. L'année des euros n'est pas précisée."
+- id: an-plf-2027
+  titre: "Projet de loi de finances pour 2027 : dossier législatif"
+  editeur: Assemblée nationale
+  type: institution
+  url: https://www.assemblee-nationale.fr/dyn/17/dossiers/PLF_2027
+  publie_le: 2026-12
+  consulte_le: 2026-12-23
+  lecture: original
+  page: étapes du 9 au 21 décembre
+  limites: Ce dossier dit ce qui s'est passé, pas si c'était une bonne chose. Il ne donne pas encore la décision du Conseil constitutionnel.
+  citation: considéré comme adopté par l'Assemblée nationale en application de l'article 49, alinéa 3
+- id: smic-experts-2026
+  titre: "Salaire minimum : rapport 2026 du groupe d'experts"
+  editeur: Groupe d'experts sur le SMIC
+  type: recherche
+  url: https://www.strategie-plan.gouv.fr/groupe-dexperts-sur-le-smic
+  publie_le: 2026-11-27
+  consulte_le: 2026-12-23
+  lecture: original
+  page: pages 6, 29, 50, 200 et synthèse
+  limites: "Ces experts prennent aussi position : ils ne recommandent pas de « coup de pouce ». Leurs simulations dépendent d'hypothèses qu'ils décrivent. D'autres économistes peuvent en choisir d'autres."
+  citation: l'hétérogénéité des effets du salaire minimum sur l'emploi et la pauvreté
+- id: insee-inflation
+  titre: "Définition : inflation"
+  editeur: INSEE
+  type: statistique
+  url: https://www.insee.fr/fr/metadonnees/definition/c1473
+  publie_le: 2021-02-09
+  consulte_le: 2026-12-23
+  lecture: original
+  page: définition
+  limites: L'indice des prix mesure surtout ce que consomment les ménages. Ton propre panier peut évoluer autrement.
+  citation: une augmentation générale et durable des prix
+- id: insee-pib-t3-2026
+  titre: Comptes nationaux, troisième trimestre 2026
+  editeur: INSEE
+  type: statistique
+  url: https://www.insee.fr/fr/statistiques/9165918
+  publie_le: 2026-12
+  consulte_le: 2026-12-23
+  lecture: original
+  page: prochaines publications
+  limites: Une première estimation peut être corrigée ensuite.
+- id: an-pion-2913
+  titre: Deux récits de députés sur la naissance de la gauche et de la droite
+  editeur: Documents parlementaires, 2010 et 2024
+  type: institution
+  url: https://www.assemblee-nationale.fr/13/propositions/pion2913.asp
+  publie_le: "2010"
+  consulte_le: 2026-12-23
+  lecture: original
+  page: exposé des motifs
+  limites: Les deux récits ne racontent pas la scène de la même façon, et leurs auteurs défendent une idée politique. Une source d'historien doit les remplacer avant publication.
+  citation: C'est même par opposition au droit de veto royal que sont nées […] la droite et la gauche
+- id: an-dossiers
+  titre: Projet de loi encadrant l'accès des mineurs aux réseaux sociaux, n° 3668
+  editeur: Assemblée nationale
+  type: institution
+  url: https://www.assemblee-nationale.fr/dyn/17/dossiers
+  publie_le: 2026-12-17
+  consulte_le: 2026-12-23
+  lecture: original
+  page: dossiers en cours
+  limites: La liste confirme le dépôt. Elle ne confirme pas la date du débat.
+- id: gouv-presidentielle
+  titre: "Élection présidentielle : comment voter ?"
+  editeur: Gouvernement, info.gouv.fr
+  type: institution
+  url: https://www.info.gouv.fr/actualite/election-presidentielle-2027
+  publie_le: null
+  consulte_le: 2026-12-23
+  lecture: extrait
+  limites: "Le site refuse la lecture automatique. On n'a vu qu'un extrait : une personne doit ouvrir la page."
+- id: gouv-conseil-1712
+  titre: Compte rendu du Conseil des ministres du 17 décembre 2026
+  editeur: Gouvernement, info.gouv.fr
+  type: institution
+  url: https://www.info.gouv.fr/conseil-des-ministres/compte-rendu-du-conseil-des-ministres-du-17-12-2026
+  publie_le: 2026-12-17
+  consulte_le: 2026-12-23
+  lecture: extrait
+  limites: Extrait seulement. L'ordre du jour officiel de l'Assemblée reste à lire.
+- id: an-cr-veto-2024
+  titre: "Compte rendu de commission, 2024 : le vote sur le veto royal en 1789"
+  editeur: Assemblée nationale
+  type: institution
+  url: https://www.assemblee-nationale.fr/dyn/docs/CRCANR5L16S2024PO59051N063.raw
+  publie_le: "2024"
+  consulte_le: 2026-12-23
+  lecture: original
+  limites: Propos tenus en commission par un élu, pas un travail d'historien.

@@ -7,6 +7,12 @@
 - Read the Parti socialiste project adopted in July 2026. The site currently cites an April working draft.
 - Have at least two people with different political sensibilities review each dossier.
 
+- Replace every « Texte d'exemple » with a sourced text (`npm run build:public` lists them).
+- Ask a historian for a source on the 1789 origin of left and right.
+- Research the eight parties' positions on the SMIC.
+- Update `content/dates.yaml` and `content/actu.yaml` every week; check the 49.3 budget page once the Conseil constitutionnel has ruled.
+- Test with five or six beginners.
+
 ## For a lawyer
 
 - Legal notices: publisher, publication director, host, contact (LCEN).

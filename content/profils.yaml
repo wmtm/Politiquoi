@@ -1,0 +1,105 @@
+# Personnes inventées. Aucune n’est sourcée pour l’instant.
+statut: brouillon
+relecteur: null
+profils:
+  - role: Étudiante
+    nom: Inès
+    look:
+      haut: "#5a3fb0"
+      coupe: long
+      peau: "#e6b391"
+      tif: "#3a2622"
+    direct: "Elle travaille dix heures par semaine au SMIC : sa paie monte un peu."
+    ensuite: Certains petits emplois pourraient devenir plus rares, ou plus stables.
+    depend: Son nombre d'heures et ses aides.
+    sources: []
+  - role: Salarié
+    nom: Karim
+    look:
+      haut: "#6f9fc6"
+      coupe: court
+      peau: "#c98b66"
+      tif: "#231c28"
+      rire: 1
+    direct: "Il est au SMIC à temps plein : son salaire brut augmente."
+    ensuite: Sa prime d'activité peut baisser un peu.
+    depend: Son foyer, et le reste de ses revenus.
+    sources: []
+  - role: Artisan
+    nom: Marc
+    look:
+      haut: "#cf7d5c"
+      coupe: chauve
+      peau: "#efc3a4"
+      tif: "#8b7466"
+    direct: "Il emploie deux personnes au SMIC : il paie plus."
+    ensuite: Il peut augmenter ses prix, gagner moins, ou garder ses salariés plus longtemps.
+    depend: Ses marges et les allègements.
+    sources: []
+  - role: Parent
+    nom: Fatou
+    look:
+      haut: "#e2a93f"
+      coupe: chignon
+      peau: "#7a4a36"
+      tif: "#1f1826"
+    direct: "Elle gagne plus que le SMIC : rien ne change tout de suite."
+    ensuite: Les prix de certains services peuvent bouger. Son salaire peut être renégocié.
+    depend: Les accords dans son métier.
+    sources: []
+  - role: Retraitée
+    nom: Monique
+    look:
+      haut: "#a65f7d"
+      coupe: boucles
+      peau: "#f0c7a8"
+      tif: "#c9c4cf"
+    direct: Sa pension ne dépend pas directement du SMIC.
+    ensuite: Son aide à domicile peut coûter plus cher, ou être plus facile à garder.
+    depend: Les règles de sa pension, à vérifier.
+    sources: []
+  - role: Locataire
+    nom: Tom
+    look:
+      haut: "#6f9f82"
+      coupe: court
+      peau: "#e2ab86"
+      tif: "#b06a35"
+    direct: Aucun effet direct sur son loyer.
+    ensuite: S'il est au SMIC, son budget respire un peu. Si les loyers montent aussi, moins.
+    depend: Sa ville et son bail.
+    sources: []
+  - role: Entrepreneure
+    nom: Lina
+    look:
+      haut: "#4b3399"
+      coupe: voile
+      peau: "#d9a17d"
+      tif: "#c98a75"
+    direct: "Aucun salarié pour l'instant : pas d'effet direct."
+    ensuite: Sa première embauche peut coûter plus cher.
+    depend: Le poste et les aides à l'embauche.
+    sources: []
+  - role: Agriculteur
+    nom: Yann
+    look:
+      haut: "#7e9a55"
+      coupe: court
+      peau: "#dba47f"
+      tif: "#6b4a35"
+      rire: 1
+    direct: "Il emploie des saisonniers : ces heures peuvent coûter plus."
+    ensuite: Il ne choisit pas toujours ses prix de vente.
+    depend: Sa production et ses contrats.
+    sources: []
+  - role: En recherche d'emploi
+    nom: Sofia
+    look:
+      haut: "#6f9fc6"
+      coupe: long
+      peau: "#efc3a4"
+      tif: "#241d2c"
+    direct: Pas de salaire, donc pas de gain direct.
+    ensuite: Les offres peuvent être mieux payées, ou moins nombreuses.
+    depend: Son métier et sa région.
+    sources: []

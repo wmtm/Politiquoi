@@ -3,10 +3,10 @@ import Base from '../layouts/Base.astro';
 import Quoi from '../components/Quoi.astro';
 import { l } from '../lib/liens.ts';
 ---
-<Base titre="Mon dossier" description="Tes faits, tes arguments et tes notes, gardés dans ton navigateur." univers="mon-dossier">
+<Base titre="Mes déclics" description="Les idées que tu as voulu garder, avec tes notes, dans ton navigateur.">
   <section class="bande"><div class="large">
-    <div class="tete"><h1>Mon dossier</h1><p class="intro">Ce que tu gardes reste dans ce navigateur. Personne d'autre ne le voit, nous non plus.</p></div>
-    <div id="vide" class="vide f-bleu"><Quoi taille={90} /><div><h2>Rien ici pour l'instant</h2><p>Touche « Garder » à côté d'un fait ou d'une position, et tu le retrouveras ici avec sa source.</p><p><a class="bouton" href={l('les-idees/climat-energie/#debattre')}>Trouver des faits à garder</a></p></div></div>
+    <div class="tete"><h1>Mes déclics</h1><p class="intro">Ce que tu gardes reste dans ce navigateur. Personne d'autre ne le voit, nous non plus.</p></div>
+    <div id="vide" class="vide f-bleu"><Quoi taille={90} /><div><h2>Rien ici pour l'instant</h2><p>Touche « 💡 Garder » à côté d'un fait ou d'une position, et tu le retrouveras ici avec sa source.</p><p><a class="bouton" href={l('les-idees/climat-energie/#debattre')}>Trouver des faits à garder</a></p></div></div>
     <div id="plein" hidden>
       <div class="actions"><button class="bouton" type="button" id="copier">Copier en texte</button><button class="bouton clair" type="button" id="imprimer">Imprimer ou PDF</button><label><input type="checkbox" id="avec" /> Inclure mes notes</label><button class="garder" type="button" id="tout">Tout effacer</button></div>
       <p class="petit" id="retour" role="status"></p>
@@ -37,7 +37,7 @@ import { l } from '../lib/liens.ts';
   avec.addEventListener('change', etiquette); etiquette();
   $('copier').addEventListener('click', async () => {
     const texte = lire().map((n) => [`• ${n.texte}`, ...refs(n).map((r) => `  Source : ${r.e}, ${r.t}, ${r.p}. ${r.u}`), ...(avec.checked && n.note ? [`  Ma note : ${n.note}`] : [])].join('\n')).join('\n\n');
-    try { await navigator.clipboard.writeText(`Mon dossier PolitiQuoi ?\n\n${texte}`); retour.textContent = avec.checked ? 'Copié, avec tes notes.' : 'Copié, sans tes notes.'; } catch { retour.textContent = 'Ton navigateur a refusé la copie.'; }
+    try { await navigator.clipboard.writeText(`Mes déclics, ${document.documentElement.dataset.nom}\n\n${texte}`); retour.textContent = avec.checked ? 'Copié, avec tes notes.' : 'Copié, sans tes notes.'; } catch { retour.textContent = 'Ton navigateur a refusé la copie.'; }
   });
   $('imprimer').addEventListener('click', () => print());
   // Effacer demande un second clic : rien n'est récupérable ensuite.

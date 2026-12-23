@@ -28,3 +28,21 @@
   incertain: ["La date d'un éventuel retour du texte en séance"]
   suite: "Même votée par l'Assemblée, une nouvelle suppression devrait encore passer par le Sénat."
   theme: climat-energie
+- id: budget-2027
+  date: 2026-12-18
+  titre: "Budget 2027 : adopté sans vote sur le texte"
+  statut: brouillon
+  relecteur: null
+  resume: "Le gouvernement a utilisé le 49.3. Le budget 2027 est considéré comme adopté depuis le 18 décembre. Le Conseil constitutionnel doit encore l'examiner."
+  sources: [an-plf-2027]
+  passe: "Députés et sénateurs n'ont pas trouvé de texte commun le 9 décembre. Le gouvernement a utilisé le 49.3 les 11, 14 et 16 décembre. Les dernières motions de censure ont été rejetées et le texte est considéré comme adopté le 18."
+  pourquoi: "Avec le 49.3, les députés ne votent pas sur le texte. Ils peuvent seulement voter une motion de censure, qui demande aujourd'hui 288 voix."
+  concerne: "Tout le monde : le budget dit ce que l'État prévoit de recevoir et de dépenser."
+  debat: "Certains jugent qu'un pays sans majorité a quand même besoin d'un budget. D'autres que les élus devraient voter la loi la plus importante de l'année."
+  confirme:
+    - "Trois recours au 49.3 sur ce texte."
+    - "Des députés et des sénateurs ont saisi le Conseil constitutionnel le 21 décembre."
+  incertain:
+    - "Les mesures que le Conseil constitutionnel pourrait retirer."
+    - "Les règles qui s'appliqueront au 1er janvier."
+  suite: "La décision du Conseil constitutionnel. Tu n'as rien à faire."

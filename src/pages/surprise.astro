@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import Dessin from '../components/Dessin.astro';
+import Garder from '../components/Garder.astro';
+import Src from '../components/Src.astro';
+import { declics } from '../lib/contenu.ts';
+import { l } from '../lib/liens.ts';
+const teinte: Record<string, string> = { brume: 'f-bleu', miel: 'f-jaune', abri: 'f-peche', sauge: 'f-menthe', lav: 'f-lavande' };
+const signe: Record<string, string> = { 'Fait vérifié': '📌', 'Le paradoxe': '🪞', 'Le chiffre qui trompe': '🧮', "Calcul d'experts": '🔬' };
+const suites: Record<string, [string, string][]> = {
+  '288': [['actu/#budget-2027', 'Pourquoi ce nombre compte face au 49.3'], ['la-mecanique/', 'Trouve une majorité']],
+  prix: [['joue/panier/', 'Le voir en image'], ['questionne/smic/', 'Le lien avec le SMIC']],
+  points: [['joue/vrai-faux/', 'Un autre petit piège'], ['joue/panier/', 'Jouer avec des pourcentages']],
+  prime: [['questionne/smic/#face-cachee', "Voir ce qu'il y a dessous"], ['questionne/profils/', "Voir d'autres vies"]],
+};
+---
+<Base titre="Un petit déclic" description="Une idée surprenante au hasard, avec sa nuance et sa source." univers="joue">
+  <div class="page"><div class="large">
+    <a class="retour" href="../joue/">‹ Je joue</a>
+    {declics.declics.map((d, i) => <section data-declic={d.id} hidden={i > 0}>
+      <article class={`carte-partage ${teinte[d.teinte]}`}><Dessin nom={d.dessin} /><div>
+        <p><strong>{signe[d.etiquette]} {d.etiquette}</strong></p>
+        <h1 tabindex="-1">{d.titre}</h1>
+        <p>{d.texte}</p>
+        <p class="nua"><strong>À garder en tête.</strong> {d.nuance}</p>
+        <p>{d.sources.length ? <Src ids={d.sources} claim={d.texte} /> : <span class="petit">Un simple calcul, que tu peux refaire.</span>}</p>
+      </div></article>
+      <p class="rang" style="justify-content:center;margin-top:22px"><Garder id={`declic-${d.id}`} texte={d.titre} sources={d.sources} /><button type="button" class="bouton" data-encore>Encore un</button></p>
+      <nav class="lire terrier" aria-label="Pour aller plus loin"><h2 style="font-size:24px">🐇 Le terrier du lapin</h2><ul class="entrees-liste">{(suites[d.id] ?? []).map(([v, n]) => <li><a href={l(v)}><b>{n}</b></a></li>)}</ul></nav>
+    </section>)}
+  </div></div>
+</Base>
+<script>
+  const cartes = [...document.querySelectorAll<HTMLElement>('[data-declic]')];
+  const CLE = 'politiquoi.declics-vus';
+  let vus: string[] = [];
+  try { vus = JSON.parse(sessionStorage.getItem(CLE) ?? '[]'); } catch { /* le hasard suffit */ }
+  function montrer(id: string) {
+    for (const c of cartes) c.hidden = c.dataset.declic !== id;
+    if (!vus.includes(id)) vus.push(id);
+    try { sessionStorage.setItem(CLE, JSON.stringify(vus)); } catch { /* facultatif */ }
+  }
+  function tirer(sauf?: string) {
+    let reste = cartes.map((c) => c.dataset.declic!).filter((id) => !vus.includes(id));
+    if (!reste.length) { vus = []; reste = cartes.map((c) => c.dataset.declic!).filter((id) => id !== sauf); }
+    montrer(reste[Math.floor(Math.random() * reste.length)]!);
+  }
+  const demande = () => location.hash.slice(1);
+  const connu = () => cartes.some((c) => c.dataset.declic === demande());
+  if (connu()) montrer(demande()); else tirer();
+  addEventListener('hashchange', () => { if (connu()) montrer(demande()); });
+  for (const c of cartes) c.querySelector('[data-encore]')!.addEventListener('click', () => {
+    history.replaceState(null, '', location.pathname);
+    tirer(c.dataset.declic);
+    cartes.find((x) => !x.hidden)!.querySelector('h1')!.focus();
+  });
+</script>
+<style>
+  .carte-partage h1 { font-size: 36px; margin: 0; }
+</style>

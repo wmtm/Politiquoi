@@ -1,0 +1,150 @@
+# Le débat sur le SMIC. Une affirmation sans source est affichée comme « texte d’exemple » et bloque la version publique.
+statut: brouillon
+relecteur: null
+id: smic
+titre: Faut-il augmenter fortement le SMIC ?
+maj: 2026-12-23
+iceberg:
+  - titre: L'annonce
+    type: 📣 Position officielle
+    texte: Le SMIC a été relevé de 1,6 % le 1er décembre 2026. C'est l'avance de la hausse automatique de janvier, plus un « coup de pouce ».
+    sources:
+      - smic-experts-2026
+  - titre: La paie monte
+    type: 📌 Calcul direct
+    texte: À nombre d'heures égal, le salaire brut des personnes payées au SMIC augmente.
+    sources: []
+  - titre: Ça coûte plus cher
+    type: ⚖️ Ça dépend
+    texte: Le coût pour l'employeur dépend aussi des allègements de cotisations, qui peuvent bouger au même moment.
+    sources:
+      - smic-experts-2026
+  - titre: On reste peut-être plus longtemps
+    type: 🔬 Hypothèse étudiée
+    texte: Mieux payés, certains salariés partent moins. Plusieurs études, souvent étrangères, montrent que ces départs évités aident des entreprises à absorber le coût.
+    sources:
+      - smic-experts-2026
+  - titre: Des écarts qui se resserrent
+    type: 📊 Effet observé
+    texte: Le SMIC a monté plus vite que les autres salaires entre 2021 et 2025. L'écart entre un débutant et un collègue expérimenté s'est réduit. L'inflation y a joué un grand rôle.
+    sources:
+      - smic-experts-2026
+  - titre: Moins envie d'étudier ?
+    type: ❔ Question ouverte
+    texte: Si le diplôme rapporte moins par rapport au SMIC, certains pourraient hésiter. Mais on choisit aussi ses études par goût.
+    sources: []
+  - titre: Plus de moyens pour étudier ?
+    type: ❔ Question ouverte
+    texte: Un budget familial moins serré pourrait aussi aider des jeunes à se former. L'effet inverse, avec la même mesure.
+    sources: []
+  - titre: Une aide qui baisse un peu
+    type: 🔬 Calcul d'experts
+    texte: Pour une personne seule au SMIC, environ 15 centimes de prime d'activité en moins par euro net gagné en plus, selon un cas type.
+    sources:
+      - smic-experts-2026
+  - titre: L'emploi, effet variable
+    type: ⚖️ Résultats contrastés
+    texte: Les études trouvent des effets différents selon la taille de la hausse, le secteur et la méthode.
+    sources:
+      - smic-experts-2026
+  - titre: Et si on ne fait rien ?
+    type: ❔ Question ouverte
+    texte: Ne rien changer a aussi des effets. La hausse automatique protège en partie de l'inflation. Que se passe-t-il pour ceux qui gagnent juste au-dessus ?
+    sources: []
+chemins:
+  - nom: Le revenu
+    teinte: miel
+    etapes:
+      - titre: Un peu plus d'argent
+        pourquoi: Le salaire monte à heures égales.
+        change: Des aides peuvent baisser en même temps.
+        sources: []
+      - titre: Un peu plus d'achats
+        pourquoi: Une partie du gain est dépensée.
+        change: L'épargne et les dettes en prennent une autre.
+        sources: []
+      - titre: Plus de clients
+        pourquoi: Les commerces vendent plus.
+        change: Une partie des achats vient de l'étranger.
+        sources: []
+      - titre: Des embauches, peut-être
+        pourquoi: Il faut servir plus de monde.
+        change: L'équipe déjà en place peut suffire.
+        sources: []
+  - nom: Les coûts
+    teinte: abri
+    etapes:
+      - titre: Une heure payée plus cher
+        pourquoi: Le salaire minimum monte.
+        change: Un allègement peut compenser.
+        sources: []
+      - titre: L'entreprise s'adapte
+        pourquoi: Il faut trouver l'argent quelque part.
+        change: Une entreprise très rentable peut absorber.
+        sources: []
+      - titre: Des prix ou des embauches changent
+        pourquoi: Elle choisit entre plusieurs solutions.
+        change: Le secteur et les concurrents comptent.
+        sources: []
+      - titre: Moins d'emplois, peut-être
+        pourquoi: Certaines embauches sont reportées.
+        change: Des clients mieux payés peuvent compenser.
+        sources: []
+  - nom: Le diplôme
+    teinte: brume
+    etapes:
+      - titre: Des écarts de salaire réduits
+        pourquoi: Les autres salaires montent moins vite.
+        change: Les négociations peuvent rétablir l'écart.
+        sources:
+          - smic-experts-2026
+      - titre: Le diplôme rapporte moins au début
+        pourquoi: L'avantage de départ se réduit.
+        change: Toute la carrière compte.
+        sources: []
+      - titre: Moins envie d'étudier ?
+        pourquoi: Certains préféreraient travailler tôt.
+        change: Le goût, la famille, les places.
+        sources: []
+  - nom: La sécurité
+    teinte: sauge
+    etapes:
+      - titre: Un budget moins serré
+        pourquoi: Le foyer gagne un peu plus.
+        change: Le loyer peut monter aussi.
+        sources: []
+      - titre: Moins besoin de travailler tôt
+        pourquoi: Le salaire du jeune est moins indispensable.
+        change: Le coût des études reste là.
+        sources: []
+      - titre: Plus de jeunes en formation ?
+        pourquoi: Se former devient possible.
+        change: Il faut aussi des places.
+        sources: []
+arguments:
+  - titre: Travailler doit permettre de vivre
+    teinte: brume
+    idee: Une hausse augmente directement la paie de personnes qui gagnent peu.
+    appui: "Le salaire monte, les heures ne changent pas : la paie brute monte."
+    reponse: Le revenu final dépend aussi du nombre d'heures, du foyer et des aides. Une hausse du SMIC n'aide pas une personne sans emploi.
+    sources: []
+  - titre: Certains emplois pourraient en souffrir
+    teinte: miel
+    idee: Une heure de travail plus chère peut freiner des embauches.
+    appui: Le groupe d'experts simule environ 125 000 emplois à temps plein en moins, à terme. L'essentiel, environ 110 000, vient du gel d'un allègement de cotisations, pas de la hausse elle-même.
+    reponse: C'est une simulation, pas un constat. Et les études sur l'emploi donnent des résultats variables.
+    sources:
+      - smic-experts-2026
+  - titre: Des métiers utiles sont mal payés
+    teinte: brume
+    idee: Relever le minimum, c'est aussi reconnaître la valeur de ces métiers.
+    appui: "C'est d'abord un choix de valeurs : qu'est-ce qu'un salaire juste ? Aucun chiffre ne répond seul à cette question."
+    reponse: On peut partager ce but et préférer négocier métier par métier.
+    sources: []
+  - titre: Et ceux qui gagnent juste au-dessus ?
+    teinte: miel
+    idee: Si le bas monte seul, l'expérience et la qualification rapportent moins vite.
+    appui: Les experts constatent un resserrement des salaires entre 2021 et 2025.
+    reponse: On peut aussi répondre en augmentant les autres salaires, ou juger qu'un écart plus faible est une bonne chose.
+    sources:
+      - smic-experts-2026

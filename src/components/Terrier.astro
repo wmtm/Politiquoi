@@ -1,0 +1,9 @@
+---
+import { l } from '../lib/liens.ts';
+interface Props { liens: [string, string][] }
+---
+<nav class="lire terrier" aria-labelledby="terrier">
+  <h2 id="terrier" style="font-size:24px">🐇 Le terrier du lapin</h2>
+  <p class="doux" style="margin:6px 0 14px">Ça pourrait t'intéresser. Ou pas, et c'est très bien aussi.</p>
+  <ul class="entrees-liste">{Astro.props.liens.map(([vers, titre]) => <li><a href={l(vers)}><b>{titre}</b></a></li>)}</ul>
+</nav>

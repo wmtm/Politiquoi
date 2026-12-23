@@ -4,12 +4,12 @@ import Src from '../components/Src.astro';
 import Type from '../components/Type.astro';
 import { actus } from '../lib/contenu.ts';
 import { l, dateFr } from '../lib/liens.ts';
-const teintes = ['f-bleu', 'f-peche'];
+const teintes = ['f-bleu', 'f-peche', 'f-lavande'];
 ---
-<Base titre="L'actu en clair" description="Ce qui s'est passé, pourquoi ça fait débat, et ce qu'on ne sait pas encore." univers="actu">
+<Base titre="L'actu en clair" description="Ce qui s'est passé, pourquoi ça fait débat, et ce qu'on ne sait pas encore." univers="informe">
   <section class="bande"><div class="large tete" style="margin:0 auto"><h1>L'actu en clair</h1><p class="intro">Ni direct, ni alerte. On attend de comprendre, puis on t'explique.</p></div></section>
-  {actus.map((a, i) => (
-    <article id={a.id} class={`bande ${teintes[i % 2]}`}><div class="large">
+  {[...actus].sort((a, b) => b.date.localeCompare(a.date)).map((a, i) => (
+    <article id={a.id} class={`bande ${teintes[i % 3]}`}><div class="large">
       <div class="tete"><p>{dateFr(a.date)}</p><h2>{a.titre}</h2><p class="intro">{a.resume}</p><p><Src ids={a.sources} claim={a.resume} /></p></div>
       <div class="qr">
         <div><h3>Que s'est-il passé ?</h3><p>{a.passe}</p></div><div><h3>Pourquoi ?</h3><p>{a.pourquoi}</p></div>
@@ -17,7 +17,7 @@ const teintes = ['f-bleu', 'f-peche'];
         <div><Type t="fait" texte="Confirmé" /><ul>{a.confirme.map((x) => <li>{x}</li>)}</ul></div><div><Type t="incertitude" texte="Encore incertain" /><ul>{a.incertain.map((x) => <li>{x}</li>)}</ul></div>
       </div>
       <p class="intro suite"><strong>Et maintenant ?</strong> {a.suite}</p>
-      <p><a href={l(`les-idees/${a.theme}/`)}>Lire le dossier complet</a></p>
+      {a.theme && <p><a href={l(`les-idees/${a.theme}/`)}>Lire le dossier complet</a></p>}
     </div></article>))}
   <section class="bande"><div class="large tete" style="margin:0 auto"><h2>Comment on choisit</h2><p>Un événement entre ici s'il change une règle, engage de l'argent public ou bouscule un sujet déjà traité. Pas parce qu'il fait du bruit. « Même actu, plusieurs regards » et « La semaine en 5 minutes » viendront quand une relecture humaine régulière sera en place.</p></div></section>
 </Base>

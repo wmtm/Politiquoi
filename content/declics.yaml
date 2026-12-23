@@ -1,0 +1,43 @@
+# Les petits déclics. « calcul: true » : vérifiable à la main, sans source.
+statut: brouillon
+relecteur: null
+declics:
+  - id: "288"
+    etiquette: Fait vérifié
+    titre: 289 n'est plus la majorité.
+    texte: "L'Assemblée a 577 sièges, mais trois sont vides aujourd'hui. La majorité absolue se calcule sur les sièges occupés : c'est 288."
+    nuance: Pour une loi ordinaire, il suffit en général d'avoir plus de « pour » que de « contre ».
+    sources:
+      - an-votes
+    dessin: neuf
+    teinte: miel
+    calcul: false
+  - id: prix
+    etiquette: Le paradoxe
+    titre: L'inflation peut baisser pendant que les prix montent.
+    texte: "L'inflation, c'est la vitesse. Quand elle passe de 4 % à 2 %, les prix montent encore, juste moins vite. Comme une voiture qui ralentit : elle continue d'avancer."
+    nuance: Pour que les prix baissent en général, il faudrait une inflation négative. Ça s'appelle la déflation.
+    sources:
+      - insee-inflation
+    dessin: smic
+    teinte: abri
+    calcul: false
+  - id: points
+    etiquette: Le chiffre qui trompe
+    titre: De 10 % à 12 %, ça fait combien de hausse ?
+    texte: Deux réponses justes. Deux points de pourcentage, car 12 moins 10 font 2. Et 20 % de hausse, car 2 est un cinquième de 10.
+    nuance: Personne ne ment forcément. Mais choisir « 2 points » ou « 20 % » change l'impression. Cherche toujours les deux nombres de départ.
+    sources: []
+    dessin: compare
+    teinte: brume
+    calcul: true
+  - id: prime
+    etiquette: Calcul d'experts
+    titre: Un euro de salaire en plus ne fait pas toujours un euro de plus.
+    texte: Pour une personne seule, sans enfant et payée au SMIC, un euro net gagné en plus fait baisser la prime d'activité d'environ 15 centimes, selon un cas type.
+    nuance: C'est un exemple précis, avec les règles de juin 2026. Un autre foyer aura un autre résultat.
+    sources:
+      - smic-experts-2026
+    dessin: berg
+    teinte: sauge
+    calcul: false

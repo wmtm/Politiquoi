@@ -1,0 +1,7 @@
+---
+// Les illustrations maison. Toutes décoratives : le texte à côté dit la même chose.
+import { D } from '../lib/dessins.js';
+interface Props { nom: string }
+const d = D as unknown as Record<string, () => string>;
+---
+<Fragment set:html={d[Astro.props.nom]!().replace('<svg class="', '<svg class="dessin ')} />

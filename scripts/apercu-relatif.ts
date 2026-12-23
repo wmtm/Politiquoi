@@ -2,7 +2,7 @@
 import { cpSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, relative, dirname } from 'node:path';
 
-const resume = '<meta name="claude:search" content="PolitiQuoi ? est un prototype de site en français qui explique la politique : un dossier climat et énergie, un comparateur de huit partis, un hémicycle interactif et un jeu fait ou opinion. Couleurs pastel, gros titres, points animés. Proche d\'une encyclopédie interactive.">';
+const resume = '<meta name="claude:search" content="PolitiQuoi ? est un site en français, encore en brouillon, qui explique la politique aux débutants : leçon gauche et droite, débat sur le SMIC avec iceberg, simulateur de prix, calendrier, comparateur de huit partis. Aplats doux crème, lavande et miel, personnages illustrés.">';
 rmSync('apercu', { recursive: true, force: true });
 cpSync('dist', 'apercu', { recursive: true });
 rmSync('apercu/404.html', { force: true });

@@ -1,0 +1,169 @@
+---
+import Base from '../../layouts/Base.astro';
+import Dessin from '../../components/Dessin.astro';
+import Terrier from '../../components/Terrier.astro';
+import Garder from '../../components/Garder.astro';
+import Mot from '../../components/Mot.astro';
+import Src from '../../components/Src.astro';
+import { D } from '../../lib/dessins.js';
+import { debat as t, dico } from '../../lib/contenu.ts';
+import { duree } from '../../lib/texte.ts';
+import { l, dateFr } from '../../lib/liens.ts';
+const haut = t.iceberg.slice(0, 3), bas = t.iceberg.slice(3);
+const mot = (id: string) => dico.find((d) => d.id === id)!.mot;
+const teinte: Record<string, string> = { brume: 'f-bleu', miel: 'f-jaune', abri: 'f-peche', sauge: 'f-menthe', lav: 'f-lavande' };
+const parties: [string, string, string, string][] = [
+  ['essentiel', "⚡ L'essentiel", 'La question en trois phrases', '30 s'], ['bases', '🎒 Les bases', 'Quatre mots, et tu peux suivre', '30 s'],
+  ['faits', '📊 Les faits', 'Trois chiffres, et leurs limites', '30 s'], ['arguments', '💬 Les arguments', 'Quatre idées, chacune avec sa réponse', duree(t.arguments.map((a) => `${a.idee} ${a.appui} ${a.reponse}`).join(' '))],
+  ['face-cachee', '🧊 La face cachée', 'Ce qui bouge sous la surface', '3 min'], ['possibilites', '🧩 Les autres possibilités', 'Et si on faisait autrement ?', '30 s'],
+  ['qui', '👀 Qui défend quoi ?', 'Les partis, après les arguments', '10 s'], ['parler', '☕ On en parle ?', 'Pour discuter sans se fâcher', '20 s'],
+];
+const [ess, bases, faits, args, face, autres, qui, parler] = parties;
+const entete = (p: [string, string, string, string]) => ({ titre: p[1], sous: `${p[2]}, ${p[3]}` });
+---
+<Base titre={t.titre} description="Le débat sur le SMIC, des bases à la face cachée : arguments, faits, incertitudes et sources." univers="questionne">
+  <div class="page"><div class="large">
+    <a class="retour" href="../">‹ Je me questionne</a>
+    <div class="entete">
+      <div class="pile">
+        <h1>{t.titre}</h1>
+        <p>Ouvre ce qui t'intéresse, dans l'ordre que tu veux.</p>
+        <p class="rang"><button type="button" class="lien" id="tout">Tout ouvrir</button><a href={l('questionne/apero/')}>En faire une carte à partager</a></p>
+        <p class="petit doux">Mis à jour le {dateFr(t.maj)}.</p>
+      </div>
+      <div class="image"><Dessin nom="smic" /></div>
+    </div>
+
+    <div class="acco">
+      <details id={ess![0]} open><summary><b>{entete(ess!).titre}</b><span>{entete(ess!).sous}</span></summary><div class="corps">
+        <p class="gros-texte">Le <Mot id="smic">SMIC</Mot> protège les plus bas salaires. L'augmenter fortement aiderait directement les personnes concernées. On n'est pas d'accord sur la suite : qui paie, et que deviennent l'emploi, les prix et les autres salaires ?</p>
+        <p><strong>Pourquoi maintenant ?</strong> Il a augmenté de 1,6 % le 1er décembre 2026, un mois avant la date habituelle, avec un petit « coup de pouce » du gouvernement.</p>
+        <p><Src ids={['smic-experts-2026']} claim="Le SMIC a augmenté de 1,6 % le 1er décembre 2026." /></p>
+      </div></details>
+
+      <details id={bases![0]}><summary><b>{entete(bases!).titre}</b><span>{entete(bases!).sous}</span></summary><div class="corps">
+        <p class="rang">{['brut', 'cout', 'prime', 'median'].map((id) => <a class="puce" href={l(`dico/#${id}`)} data-mot={id}>{mot(id)}</a>)}</p>
+        <p>Le SMIC monte tout seul quand les prix montent assez, selon une règle fixée par la loi. Le gouvernement peut faire plus. C'est ça, le « coup de pouce ».</p>
+        <p><Src ids={['smic-experts-2026']} claim="La hausse de décembre combine la hausse automatique et un coup de pouce." /></p>
+      </div></details>
+
+      <details id={faits![0]}><summary><b>{entete(faits!).titre}</b><span>{entete(faits!).sous}</span></summary><div class="corps">
+        <div class="trois">
+          <p><strong class="fig">12,51 €</strong>Le SMIC pour une heure, brut. <span class="doux">Ça ne dit pas ce qui arrive sur le compte.</span></p>
+          <p><strong class="fig">14 %</strong>Un peu plus de 14 % des salariés seraient concernés par la hausse de décembre, selon une estimation. <span class="doux">Ça ne dit pas combien vivent dans un foyer modeste.</span></p>
+          <p><strong class="fig">63 %</strong>Le SMIC comparé au <Mot id="median">salaire médian</Mot>, environ. <span class="doux">Ça ne dit pas si c'est trop ou pas assez.</span></p>
+        </div>
+        <p><Src ids={['smic-experts-2026']} claim="SMIC horaire : 12,51 €. Environ 14 % des salariés concernés. Environ 63 % du salaire médian." /></p>
+      </div></details>
+
+      <details id={args![0]}><summary><b>{entete(args!).titre}</b><span>{entete(args!).sous}</span></summary><div class="corps">
+        <div class="deux">{t.arguments.map((a) => <div class={`arg ${teinte[a.teinte]}`}><h3>{a.titre}</h3><p>{a.idee}</p>
+          <details class="pli"><summary>Sur quoi ça repose</summary><p>{a.appui}</p></details><details class="pli"><summary>Ce qu'on peut répondre</summary><p>{a.reponse}</p></details>
+          {a.sources.length ? <p><Src ids={a.sources} claim={a.appui} /></p> : <p class="exemple">Texte d'exemple, source à trouver</p>}</div>)}</div>
+        <h3>Les faits ne suffisent pas à décider</h3>
+        <div class="deux"><p class="arg f-lin"><strong>Ça se mesure :</strong> qui gagne combien, ce que ça coûte, ce que deviennent les emplois.</p><p class="arg f-lin"><strong>Ça se choisit :</strong> ce qu'est un salaire juste, qui doit payer, quel risque accepter.</p></div>
+        <p>Deux personnes peuvent être d'accord sur tous les chiffres et vouloir l'inverse. Ce n'est pas un bug.</p>
+      </div></details>
+
+      <details id={face![0]}><summary><b>{entete(face!).titre}</b><span>{entete(face!).sous}</span></summary><div class="corps">
+        <p>Nadia, Karim ou ton boulanger ne vivent pas la même hausse. Et certains effets arrivent bien plus tard. Touche un élément.</p>
+        <div class="deux">
+          <div class="iceberg">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M27 29 36 12l9 5L56 4l12 11 9 14z" fill="#fff" /><path d="M5 29h90l4 20-13 20-12 21-22 9-20-8-18-21L1 48z" fill="#dcebf6" /></svg>
+            <div class="emerge"><h4>Ce qu'on voit</h4><div class="rang">{haut.map((x, i) => <button type="button" class="puce" data-glace={i} aria-pressed="false">{x.titre}</button>)}</div></div>
+            <div class="immerge"><h4>Ce qu'on voit moins</h4>{bas.map((x, i) => <button type="button" class="puce" data-glace={i + haut.length} aria-pressed={i === 1 ? 'true' : 'false'}>{x.titre}</button>)}</div>
+          </div>
+          <div class="colle"><div class="carte f-papier cadre" id="ici" role="status">
+            {t.iceberg.map((x, i) => <div data-fiche={i} hidden={i !== 4}><p class="etiq">{x.type}</p><h3>{x.titre}</h3><p>{x.texte}</p>{x.sources.length ? <p><Src ids={x.sources} claim={x.texte} /></p> : x.type.includes('Calcul direct') ? <p class="petit doux">Un calcul simple, à heures égales.</p> : <p class="exemple">Texte d'exemple, source à trouver</p>}</div>)}
+          </div></div>
+        </div>
+
+        <h3 id="papillon">🦋 L'effet papillon</h3>
+        <p>Une seule décision, quatre chemins possibles. Touche une aile, puis « pourquoi ? ». Un trait plein : l'effet a été documenté. Un trait en pointillé : c'est une hypothèse.</p>
+        <div class="deux">
+          <div id="ailes">{t.chemins.map((_, i) => <div data-ailes={i} hidden={i !== 2}><Fragment set:html={D.papillon(i)} /></div>)}</div>
+          <div>{t.chemins.map((c, i) => <div data-chemin={i} hidden={i !== 2}>
+            <div class="chaine"><div class="depart">Hausse du SMIC</div>{c.etapes.map((e, j) => <><button type="button" class:list={{ doc: e.sources.length }} data-lien={j} aria-pressed={j === 0 ? 'true' : 'false'}><span>pourquoi ?</span></button><div class={`n ${teinte[c.teinte]}`}>{e.titre}</div></>)}</div>
+            <div class="carte f-lin" role="status">{c.etapes.map((e, j) => <div data-raison={j} hidden={j > 0}><p class="etiq">{e.sources.length ? '📊 Effet observé' : '🔗 Mécanisme possible'}</p><p><strong>{e.titre}.</strong> {e.pourquoi}</p><p><strong>Ce qui peut tout changer :</strong> {e.change}</p>{e.sources.length ? <p><Src ids={e.sources} claim={`${e.titre}.`} /></p> : <p class="exemple">Texte d'exemple, source à trouver</p>}</div>)}</div>
+          </div>)}</div>
+        </div>
+
+        <h3>Maintenant, demain, dans 20 ans</h3>
+        <div class="trois"><p class="arg f-lin"><strong>Maintenant.</strong> La paie des salariés au SMIC monte. Ça se calcule.</p><p class="arg f-lin"><strong>Dans un an ou deux.</strong> Les entreprises et les autres salaires s'adaptent. Ça s'observe, avec du recul.</p><p class="arg f-lin"><strong>Dans 20 ans.</strong> Études, métiers, inégalités. Personne ne peut donner un chiffre sérieux.</p></div>
+      </div></details>
+
+      <details id={autres![0]}><summary><b>{entete(autres!).titre}</b><span>{entete(autres!).sous}</span></summary><div class="corps">
+        <ul><li><strong>Étaler</strong> la hausse sur plusieurs années.</li><li><strong>Compléter</strong> le revenu avec une aide, payée par tous plutôt que par l'employeur.</li><li><strong>Négocier</strong> les salaires métier par métier.</li><li><strong>Ne rien changer</strong> de plus, et garder la hausse automatique. C'est aussi un choix, avec ses effets.</li></ul>
+        <p>Un compromis n'est pas forcément la meilleure réponse. C'est une option de plus.</p>
+        <p><strong>C'est faisable ?</strong> Le gouvernement peut relever le SMIC par <Mot id="decret">décret</Mot>. Changer la règle automatique demanderait un vote du Parlement.</p>
+        <p class="exemple">Texte d'exemple, source à trouver</p>
+      </div></details>
+
+      <details id={qui![0]}><summary><b>{entete(qui!).titre}</b><span>{entete(qui!).sous}</span></summary><div class="corps">
+        <p>On n'a pas encore cherché les positions des huit partis sur le SMIC. On préfère le dire plutôt que de remplir les cases.</p>
+        <p>Tu peux voir <a href={l('qui-pense-quoi/')}>à quoi ça ressemble sur le climat et l'énergie</a>.</p>
+      </div></details>
+
+      <details id={parler![0]}><summary><b>{entete(parler!).titre}</b><span>{entete(parler!).sous}</span></summary><div class="corps">
+        <ul><li>Pour toi, un salaire juste, ça se décide comment ?</li><li>Qui paierait, dans la version que tu préfères ?</li><li>Quelle information pourrait te faire changer d'avis ?</li></ul>
+        <p><strong>Ce qu'on ne sait pas encore :</strong> qui absorberait une très forte hausse, en combien de temps, et si les jeunes changeraient leurs choix d'études.</p>
+        <p class="rang"><a class="bouton" href={l('questionne/apero/')}>La carte de l'apéro</a><Garder id="debat-smic" texte="SMIC : on peut être d'accord sur les chiffres et vouloir l'inverse." sources={[]} /></p>
+      </div></details>
+    </div>
+    <Terrier liens={[['joue/panier/', "Gagner plus et acheter moins, c'est possible"], ['questionne/profils/', 'La même hausse, neuf vies différentes'], ['surprise/#prime', 'Un euro de plus, pas toujours un euro de plus']]} />
+  </div></div>
+</Base>
+<script>
+  const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
+  const parties = $$<HTMLDetailsElement>('.acco > details'), tout = document.getElementById('tout')!;
+  const libelle = () => { tout.textContent = parties.every((d) => d.open) ? 'Tout fermer' : 'Tout ouvrir'; };
+  tout.addEventListener('click', () => { const ouvrir = parties.some((d) => !d.open); for (const d of parties) d.open = ouvrir; libelle(); });
+  for (const d of parties) d.addEventListener('toggle', libelle);
+
+  // Un lien direct vers une partie l'ouvre.
+  function viser() {
+    const c = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+    if (!c) return;
+    const d = c.closest<HTMLDetailsElement>('.acco > details');
+    if (d) d.open = true;
+    c.scrollIntoView();
+  }
+  addEventListener('hashchange', viser); viser();
+
+  for (const b of $$<HTMLButtonElement>('[data-glace]')) b.addEventListener('click', () => {
+    for (const x of $$('[data-glace]')) x.ariaPressed = String(x === b);
+    for (const f of $$('[data-fiche]')) f.hidden = f.dataset.fiche !== b.dataset.glace;
+    if (innerWidth < 781) document.getElementById('ici')!.scrollIntoView({ block: 'nearest' });
+  });
+
+  function aile(i: string, focus = false) {
+    for (const x of $$('[data-ailes]')) x.hidden = x.dataset.ailes !== i;
+    for (const x of $$('[data-chemin]')) x.hidden = x.dataset.chemin !== i;
+    if (focus) document.querySelector<HTMLElement>(`[data-ailes="${i}"] [data-aile="${i}"]`)?.focus({ preventScroll: true });
+  }
+  for (const g of $$<SVGElement>('[data-aile]')) {
+    g.addEventListener('click', () => aile(g.dataset.aile!, true));
+    g.addEventListener('keydown', (e) => { const k = (e as KeyboardEvent).key; if (k === 'Enter' || k === ' ') { e.preventDefault(); aile(g.dataset.aile!, true); } });
+  }
+  for (const c of $$('[data-chemin]')) for (const b of $$<HTMLButtonElement>('[data-lien]', c)) b.addEventListener('click', () => {
+    for (const x of $$('[data-lien]', c)) x.ariaPressed = String(x === b);
+    for (const r of $$('[data-raison]', c)) r.hidden = r.dataset.raison !== b.dataset.lien;
+  });
+</script>
+<style>
+  .entete { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: center; margin: 8px 0 30px; } .image { max-width: 400px; width: 100%; justify-self: center; } @media (max-width: 700px) { .entete { grid-template-columns: minmax(0, 1fr); } .image { max-width: 260px; } }
+  .corps { padding: 4px 22px 28px; display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); } .corps p { margin: 0; } .corps h3 { margin-top: 12px; }
+  .deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; } .trois { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 18px; }
+  @media (max-width: 780px) { .deux { grid-template-columns: minmax(0, 1fr); } } @media (min-width: 781px) { .colle { position: sticky; top: 90px; } }
+  .arg { border-radius: 22px; padding: 20px; display: grid; gap: 10px; align-content: start; }
+  .fig { display: block; font: 800 40px/1 var(--titre); letter-spacing: -0.03em; margin-bottom: 8px; }
+  .etiq { font: 700 15px/1.4 var(--titre); } .cadre { border: var(--bord); } .cadre h3, .cadre p { margin: 0 0 10px; }
+  .iceberg { position: relative; border-radius: 26px; overflow: hidden; background: linear-gradient(#fbeecb 0 236px, #6f9fc6 236px, #41658f); }
+  .iceberg > svg { position: absolute; inset: 0; width: 100%; height: 100%; } .iceberg > div { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 12px; }
+  .emerge { height: 236px; justify-content: flex-end; } .immerge { min-height: 520px; } .iceberg h4 { align-self: flex-start; background: var(--papier); border-radius: 99px; padding: 5px 13px; margin: 0; } .emerge h4 { margin-bottom: auto; } .emerge .rang { justify-content: center; }
+  .iceberg .puce { background: var(--papier); box-shadow: 0 2px 0 #302b4040; text-align: center; } .iceberg .puce[aria-pressed='true'] { background: var(--encre); color: #fff; }
+  #ailes :global(svg) { width: 100%; height: auto; display: block; } #ailes :global(text) { font: 800 21px var(--titre); fill: var(--encre); } #ailes :global(g[data-aile]) { cursor: pointer; } #ailes :global(g[data-aile]:focus-visible) { outline: none; } #ailes :global(g[data-aile]:focus-visible path) { stroke: var(--violet); stroke-width: 7; }
+  .chaine { display: grid; justify-items: center; margin-bottom: 16px; } .chaine .n, .depart { border-radius: 16px; padding: 12px 18px; font: 700 16px/1.25 var(--titre); text-align: center; min-width: min(260px, 100%); } .depart { background: var(--violet); color: #fff; }
+  .chaine button { border: 0; background: none; cursor: pointer; min-height: 58px; padding: 0 10px; position: relative; font-size: 15px; } .chaine button::before { content: ''; position: absolute; left: 50%; inset-block: 0; border-left: 3px dashed var(--encre); } .chaine button.doc::before { border-left-style: solid; }
+  .chaine button span { position: relative; background: var(--papier); padding: 4px 10px; border-radius: 99px; text-decoration: underline; text-underline-offset: 3px; } .chaine button[aria-pressed='true'] span { background: var(--violet); color: #fff; text-decoration: none; }
+</style>

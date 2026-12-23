@@ -39,7 +39,12 @@ To publish, a second person fills in `relecteur: { nom: …, date: … }` and se
 - The eight parties are those of the eight largest Assemblée groups. If group sizes change the ranking, the build fails.
 - Seats add up to 577, and energy figures add up to their totals.
 - `publie` requires a named reviewer, and every cited source must have been read in the original.
+- New content (lesson, SMIC debate, profiles, calendar, déclics, true/false) follows the same rules.
+- Text with no source shows « Texte d'exemple » and blocks the public build.
 - While a dossier is unreviewed, every page shows a banner and `noindex`.
+
+## Site structure
+Five entries (`src/lib/portes.ts`): Je découvre, Je m'informe, Je me questionne, Je compare, Je joue. The site name is in `src/lib/marque.ts`; drawings are in `src/lib/dessins.js`. `docs/experience/` holds the approved prototype and its audit.
 
 ## Where things are
 

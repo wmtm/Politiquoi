@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import Terrier from '../../components/Terrier.astro';
+import Src from '../../components/Src.astro';
+import { vraiFaux } from '../../lib/contenu.ts';
+import { l } from '../../lib/liens.ts';
+const m = vraiFaux.manches;
+---
+<Base titre="Vrai, faux ou ça dépend ?" description="Quatre phrases, quatre explications. Sans note à la fin." univers="joue">
+  <div class="page"><div class="large">
+    <a class="retour" href="../">‹ Je joue</a>
+    <div class="lire pile etire">
+      <h1>Vrai, faux ou ça dépend ?</h1>
+      <p>Pas de note à la fin. Juste des explications.</p>
+      {m.map((q, i) => <section class="carte f-rose pile manche" data-manche={i} data-bonne={q.reponse}>
+        <p class="petit">Phrase {i + 1} sur {m.length}</p>
+        <h2 tabindex="-1">{q.phrase}</h2>
+        <p class="rang" role="group" aria-label="Ta réponse">{['Vrai', 'Faux', 'Ça dépend'].map((r) => <button type="button" class="puce bl" data-reponse={r} aria-pressed="false">{r}</button>)}</p>
+        <div role="status"><div class="pile" data-explication hidden>
+          <p class="gros-texte" data-verdict>Réponse : {q.reponse.toLowerCase()}.</p>
+          <p>{q.explication}</p>
+          <p><Src ids={q.sources} claim={q.explication} /></p>
+          <button type="button" class="bouton" data-suite>La suite</button>
+        </div></div>
+      </section>)}
+      <section class="carte f-rose pile" data-manche={m.length}>
+        <h2 tabindex="-1">Et voilà, {m.length} déclics.</h2>
+        <p>« Ça dépend » n'est pas une esquive. C'est la bonne réponse quand les preuves varient, pas quand elles sont claires.</p>
+        <p class="rang"><a class="bouton" href={l('surprise/')}>Surprends-moi</a><a href={l('decouvre/')}>Revenir aux bases</a></p>
+      </section>
+    </div>
+    <Terrier liens={[['on-joue/fait-ou-opinion/', 'Fait ou opinion ? Un autre réflexe'], ['joue/panier/', 'Le paradoxe des prix, en images']]} />
+  </div></div>
+</Base>
+<script>
+  const manches = [...document.querySelectorAll<HTMLElement>('[data-manche]')];
+  // Une phrase à la fois. Sans JavaScript, tout reste lisible.
+  const montrer = (i: number) => manches.forEach((s, j) => { s.hidden = j !== i; });
+  montrer(0);
+  manches.forEach((s, i) => {
+    for (const b of s.querySelectorAll<HTMLButtonElement>('[data-reponse]')) b.addEventListener('click', () => {
+      for (const x of s.querySelectorAll<HTMLButtonElement>('[data-reponse]')) x.ariaPressed = String(x === b);
+      const bonne = s.dataset.bonne!;
+      s.querySelector('[data-verdict]')!.textContent = `${b.dataset.reponse === bonne ? 'Oui : ' : 'Plutôt : '}${bonne.toLowerCase()}.`;
+      s.querySelector<HTMLElement>('[data-explication]')!.hidden = false;
+    });
+    s.querySelector('[data-suite]')?.addEventListener('click', () => { montrer(i + 1); manches[i + 1]!.querySelector('h2')!.focus(); });
+  });
+</script>

@@ -1,0 +1,24 @@
+# Vrai, faux ou ça dépend
+statut: brouillon
+relecteur: null
+manches:
+  - phrase: « Il faut toujours 289 voix pour voter une loi. »
+    reponse: Faux
+    explication: Une loi ordinaire passe en général avec plus de « pour » que de « contre ». Et la majorité absolue est aujourd'hui de 288.
+    sources:
+      - an-votes
+  - phrase: « Quand l'inflation baisse, les prix baissent. »
+    reponse: Faux
+    explication: "Petit piège ! Voici pourquoi : l'inflation est la vitesse de hausse. Plus lente, c'est encore une hausse."
+    sources:
+      - insee-inflation
+  - phrase: « Augmenter le salaire minimum détruit des emplois. »
+    reponse: Ça dépend
+    explication: Les études trouvent des effets différents selon la hausse, le secteur et la méthode. « Toujours » et « jamais » sont tous les deux trop simples.
+    sources:
+      - smic-experts-2026
+  - phrase: « Un budget peut passer sans vote des députés sur le texte. »
+    reponse: Vrai
+    explication: C'est ce que permet le 49.3. Les députés peuvent en revanche voter pour renverser le gouvernement.
+    sources:
+      - an-plf-2027

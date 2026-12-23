@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import { l } from '../lib/liens.ts';
+const qui = ['Je pars vraiment de zéro.', "Je connais quelques trucs, mais je m'y perds.", "Je suis l'actu et j'aimerais mieux comprendre.", "J'aime creuser et confronter les idées."];
+const temps = ['Une petite minute', 'Trois à cinq minutes', 'Un vrai moment pour moi'];
+const c = {
+  declic: ['surprise/', 'Un petit déclic'], lecon: ['decouvre/gauche-droite/', 'Gauche, droite… et le reste ?'], jeu: ['joue/vrai-faux/', 'Vrai, faux ou ça dépend ?'],
+  bases: ['decouvre/', 'Les bases, à ton rythme'], actu: ['actu/#budget-2027', 'Le budget et le 49.3'], smic: ['questionne/smic/', 'Le débat sur le SMIC'],
+  apero: ['questionne/apero/', "La question de l'apéro"], face: ['questionne/smic/#face-cachee', 'La face cachée du SMIC'],
+};
+const table = [[c.declic, c.lecon, c.lecon], [c.declic, c.jeu, c.bases], [c.actu, c.actu, c.smic], [c.apero, c.face, c.smic]];
+---
+<Base titre="Par où commencer ?" description="Deux questions facultatives pour te proposer un point de départ. Rien sur tes idées.">
+  <div class="page"><div class="lire pile">
+    <a class="retour" href={l()}>Passer, je me débrouille</a>
+    <h1>Deux questions, et c'est tout.</h1>
+    <p>On ne te demande ni tes idées, ni ton vote. Tes réponses restent dans ton navigateur.</p>
+    <h2 id="q1">Tu en es où avec la politique ?</h2>
+    <div class="pile" role="group" aria-labelledby="q1">{qui.map((t, i) => <button type="button" class="puce" data-qui={i} aria-pressed="false">{t}</button>)}</div>
+    <h2 id="q2">Tu as combien de temps ?</h2>
+    <div class="rang" role="group" aria-labelledby="q2">{temps.map((t, i) => <button type="button" class="puce" data-temps={i} aria-pressed="false">{t}</button>)}</div>
+    <div role="status">{table.flatMap((ligne, a) => ligne.map(([v, n], b) => <div class="carte f-jaune pile" data-conseil={`${a}-${b}`} hidden>
+      <p>Et si tu commençais par là ?</p><h2>{n}</h2>
+      <p class="rang"><a class="bouton" href={l(v!)}>C'est parti</a><a href={l()}>Non merci, je me balade</a></p>
+      <p class="petit">Ça ne ferme aucune porte. Tu peux revenir ici depuis « Mes outils ».</p>
+    </div>))}</div>
+    <p><button type="button" class="lien" id="oublier" hidden>Effacer mes réponses</button></p>
+  </div></div>
+</Base>
+<script>
+  const CLE = 'politiquoi.depart';
+  const $$ = (s: string) => [...document.querySelectorAll<HTMLElement>(s)];
+  let a: string | null = null, b: string | null = null;
+  function peindre(defiler = false) {
+    for (const x of $$('[data-qui]')) x.ariaPressed = String(x.dataset.qui === a);
+    for (const x of $$('[data-temps]')) x.ariaPressed = String(x.dataset.temps === b);
+    for (const x of $$('[data-conseil]')) { x.hidden = x.dataset.conseil !== `${a}-${b}`; if (!x.hidden && defiler) x.scrollIntoView({ block: 'nearest' }); }
+    document.getElementById('oublier')!.hidden = a === null && b === null;
+  }
+  function garder() {
+    try {
+      localStorage.setItem(CLE, JSON.stringify([a, b]));
+      // Le temps disponible règle la profondeur proposée dans la leçon.
+      if (b !== null) localStorage.setItem('politiquoi.profondeur', b);
+    } catch { /* les réponses valent pour cette visite */ }
+  }
+  try { [a, b] = JSON.parse(localStorage.getItem(CLE) ?? '[null,null]'); } catch { /* rien à reprendre */ }
+  for (const x of $$('[data-qui]')) x.addEventListener('click', () => { a = x.dataset.qui!; garder(); peindre(true); });
+  for (const x of $$('[data-temps]')) x.addEventListener('click', () => { b = x.dataset.temps!; garder(); peindre(true); });
+  document.getElementById('oublier')!.addEventListener('click', () => {
+    a = b = null;
+    try { localStorage.removeItem(CLE); localStorage.removeItem('politiquoi.profondeur'); } catch { /* rien à effacer */ }
+    peindre();
+  });
+  peindre();
+</script>

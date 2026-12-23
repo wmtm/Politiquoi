@@ -1,1 +1,17 @@
-{ "extends": "astro/tsconfigs/strict", "include": [".astro/types.d.ts", "**/*"], "exclude": ["dist", "apercu", "node_modules"], "compilerOptions": { "allowImportingTsExtensions": true, "noEmit": true } }
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [
+    ".astro/types.d.ts",
+    "**/*"
+  ],
+  "exclude": [
+    "apercu",
+    "dist",
+    "docs",
+    "node_modules"
+  ],
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "noEmit": true
+  }
+}

@@ -1,0 +1,101 @@
+# La leçon « Gauche, droite… et le reste ? »
+statut: brouillon
+relecteur: null
+id: gauche-droite
+essentiel: En politique française, « gauche » et « droite » sont deux grandes familles d'idées. Elles aident à se repérer, comme un plan de ville. <b>Mais un plan n'est pas la ville :</b> deux personnes de gauche peuvent être en désaccord, et deux personnes de droite aussi.
+comprendre: "<p>Les mots viennent de 1789. Les députés débattent d'une question : le roi peut-il bloquer leurs décisions, avec un [[veto|veto]] ? D'après le récit le plus courant, ceux qui disent oui se placent à droite dans la salle, ceux qui disent non à gauche.</p><p>Depuis, les sujets ont changé, et le contenu des deux mots aussi. Aujourd'hui, on associe souvent la gauche à la réduction des inégalités et au rôle de l'État. On associe souvent la droite à la responsabilité individuelle, à l'ordre et à la liberté d'entreprendre.</p><p><b>« Souvent » ne veut pas dire « toujours ».</b> Il existe une droite qui défend un État fort, et une gauche très attachée aux libertés individuelles.</p>"
+comprendre_sources:
+  - an-pion-2913
+  - an-cr-veto-2024
+creuser: <h3>Et le centre ?</h3><p>Ce n'est pas forcément une moyenne. On y trouve des partis qui veulent prendre des idées des deux côtés, et d'autres qui ont leur propre tradition.</p><h3>Et les « extrêmes » ?</h3><p>Les mots « extrême gauche » et « extrême droite » n'ont pas une définition unique. Certains chercheurs regardent les idées, d'autres le rapport à la démocratie. Beaucoup de partis refusent ces étiquettes. Sur le site, chaque emploi dira qui parle et selon quelle définition.</p><h3>Et ailleurs ?</h3><p>Le même mot change de sens selon les pays. Aux États-Unis, « liberal » désigne plutôt la gauche. En France, « libéral » évoque souvent la liberté économique.</p>
+autrement:
+  - <b>Imagine une bibliothèque.</b> Ranger les livres en deux rayons aide à s'y retrouver. Mais savoir qu'un livre est dans le rayon « romans » ne te dit pas de quoi il parle.
+  - <b>Imagine un repas de famille.</b> Ta tante veut plus d'aide pour les plus pauvres et tient beaucoup aux traditions. Ton cousin veut moins d'impôts et plus de libertés pour les couples. Qui est à gauche, qui est à droite ? Sur certains sujets, ils échangeraient leurs places.
+  - <b>En image :</b> pense à une table de mixage. Un seul bouton ne suffit pas pour décrire une chanson. Il y a les basses, les aigus, le volume. Les idées politiques, pareil.
+axes:
+  - nom: Le partage des richesses
+    choix:
+      - Redistribuer davantage
+      - Prélever moins
+  - nom: Le rôle de l'État
+    choix:
+      - Intervenir plus
+      - Laisser faire le marché
+  - nom: La société
+    choix:
+      - Faire évoluer les normes
+      - Préserver les traditions
+  - nom: Les règles
+    choix:
+      - Le choix de chacun
+      - Des règles communes
+  - nom: L'Europe
+    choix:
+      - Décider plus en France
+      - Décider plus dans l'UE
+  - nom: L'environnement
+    choix:
+      - D'abord le protéger
+      - D'abord l'activité
+personnages:
+  - nom: Nadia
+    positions:
+      - 0
+      - 0
+      - 1
+      - 1
+      - 0
+      - 0
+    look:
+      haut: "#a65f7d"
+      coupe: chignon
+      peau: "#c98b66"
+      tif: "#2a2030"
+    phrase: veut plus de partage des richesses et tient aux traditions
+  - nom: Hugo
+    positions:
+      - 1
+      - 1
+      - 0
+      - 0
+      - 1
+      - 1
+    look:
+      haut: "#6f9f82"
+      coupe: court
+      peau: "#f0c7a8"
+      tif: "#8b5430"
+    phrase: fait confiance au marché et veut faire évoluer la société
+  - nom: Lucie
+    positions:
+      - 0
+      - 1
+      - 0
+      - 1
+      - 1
+      - 0
+    look:
+      haut: "#6f9fc6"
+      coupe: boucles
+      peau: "#8d5a41"
+      tif: "#241d2c"
+    phrase: veut plus de partage et aussi laisser faire le marché
+questions:
+  - question: Si quelqu'un veut plus d'aides sociales, sais-tu ce qu'il pense des traditions ?
+    reponses:
+      - Oui, forcément
+      - Non, pas forcément
+    bonne: 1
+    explication: Ce sont deux lignes différentes. On peut combiner les deux de toutes les façons.
+  - question: Le sens de « gauche » et « droite » est-il resté le même depuis 1789 ?
+    reponses:
+      - Oui
+      - Non
+    bonne: 1
+    explication: Le débat de départ portait sur le pouvoir du roi. Les sujets ont changé depuis.
+  - question: Au centre, on pense forcément « entre les deux » sur tout ?
+    reponses:
+      - Oui
+      - Non
+    bonne: 1
+    explication: Un parti du centre peut avoir une position très nette sur un sujet.

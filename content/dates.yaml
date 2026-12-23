@@ -1,0 +1,39 @@
+# Calendrier. « confirmee: false » tant que la date peut bouger.
+statut: brouillon
+relecteur: null
+dates:
+  - date: 2027-01-18
+    titre: Débat sur les réseaux sociaux et les mineurs
+    confirmee: false
+    passe: Le projet de loi est déposé à l'Assemblée. Le débat est annoncé pour les 18 et 19 janvier.
+    enjeu: Il pourrait changer les règles d'accès selon l'âge.
+    sources:
+      - gouv-conseil-1712
+  - date: 2027-01-29
+    titre: Première estimation du PIB de fin 2026
+    confirmee: true
+    passe: L'INSEE dira, à 7 h 30, si l'activité a encore reculé.
+    enjeu: Ce chiffre nourrit les débats sur l'emploi et le budget. Il peut être corrigé ensuite.
+    sources:
+      - insee-pib-t3-2026
+  - date: 2027-02-26
+    titre: PIB de fin 2026, version détaillée
+    confirmee: true
+    passe: L'INSEE complète sa première estimation, à 8 h 45.
+    enjeu: On y verra mieux d'où vient la hausse ou la baisse.
+    sources:
+      - insee-pib-t3-2026
+  - date: 2027-04-18
+    titre: Présidentielle, premier tour
+    confirmee: false
+    passe: Date annoncée. Le décret officiel n'est pas encore paru.
+    enjeu: Les électeurs départagent les candidats. Deux restent, sauf si l'un obtient tout de suite la majorité.
+    sources:
+      - gouv-presidentielle
+  - date: 2027-05-02
+    titre: Présidentielle, second tour
+    confirmee: false
+    passe: Date annoncée, liée à celle du premier tour.
+    enjeu: Le choix du prochain président ou de la prochaine présidente.
+    sources:
+      - gouv-presidentielle

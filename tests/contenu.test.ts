@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import * as contenu from '../src/lib/contenu.ts';
-import { verifier } from '../src/lib/regles.ts';
+import { sansSource, verifier } from '../src/lib/regles.ts';
 import { chercher, termes } from '../src/scripts/chercher.ts';
 import { hemicycle, interrogation } from '../src/lib/points.ts';
 
@@ -37,4 +37,12 @@ test('la recherche comprend les questions ordinaires', () => {
   assert.match(premier("Quelles sont les différences entre la gauche et la droite ?"), /différence/);
   assert.deepEqual(chercher('qui est ce que', contenu.recherche), []);
   assert.deepEqual(termes("C'est quoi le 49.3 ?"), ['49', '3']);
+});
+test('les textes d’exemple sont signalés et bloquent la version publique', () => {
+  assert.ok(sansSource(contenu).length > 0);
+  assert.match(verifier(contenu, true).join('\n'), /texte\(s\) d'exemple sans source/);
+});
+test('les nouveaux contenus sont soumis aux mêmes règles', () => {
+  const c = copie(); c.lecon.statut = 'publie';
+  assert.match(verifier(c).join('\n'), /lecon : « publie » sans relecteur/);
 });

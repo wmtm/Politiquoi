@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import Terrier from '../../components/Terrier.astro';
+import Src from '../../components/Src.astro';
+import { D } from '../../lib/dessins.js';
+import { profils } from '../../lib/contenu.ts';
+const p = profils.profils;
+---
+<Base titre="Et pour quelqu'un d'autre ?" description="La hausse du SMIC vue par neuf personnes inventées." univers="questionne">
+  <div class="page"><div class="large">
+    <a class="retour" href="../">‹ Je me questionne</a>
+    <div class="pile"><h1>La même hausse, neuf vies.</h1><p class="gros-texte">Le SMIC augmente. Choisis quelqu'un, et regarde ce que ça change.</p></div>
+    <div class="gens" role="group" aria-label="Choisir un personnage">{p.map((x, i) => <button type="button" data-qui={i} aria-pressed={i === 1 ? 'true' : 'false'}><Fragment set:html={D.svg(140, 125, D.gens(70, 112, 0.8, x.look), 'dessin')} />{x.role}</button>)}</div>
+    <div id="fiche" role="status">{p.map((x, i) => <div class="carte f-menthe" data-fiche={i} hidden={i !== 1}>
+      <h2>{x.nom}</h2>
+      <div class="trois"><p><strong>Directement</strong><br />{x.direct}</p><p><strong>Peut-être, ensuite</strong><br />{x.ensuite}</p><p><strong>Ça dépend de</strong><br />{x.depend}</p></div>
+      {x.sources.length ? <p><Src ids={x.sources} claim={x.direct} /></p> : <p class="exemple">Texte d'exemple, source à trouver</p>}
+    </div>)}</div>
+    <div class="lire" style="margin-top:24px"><p>Ces personnes n'existent pas. Deux artisans, deux étudiantes ou deux retraités peuvent vivre des situations opposées.</p><p>On ne te demande rien sur ta vie, et on n'en déduit rien sur ton vote.</p></div>
+    <Terrier liens={[['questionne/smic/#face-cachee', 'Ce qui bouge sous la surface'], ['joue/panier/', 'Gagner plus, acheter moins']]} />
+  </div></div>
+</Base>
+<script>
+  const b = [...document.querySelectorAll<HTMLButtonElement>('[data-qui]')], f = [...document.querySelectorAll<HTMLElement>('[data-fiche]')];
+  for (const x of b) x.addEventListener('click', () => {
+    for (const y of b) y.ariaPressed = String(y === x);
+    for (const y of f) y.hidden = y.dataset.fiche !== x.dataset.qui;
+    if (innerWidth < 900) document.getElementById('fiche')!.scrollIntoView({ block: 'nearest' });
+  });
+</script>
+<style>
+  .gens { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 8px; margin: 26px 0 18px; } @media (max-width: 900px) { .gens { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .gens button { border: 0; border-radius: 20px; background: var(--papier); padding: 0 4px 11px; cursor: pointer; font: 700 15px/1.2 var(--titre); overflow: hidden; overflow-wrap: anywhere; } .gens button[aria-pressed='true'] { background: var(--encre); color: #fff; }
+  .trois { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 18px; margin: 16px 0; } .trois p { margin: 0; }
+</style>

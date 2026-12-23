@@ -1,0 +1,133 @@
+---
+import Base from '../../layouts/Base.astro';
+import Dessin from '../../components/Dessin.astro';
+import Terrier from '../../components/Terrier.astro';
+import Garder from '../../components/Garder.astro';
+import Src from '../../components/Src.astro';
+import { D } from '../../lib/dessins.js';
+import { lecon } from '../../lib/contenu.ts';
+import { avecMots, duree } from '../../lib/texte.ts';
+const t = lecon;
+const niveaux = [t.essentiel, t.comprendre, t.creuser];
+const noms = ["⚡ L'essentiel", '💡 Je comprends', '🔍 Je creuse'];
+---
+<Base titre="Gauche, droite… et le reste ?" description="D'où viennent les mots gauche et droite, et pourquoi une seule ligne ne suffit pas." univers="decouvre">
+  <div class="page"><div class="large">
+    <a class="retour" href="../">‹ Je découvre</a>
+    <div class="entete">
+      <h1>Gauche, droite… et le reste ?</h1>
+      <figure><Dessin nom="salle" /><figcaption class="petit doux">Paris et Versailles, 1789 : une salle, une question, deux côtés. Dessin inventé, pas une scène d'époque.</figcaption></figure>
+    </div>
+
+    <div class="lire pile etire">
+      <div class="niveaux" role="group" aria-label="Profondeur de lecture">{noms.map((n, i) => <button type="button" data-niveau={i} aria-pressed={i === 0 ? 'true' : 'false'}>{n}<small>{duree(niveaux.slice(0, i + 1).join(' '))}</small></button>)}</div>
+      <div class="couche" data-couche="0"><p class="gros-texte" set:html={t.essentiel} /></div>
+      <div class="couche pile" data-couche="1"><div set:html={avecMots(t.comprendre)} /><p><Src ids={t.comprendre_sources} claim="La gauche et la droite sont nées en 1789 d'un débat sur le veto du roi." /> Les récits varient, et celui-ci doit encore être confirmé par un historien.</p></div>
+      <div class="couche pile" data-couche="2"><div set:html={t.creuser} /><p class="exemple">Texte d'exemple, source à trouver</p></div>
+      <p class="rang"><button type="button" class="bouton clair" id="autre">✋ Attends, explique-moi autrement</button><button type="button" class="lien" id="oral" hidden>🎧 J'ai la flemme de lire</button></p>
+      <div id="autrement" class="carte f-jaune" role="status" hidden></div>
+      <template id="variantes">{t.autrement.map((x) => <p set:html={x} />)}</template>
+      <p class="nua">« Non, la politique ne se résume pas à gauche contre droite. » Voici six lignes au lieu d'une.</p>
+    </div>
+
+    <section class="carte f-papier spectre" aria-labelledby="pers">
+      <div>
+        <h2 id="pers">Déplace un personnage</h2>
+        <p style="margin:12px 0">Il n'existe pas. Change une ligne : les autres restent où elles sont.</p>
+        <div class="rang" role="group" aria-label="Choisir un personnage">{t.personnages.map((p, i) => <button type="button" class="puce" data-perso={i} data-depart={JSON.stringify(p.positions)} aria-pressed={i === 0 ? 'true' : 'false'}>{p.nom}</button>)}</div>
+        {t.axes.map((a, i) => <div class="axe" role="group" aria-label={a.nom}><p>{a.nom}</p>{a.choix.map((c, j) => <button type="button" class="puce bl" data-axe={i} data-choix={j} aria-pressed={t.personnages[0]!.positions[i] === j ? 'true' : 'false'}>{c}</button>)}</div>)}
+      </div>
+      <div class="portrait">
+        {t.personnages.map((p, i) => <div data-portrait={i} hidden={i > 0}><Fragment set:html={D.svg(300, 250, `<circle cx="150" cy="140" r="112" fill="${D.c.miel}"/>${D.gens(150, 166, 1.05, p.look)}`, 'dessin')} /></div>)}
+        <div role="status">
+          {t.personnages.map((p, i) => <div data-bilan={i} hidden={i > 0}><p class="gros-texte">{p.nom}, à gauche ou à droite ?</p><p>Ça dépend de la ligne que tu regardes. <span data-intact>{p.nom} {p.phrase}. Ça va très bien ensemble.</span><span data-bouge hidden>Tu viens de changer un avis, et le reste n'a pas bougé.</span> Dans la vraie vie, on est aussi souvent entre les deux.</p></div>)}
+        </div>
+      </div>
+    </section>
+
+    <div class="lire pile etire" style="margin-top:34px">
+      <details class="pli carte f-bleu"><summary>Trois questions, si ça te dit</summary>
+        <div class="pile">{t.questions.map((q, i) => <div data-question={i} data-bonne={q.bonne}><p><b>{q.question}</b></p><p class="rang" style="margin:8px 0">{q.reponses.map((r, j) => <button type="button" class="puce" data-reponse={j} aria-pressed="false">{r}</button>)}</p><p role="status" data-retour></p><template>{q.explication}</template></div>)}</div>
+      </details>
+      <section class="carte f-menthe pile"><h2>Ce qu'il faut retenir</h2>
+        <ul><li>Gauche et droite aident à se repérer. Ce ne sont pas des boîtes fermées.</li><li>Leur sens a changé depuis 1789.</li><li>Une seule ligne ne suffit pas pour décrire des idées.</li></ul>
+        <p class="rang"><Garder id="lecon-gauche-droite" texte="Gauche et droite sont un plan, pas la ville." sources={[]} /><button type="button" class="bouton" id="fini">J'ai compris l'idée</button></p>
+      </section>
+    </div>
+    <Terrier liens={[['qui-pense-quoi/', 'Et les partis, ils disent quoi ?'], ['questionne/smic/', 'Un vrai débat, avec tous ses arguments'], ['surprise/#288', "Pourquoi 289 n'est plus la majorité"]]} />
+  </div></div>
+</Base>
+<script>
+  const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s)!, $$ = <T extends Element = HTMLElement>(s: string) => [...document.querySelectorAll<T>(s)];
+  const retient = (v: string) => { try { if (localStorage.getItem('politiquoi.lecon') !== 'finie') localStorage.setItem('politiquoi.lecon', v); } catch { /* facultatif */ } };
+  retient('commencee');
+
+  // Trois profondeurs : on ajoute, on ne remplace pas. La place de lecture ne bouge pas.
+  const niveaux = $$<HTMLButtonElement>('[data-niveau]');
+  function profondeur(n: number) {
+    for (const b of niveaux) b.ariaPressed = String(Number(b.dataset.niveau) === n);
+    for (const c of $$('[data-couche]')) c.hidden = Number(c.dataset.couche) > n;
+  }
+  for (const b of niveaux) b.addEventListener('click', () => profondeur(Number(b.dataset.niveau)));
+  let depart = 0;
+  try { depart = Number(localStorage.getItem('politiquoi.profondeur')) || 0; } catch { /* essentiel par défaut */ }
+  profondeur(depart);
+
+  let k = 0;
+  const variantes = [...$<HTMLTemplateElement>('#variantes').content.children];
+  $('#autre').addEventListener('click', () => {
+    const a = $('#autrement'); a.hidden = false; a.replaceChildren(variantes[k++ % variantes.length]!.cloneNode(true));
+    $('#autre').textContent = '✋ Encore une autre façon';
+  });
+
+  // Lecture à voix haute : seulement avec une voix française installée sur l'appareil.
+  const oral = $('#oral'), synthese = window.speechSynthesis;
+  const voix = () => synthese?.getVoices().find((v) => v.lang.startsWith('fr') && v.localService);
+  const montrer = () => { if (voix()) oral.hidden = false; };
+  montrer(); synthese?.addEventListener?.('voiceschanged', montrer);
+  const repos = "🎧 J'ai la flemme de lire";
+  oral.addEventListener('click', () => {
+    if (synthese.speaking) { synthese.cancel(); oral.textContent = repos; return; }
+    const u = new SpeechSynthesisUtterance($$('[data-couche]').filter((x) => !x.hidden).map((x) => x.innerText).join(' '));
+    u.voice = voix()!; u.lang = 'fr-FR'; u.onend = () => { oral.textContent = repos; };
+    synthese.speak(u); oral.textContent = 'Arrêter la lecture';
+  });
+  addEventListener('pagehide', () => synthese?.cancel());
+
+  // Le personnage : chaque ligne bouge seule.
+  let p = 0;
+  const axes = $$<HTMLButtonElement>('[data-axe]');
+  const etats = $$('[data-perso]').map((_, i) => new Map<string, string>(i === 0 ? axes.filter((b) => b.ariaPressed === 'true').map((b) => [b.dataset.axe!, b.dataset.choix!]) : []));
+  // Les positions de départ des autres personnages viennent de la page elle-même.
+  for (const [i, b] of $$('[data-perso]').entries()) if (i) for (const [j, c] of JSON.parse(b.dataset.depart!).entries()) etats[i]!.set(String(j), String(c));
+  const depart0 = etats.map((m) => JSON.stringify([...m].sort()));
+  function peindre() {
+    for (const b of $$('[data-perso]')) b.ariaPressed = String(Number(b.dataset.perso) === p);
+    for (const b of axes) b.ariaPressed = String(etats[p]!.get(b.dataset.axe!) === b.dataset.choix);
+    for (const x of $$('[data-portrait]')) x.hidden = Number(x.dataset.portrait) !== p;
+    for (const x of $$('[data-bilan]')) x.hidden = Number(x.dataset.bilan) !== p;
+    const intact = JSON.stringify([...etats[p]!].sort()) === depart0[p];
+    $(`[data-bilan="${p}"] [data-intact]`).hidden = !intact; $(`[data-bilan="${p}"] [data-bouge]`).hidden = intact;
+  }
+  for (const b of $$('[data-perso]')) b.addEventListener('click', () => { p = Number(b.dataset.perso); peindre(); });
+  for (const b of axes) b.addEventListener('click', () => { etats[p]!.set(b.dataset.axe!, b.dataset.choix!); peindre(); });
+
+  for (const q of $$('[data-question]')) for (const b of q.querySelectorAll<HTMLButtonElement>('[data-reponse]')) b.addEventListener('click', () => {
+    for (const x of q.querySelectorAll<HTMLButtonElement>('[data-reponse]')) x.ariaPressed = String(x === b);
+    q.querySelector('[data-retour]')!.textContent = (b.dataset.reponse === q.dataset.bonne ? 'Exactement. ' : 'Petit piège ! Voici pourquoi. ') + q.querySelector('template')!.content.textContent;
+  });
+  $('#fini').addEventListener('click', () => {
+    try { localStorage.setItem('politiquoi.lecon', 'finie'); } catch { /* facultatif */ }
+    const z = $('#dit'); z.textContent = 'Un déclic de plus !'; setTimeout(() => { z.textContent = ''; }, 2600);
+  });
+</script>
+<style>
+  .entete { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px; align-items: center; margin: 8px 0 26px; } figure { margin: 0; } figcaption { margin-top: 8px; }
+  @media (max-width: 780px) { .entete { grid-template-columns: minmax(0, 1fr); } }
+  .niveaux { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: var(--lin); border-radius: 22px; padding: 5px; }
+  .niveaux button { border: 0; background: none; border-radius: 18px; min-height: 54px; padding: 7px 4px; cursor: pointer; font: 700 16px/1.2 var(--titre); } .niveaux small { display: block; font: 400 14px/1.3 var(--texte); } .niveaux button[aria-pressed='true'] { background: var(--encre); color: #fff; }
+  .couche :global(h3) { margin: 18px 0 8px; } .couche :global(p) { margin-bottom: 0.8em; }
+  .spectre { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; margin-top: 34px; align-items: start; }
+  .axe { padding: 13px 0; border-top: var(--bord); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; } .axe p { grid-column: 1 / -1; font-weight: 700; } .axe .puce { border-radius: 16px; }
+  .portrait { position: sticky; top: 90px; } @media (max-width: 780px) { .spectre { grid-template-columns: minmax(0, 1fr); } .portrait { position: static; } }
+</style>

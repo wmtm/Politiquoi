@@ -1,25 +1,8 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Icone from '../../components/Icone.astro';
-import { sujets } from '../../lib/contenu.ts';
+// Ancienne adresse, gardée pour les liens déjà partagés.
 import { l } from '../../lib/liens.ts';
-const pret = sujets.filter((s) => s.pret), suite = sujets.filter((s) => s.prochain), reste = sujets.filter((s) => !s.pret && !s.prochain);
+import { PORTES } from '../../lib/portes.ts';
+const vers = l('questionne/'), nom = PORTES.find((p) => p.id === 'questionne')!.nom;
 ---
-<Base titre="Les idées" description="Les sujets politiques, un par un : faits, désaccords, propositions, sources." univers="les-idees">
-  <section class="bande"><div class="large"><div class="tete" style="margin:0"><h1>Les idées</h1><p class="intro">Un sujet n'ouvre que lorsqu'il est assez documenté. Pour l'instant, il y en a un.</p></div></div></section>
-  {pret.map((s) => <a class={`sujet f-${s.teinte}`} href={l(`les-idees/${s.id}/`)}><Icone nom={s.icone} taille={190} /><strong>{s.nom}</strong><span class="bouton">Ouvrir le dossier</span></a>)}
-  <section class="bande"><div class="large duo">
-    <div><h2>Les prochains</h2><ul class="file">{suite.map((s) => <li><span class={`rondel f-${s.teinte}`}><Icone nom={s.icone} taille={34} /></span>{s.nom}</li>)}</ul></div>
-    <div><h2>Plus tard</h2><ul class="tard">{reste.map((s) => <li><Icone nom={s.icone} taille={24} />{s.nom}</li>)}</ul></div>
-  </div></section>
-  <section class="outils">
-    <a class="f-lavande" href={l('qui-pense-quoi/')}><strong>Qui pense quoi ?</strong><span>Compare les partis, question par question.</span></a>
-    <a class="f-jaune" href={l('les-idees/climat-energie/#commun')}><strong>On est d'accord, en fait ?</strong><span>Ce que des partis différents ont en commun.</span></a>
-    <a class="f-peche" href={l('partis/')}><strong>Les partis</strong><span>Qui sont les huit, et pourquoi eux.</span></a>
-  </section>
-</Base>
-<style>
-  .sujet { display: grid; justify-items: start; gap: 24px; padding: clamp(36px, 6vw, 88px) var(--cote); border-block: var(--bord); text-decoration: none; position: relative; overflow: hidden; } .sujet strong { font: 800 clamp(48px, 9.5vw, 136px)/0.9 var(--titre); letter-spacing: -0.055em; max-width: 7em; } .sujet :global(.icone) { position: absolute; right: 4vw; top: -4%; width: min(36vw, 480px); height: 108%; fill: var(--jaune); stroke-width: 1; } @media (max-width: 700px) { .sujet :global(.icone) { opacity: 0.45; } } .sujet strong, .sujet .bouton { position: relative; }
-  .file { list-style: none; padding: 0; margin-top: 26px; } .file li { display: flex; align-items: center; gap: 18px; font: 800 clamp(23px, 2.6vw, 34px)/1.1 var(--titre); letter-spacing: -0.02em; margin: 0 0 16px; } .rondel { width: 66px; height: 66px; border-radius: 50%; border: var(--bord); display: grid; place-items: center; flex: none; } .tard { list-style: none; padding: 0; margin-top: 26px; columns: 2; } .tard li { display: flex; gap: 10px; align-items: center; margin: 0 0 14px; line-height: 1.25; break-inside: avoid; } .tard :global(svg) { flex: none; } @media (max-width: 460px) { .tard { columns: 1; } }
-  .outils { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); border-top: var(--bord); } .outils a { display: grid; gap: 8px; align-content: end; min-height: 210px; padding: 32px var(--cote); text-decoration: none; } .outils strong { font: 800 clamp(26px, 2.8vw, 38px)/1.05 var(--titre); letter-spacing: -0.03em; } .outils a:hover strong { text-decoration: underline; text-decoration-thickness: 4px; }
-</style>
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8" /><title>{nom}</title><meta name="robots" content="noindex" /><meta http-equiv="refresh" content={`0; url=${vers}`} /></head><body><p><a href={vers}>Cette page est devenue « {nom} »</a></p></body></html>

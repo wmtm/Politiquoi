@@ -8,7 +8,7 @@ import { manches } from '../../lib/contenu.ts';
 import { l, TYPES, type TypeInfo } from '../../lib/liens.ts';
 const types = Object.entries(TYPES) as [TypeInfo, (typeof TYPES)[TypeInfo]][];
 ---
-<Base titre="Fait ou opinion ? Le jeu" description="Neuf phrases à trier : fait, position, opinion, analyse, hypothèse ou incertitude." univers="on-joue">
+<Base titre="Fait ou opinion ? Le jeu" description="Neuf phrases à trier : fait, position, opinion, analyse, hypothèse ou incertitude." univers="joue">
   <section class="jeu" id="jeu"><div class="large">
     <div class="barrejeu"><h1>Fait ou opinion ?</h1><ol class="pistes" aria-hidden="true">{manches.map(() => <li></li>)}</ol><p class="petit" id="ou" aria-live="polite">Phrase 1 sur {manches.length}</p></div>
     {manches.map((m, i) => (

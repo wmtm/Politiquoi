@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import Terrier from '../../components/Terrier.astro';
+import Mot from '../../components/Mot.astro';
+import Src from '../../components/Src.astro';
+// Exemple imaginaire : inflation de 6, 4, 2 puis 1 %.
+const taux = [0, 6, 4, 2, 1];
+const prix = taux.reduce<number[]>((a, x) => [...a, (a.at(-1) ?? 100) * (1 + x / 100)], []);
+const teintes = ['#5a3fb0', '#cf7d5c', '#6f9f82', '#6f9fc6', '#a65f7d'];
+const sacs = Array.from({ length: 22 }, (_, i) => i);
+---
+<Base titre="Pourquoi je gagne plus et j'achète moins ?" description="Salaire contre prix : deux curseurs pour comprendre le pouvoir d'achat et l'inflation." univers="joue">
+  <div class="page"><div class="large">
+    <a class="retour" href="../">‹ Je joue</a>
+    <div class="lire pile"><h1>Pourquoi je gagne plus et j'achète moins ?</h1><p class="gros-texte">Parce qu'il faut regarder deux choses à la fois : ta paie, et les prix.</p></div>
+    <section class="carte f-lavande jeu" aria-label="Simulateur">
+      <div class="pile etire">
+        <p>Un salaire imaginaire de <strong>2 000 €</strong>, qui remplit exactement 20 paniers. Un an plus tard…</p>
+        <div><label class="lig" for="sa">Ton salaire augmente de <output id="oa">2,0 %</output></label><input type="range" id="sa" min="0" max="10" step="0.5" value="2" /></div>
+        <div><label class="lig" for="pr">Les prix augmentent de <output id="op">5,0 %</output></label><input type="range" id="pr" min="0" max="10" step="0.5" value="5" /></div>
+        <p class="rang">{[['2,5', 'Les prix vont plus vite'], ['3,3', 'Tout pareil'], ['5,2', 'Le salaire gagne']].map(([v, n]) => <button type="button" class="puce bl" data-pre={v}>{n}</button>)}</p>
+        <noscript><p>Les curseurs ont besoin de JavaScript. Avec +2 % de salaire et +5 % de prix, on remplit environ 19,4 paniers au lieu de 20.</p></noscript>
+      </div>
+      <div>
+        <div class="paniers" aria-hidden="true">{sacs.map((i) => <svg data-sac={i} data-off={i >= 20 ? '' : undefined} viewBox="0 0 40 52" style={`color:${teintes[i % 5]}`}><rect x="1" y="13" width="38" height="38" rx="8" fill="currentColor" /><path d="M11 13c0-15 18-15 18 0" fill="none" stroke="var(--encre)" stroke-width="3.5" /></svg>)}</div>
+        <div role="status"><p class="gros-texte" id="phrase">Tu gagnes 2 040 €, et tu achètes moins : environ 19,4 paniers.</p><p>Ton <Mot id="pouvoir">pouvoir d'achat</Mot> <span id="pa">baisse de 2,9 %</span>.</p></div>
+      </div>
+    </section>
+    <div class="lire" style="margin-top:26px"><details class="pli"><summary>Le calcul, sans mystère</summary><p id="cal">2 040 € de salaire, divisés par 105 € le panier : 19,4 paniers, contre 20 avant.</p><p>On suppose que tu achètes toujours la même chose et que tous les prix montent pareil. Dans la vraie vie, non. Il manque aussi les impôts, les aides et l'épargne. C'est un exemple, pas un conseil ni une prévision.</p></details></div>
+    <section class="carte f-peche" style="margin-top:34px">
+      <p><strong>🪞 Le paradoxe</strong></p>
+      <h2>L'inflation baisse. Les prix, eux, continuent.</h2>
+      <p style="margin:14px 0 26px">Un caddie à 100 € au départ. Chaque année, l'<Mot id="inflation">inflation</Mot> imaginaire ralentit. Regarde le prix du caddie.</p>
+      <div class="barres" role="img" aria-label={`Prix du caddie : ${prix.map((x) => `${Math.round(x)} euros`).join(', puis ')}.`}>{prix.map((x) => <div style={`height:${(x / prix.at(-1)!) * 100}%`}>{Math.round(x)} €</div>)}</div>
+      <div class="cinq petit">{taux.map((x, i) => <p>{i ? <><strong>+{x} %</strong><br />an {i}</> : 'départ'}</p>)}</div>
+      <p><Src ids={['insee-inflation']} claim="L'inflation est une hausse des prix. Si elle ralentit, les prix montent encore." /></p>
+    </section>
+    <Terrier liens={[['questionne/smic/', 'Et si on augmentait le SMIC ?'], ['surprise/#points', 'De 10 % à 12 %, ça fait combien ?'], ['questionne/profils/', 'Tout le monde ne vit pas la même hausse']]} />
+  </div></div>
+</Base>
+<script>
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const sa = $<HTMLInputElement>('sa'), pr = $<HTMLInputElement>('pr');
+  const nf = (n: number, k = 0) => n.toLocaleString('fr-FR', { minimumFractionDigits: k, maximumFractionDigits: k });
+  const sacs = [...document.querySelectorAll<SVGElement>('[data-sac]')];
+  function calculer() {
+    const a = Number(sa.value), p = Number(pr.value), paie = 2000 * (1 + a / 100), n = (20 * (1 + a / 100)) / (1 + p / 100), r = ((1 + a / 100) / (1 + p / 100) - 1) * 100, x = Math.abs(r);
+    $('oa').textContent = `${nf(a, 1)} %`; $('op').textContent = `${nf(p, 1)} %`;
+    sacs.forEach((s, i) => { s.toggleAttribute('data-off', i >= Math.ceil(n - 0.05)); s.style.opacity = String(Math.max(0.3, Math.min(1, n - i))); });
+    $('phrase').textContent = x < 0.05 ? 'Tu achètes exactement la même chose.' : `Tu gagnes ${nf(paie)} €, et tu achètes ${r < 0 ? 'moins' : 'plus'} : environ ${nf(n, 1)} paniers.`;
+    $('pa').textContent = x < 0.05 ? 'ne bouge pas' : `${r < 0 ? 'baisse' : 'monte'} de ${nf(x, 1)} %`;
+    $('cal').textContent = `${nf(paie)} € de salaire, divisés par ${nf(100 * (1 + p / 100), 1)} € le panier : ${nf(n, 1)} paniers, contre 20 avant.`;
+  }
+  sa.addEventListener('input', calculer); pr.addEventListener('input', calculer);
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-pre]')) b.addEventListener('click', () => { [sa.value, pr.value] = b.dataset.pre!.split(',') as [string, string]; calculer(); });
+  calculer();
+</script>
+<style>
+  .jeu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 26px; align-items: start; } @media (max-width: 780px) { .jeu { grid-template-columns: minmax(0, 1fr); } }
+  .lig { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; } .lig output { font: 800 21px/1.2 var(--titre); } input[type='range'] { width: 100%; height: 46px; accent-color: var(--violet); margin: 0; }
+  .paniers { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; margin-bottom: 14px; } .paniers svg { display: block; width: 100%; height: auto; } .paniers svg[data-off] { display: none; }
+  .barres { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; align-items: end; height: 190px; } .barres div { background: var(--violet); border-radius: 12px 12px 0 0; color: #fff; text-align: center; font-weight: 700; padding-top: 8px; font-size: 15px; }
+  .cinq { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; text-align: center; margin: 8px 0 18px; }
+</style>

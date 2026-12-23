@@ -24,7 +24,7 @@ mix:
   sources: [rte-2025]
   limites: "« Autres » est calculé par différence (total moins les quatre filières). Il regroupe gaz, bioénergies, déchets, fioul et charbon, donc une petite partie renouvelable. Un point représente environ 1 TWh, arrondi."
   filieres:
-    - { id: nucleaire, nom: Nucléaire, valeur: 373.0, couleur: "#6a3df0" }
+    - { id: nucleaire, nom: Nucléaire, valeur: 373.0, couleur: "#5a3fb0" }
     - { id: hydro, nom: Hydraulique, valeur: 62.4, couleur: "#2f86d1" }
     - { id: eolien, nom: Éolien, valeur: 49.6, couleur: "#1f9c7c" }
     - { id: solaire, nom: Solaire, valeur: 32.9, couleur: "#f2b51d" }
@@ -35,8 +35,8 @@ mix:
     perimetre: Consommation finale d'énergie en France
     sources: [sdes-2025]
     parts:
-      - { nom: Pétrole, part: 38, couleur: "#1b1726" }
-      - { nom: Électricité, part: 26, couleur: "#6a3df0" }
+      - { nom: Pétrole, part: 38, couleur: "#302b40" }
+      - { nom: Électricité, part: 26, couleur: "#5a3fb0" }
       - { nom: Gaz naturel, part: 19, couleur: "#e2603f" }
       - { nom: "Bois, déchets et chaleur renouvelable", part: 14, couleur: "#1f9c7c" }
       - { nom: Chaleur en réseau, part: 3, couleur: "#f2b51d" }

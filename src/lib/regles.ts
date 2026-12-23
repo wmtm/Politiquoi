@@ -1,7 +1,7 @@
 // Les règles éditoriales que la machine peut vérifier. Elles bloquent la construction du site.
 import type * as C from './contenu.ts';
 
-type Contenu = Pick<typeof C, 'sources' | 'partis' | 'hemicycle' | 'sujets' | 'dico' | 'actus' | 'manches' | 'themes'>;
+type Contenu = Pick<typeof C, 'sources' | 'partis' | 'hemicycle' | 'sujets' | 'dico' | 'actus' | 'manches' | 'themes' | 'lecon' | 'debat' | 'profils' | 'calendrier' | 'declics' | 'vraiFaux'>;
 
 function refsDans(v: unknown, chemin = ''): { chemin: string; id: string }[] {
   if (Array.isArray(v)) return v.flatMap((x, i) => refsDans(x, `${chemin}[${i}]`));
@@ -11,12 +11,22 @@ function refsDans(v: unknown, chemin = ''): { chemin: string; id: string }[] {
   return [];
 }
 
+export function sansSource(c: Pick<Contenu, 'debat' | 'profils' | 'declics'>): string[] {
+  return [
+    ...c.debat.iceberg.filter((x) => !x.sources.length).map((x) => `iceberg « ${x.titre} »`),
+    ...c.debat.chemins.flatMap((x) => x.etapes.filter((y) => !y.sources.length).map((y) => `papillon « ${y.titre} »`)),
+    ...c.debat.arguments.filter((x) => !x.sources.length).map((x) => `argument « ${x.titre} »`),
+    ...c.profils.profils.filter((x) => !x.sources.length).map((x) => `profil ${x.role}`),
+    ...c.declics.declics.filter((x) => !x.sources.length && !x.calcul).map((x) => `déclic ${x.id}`),
+  ];
+}
+
 export function verifier(c: Contenu, pub = false): string[] {
   const e: string[] = [];
   const parId = new Map(c.sources.map((s) => [s.id, s]));
   if (parId.size !== c.sources.length) e.push('sources : identifiant en double');
 
-  const zones = { groupes: c.hemicycle, actu: c.actus, jeu: c.manches, themes: c.themes };
+  const zones = { groupes: c.hemicycle, actu: c.actus, jeu: c.manches, themes: c.themes, lecon: c.lecon, debat: c.debat, profils: c.profils, dates: c.calendrier, declics: c.declics, vraiFaux: c.vraiFaux };
   for (const [nom, zone] of Object.entries(zones))
     for (const r of refsDans(zone, nom)) if (!parId.has(r.id)) e.push(`${r.chemin} : source inconnue « ${r.id} »`);
 
@@ -44,7 +54,12 @@ export function verifier(c: Contenu, pub = false): string[] {
     for (const m of t.termes) if (!mots.has(m)) e.push(`${t.id} : mot absent du dico « ${m} »`);
   }
 
-  for (const x of [...c.themes, ...c.actus]) {
+  // Les textes d'exemple (sans source) sont signalés à l'écran et ne partent jamais en public.
+  const exemples = sansSource(c);
+  if (exemples.length && pub) e.push(`${exemples.length} texte(s) d'exemple sans source : ${exemples.join(', ')}`);
+
+  const blocs = [['lecon', c.lecon], ['debat', c.debat], ['profils', c.profils], ['dates', c.calendrier], ['declics', c.declics], ['vrai-faux', c.vraiFaux]] as const;
+  for (const x of [...c.themes, ...c.actus, ...blocs.map(([id, b]) => ({ ...b, id }))]) {
     if (x.statut === 'publie') {
       if (!x.relecteur) e.push(`${x.id} : « publie » sans relecteur`);
       for (const r of refsDans(x, x.id)) if (parId.get(r.id)?.lecture !== 'original') e.push(`${r.chemin} : « ${r.id} » n'a pas été lue dans l'original`);

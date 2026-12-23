@@ -11,3 +11,12 @@
 - { titre: Les partis et comment on les a choisis, vers: partis/, mots: "parti rn lfi ps lr renaissance horizons modem ecologistes rassemblement national insoumis socialiste republicains macron" }
 - { titre: "Fait ou opinion ? Le jeu", vers: on-joue/fait-ou-opinion/, mots: "jeu jouer quiz fait opinion fake info intox verifier" }
 - { titre: Notre méthode, vers: methode/, mots: "methode neutre neutralite source fiable qui etes vous biais" }
+- { titre: "Gauche, droite… et le reste ?", vers: decouvre/gauche-droite/, mots: "gauche droite centre extreme spectre bord politique 1789 je comprends rien bases debutant difference" }
+- { titre: "Budget 2027 et 49.3", vers: "actu/#budget-2027", mots: "49.3 49 3 budget loi finances censure gouvernement vote actu actualite" }
+- { titre: "Faut-il augmenter fortement le SMIC ?", vers: questionne/smic/, mots: "smic salaire minimum paie augmenter argent travail pauvre pour contre argument debat" }
+- { titre: "La face cachée du SMIC", vers: "questionne/smic/#face-cachee", mots: "iceberg consequence indirect cache papillon effet" }
+- { titre: "Pourquoi je gagne plus et j'achète moins ?", vers: joue/panier/, mots: "inflation prix pouvoir achat salaire courses cher economie simulation vie chere tout" }
+- { titre: "Et pour quelqu'un d'autre ?", vers: questionne/profils/, mots: "etudiant retraite artisan parent chomage locataire agriculteur entreprise change profil" }
+- { titre: "Les dates qui comptent", vers: calendrier/, mots: "date election presidentielle 2027 quand calendrier agenda voter inscription" }
+- { titre: "Vrai, faux ou ça dépend ?", vers: joue/vrai-faux/, mots: "jeu quiz jouer verifier intox" }
+- { titre: "La question de l'apéro", vers: questionne/apero/, mots: "carte partager discuter amis apero" }

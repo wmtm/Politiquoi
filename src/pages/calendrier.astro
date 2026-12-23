@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Terrier from '../components/Terrier.astro';
+import Src from '../components/Src.astro';
+import { calendrier } from '../lib/contenu.ts';
+import { dateFr } from '../lib/liens.ts';
+const jours = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
+const dates = [...calendrier.dates].sort((a, b) => a.date.localeCompare(b.date));
+const mois = [...new Set(dates.map((d) => d.date.slice(0, 7)))];
+const titre = (m: string) => { const t = dateFr(m); return t[0]!.toUpperCase() + t.slice(1); };
+---
+<Base titre="Les dates qui comptent" description="Les rendez-vous politiques et économiques à venir, avec ce qui est sûr et ce qui peut bouger." univers="informe">
+  <div class="page"><div class="large">
+    <a class="retour" href="../informe/">‹ Je m'informe</a>
+    <div class="lire">
+      <h1>Les dates qui comptent</h1>
+      <p class="gros-texte" style="margin:14px 0 22px">Certaines sont sûres. D'autres peuvent encore bouger. On te le dit à chaque fois.</p>
+      <p class="rang" role="group" aria-label="Filtrer les dates">{['Tout', 'Confirmé', 'À confirmer'].map((n, i) => <button type="button" class="puce" data-filtre={i} aria-pressed={i === 0 ? 'true' : 'false'}>{n}</button>)}</p>
+      {mois.map((m) => <section data-mois><h2 style="margin:30px 0 8px">{titre(m)}</h2>
+        {dates.filter((d) => d.date.startsWith(m)).map((d) => <div class="date" data-sur={d.confirmee ? '1' : '2'}>
+          <time datetime={d.date}>{jours[new Date(`${d.date}T12:00:00Z`).getUTCDay()]} {Number(d.date.slice(8))}</time>
+          <div><h3>{d.titre}</h3><p style="margin-top:5px"><strong>{d.confirmee ? 'Confirmé' : 'À confirmer'}</strong></p>
+            <details class="pli"><summary>Et alors ?</summary><p>{d.passe}</p><p>{d.enjeu}</p></details>
+            <Src ids={d.sources} claim={d.passe} /></div>
+        </div>)}
+      </section>)}
+    </div>
+    <Terrier liens={[['actu/#budget-2027', 'Ce qui vient de se passer avec le budget'], ['questionne/smic/', 'Le débat du moment : le SMIC']]} />
+  </div></div>
+</Base>
+<script>
+  const b = [...document.querySelectorAll<HTMLButtonElement>('[data-filtre]')];
+  for (const x of b) x.addEventListener('click', () => {
+    for (const y of b) y.ariaPressed = String(y === x);
+    for (const d of document.querySelectorAll<HTMLElement>('[data-sur]')) d.hidden = x.dataset.filtre !== '0' && d.dataset.sur !== x.dataset.filtre;
+    for (const s of document.querySelectorAll<HTMLElement>('[data-mois]')) s.hidden = !s.querySelector('[data-sur]:not([hidden])');
+  });
+</script>
