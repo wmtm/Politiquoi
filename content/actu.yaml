@@ -1,4 +1,6 @@
 - id: huit-reacteurs
+  question: "Nouveaux réacteurs : qu'est-ce qui est vraiment décidé ?"
+  dessin: ampoule
   date: 2026-12-10
   titre: Quatorze réacteurs annoncés, six décidés
   statut: a_relire
@@ -14,6 +16,8 @@
   suite: "La Commission européenne doit se prononcer sur le financement. La décision sur les huit réacteurs reviendra après l'élection présidentielle."
   theme: climat-energie
 - id: zfe
+  question: "ZFE : pourquoi leur suppression, pourtant votée, n'a-t-elle pas tenu ?"
+  dessin: gens
   date: 2026-10-08
   titre: "ZFE : supprimées en avril, rétablies en mai"
   statut: a_relire
@@ -29,6 +33,8 @@
   suite: "Même votée par l'Assemblée, une nouvelle suppression devrait encore passer par le Sénat."
   theme: climat-energie
 - id: budget-2027
+  question: "Budget 2027 : comment peut-il être adopté sans vote sur le texte ?"
+  dessin: salle
   date: 2026-12-18
   titre: "Budget 2027 : adopté sans vote sur le texte"
   statut: brouillon

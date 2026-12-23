@@ -1,77 +1,298 @@
 ---
 import Base from '../layouts/Base.astro';
 import Dessin from '../components/Dessin.astro';
+import Src from '../components/Src.astro';
+import Points from '../components/Points.astro';
 import { D } from '../lib/dessins.js';
-import { calendrier, debat, declics } from '../lib/contenu.ts';
+import { actus, calendrier, debat, declics, hemicycle, lecon, partis, sources, themes, vraiFaux } from '../lib/contenu.ts';
+import { sieges } from '../lib/comparer.ts';
 import { l, dateFr } from '../lib/liens.ts';
 import { MARQUE } from '../lib/marque.ts';
-const declic = declics.declics.find((d) => d.id === 'prix')!;
-const dates = calendrier.dates.filter((_, i) => [0, 1, 3].includes(i));
-const six = [
-  ['decouvre/', 'f-jaune', 'zero', 'Je pars de zéro', 'Tranquillement'], ['informe/', 'f-bleu', 'neuf', 'Quoi de neuf ?', "L'actu, sans le stress"],
-  ['questionne/', 'f-rose', 'debat', 'On en débat ?', 'Les arguments, tous'], ['compare/', 'f-peche', 'compare', 'Qui pense quoi ?', 'Huit partis, mêmes questions'],
-  ['questionne/smic/#face-cachee', 'f-menthe', 'bergCarte', 'Tu y avais pensé ?', 'Sous la surface'], ['surprise/', 'f-lin', 'de', 'Surprends-moi !', 'Un déclic au hasard'],
+
+const theme = themes.find((t) => t.id === 'climat-energie')!;
+const alpha = [...partis].sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+
+// Actu : la plus récente en grand. Le temps de lecture est compté sur le texte lui-même.
+const [une, ...suite] = [...actus].sort((a, b) => b.date.localeCompare(a.date));
+const minutes = (a: (typeof actus)[number]) => Math.max(1, Math.round([a.resume, a.passe, a.pourquoi, a.concerne, a.debat, a.suite, ...a.confirme, ...a.incertain].join(' ').split(/\s+/).length / 200));
+const verifie = (ids: string[]) => dateFr(ids.map((id) => sources.find((s) => s.id === id)!.consulte_le).sort().at(-1)!);
+const aujourdhui = new Date().toISOString().slice(0, 10);
+const dates = calendrier.dates.filter((d) => d.date >= aujourdhui).slice(0, 5);
+
+const lecture = (textes: string[]) => Math.max(1, Math.round(textes.join(' ').split(/\s+/).length / 200));
+
+// Débats : seulement ceux dont les deux côtés sont écrits et sourcés.
+const questions: Record<string, string> = {
+  'd-reacteurs': 'Faut-il construire de nouveaux réacteurs nucléaires ?',
+  'd-financement': "Faut-il arrêter de financer l'éolien et le solaire avec de l'argent public ?",
+  'd-cent': "Peut-on viser une énergie 100 % renouvelable ?",
+};
+type Arg = { qui: string; texte: string; sources: string[] };
+type Carte = { id: string; q: string; dilemme: string; dessin: string; pour: Arg[]; contre: Arg[]; autre: string[]; cache?: { type: string; titre: string; texte: string; sources: string[] }; vers: string };
+const [argPour, argContre] = debat.arguments;
+const cartes: Carte[] = [
+  { id: 'smic', q: debat.titre, dilemme: 'Augmenter la paie des plus bas salaires, sans rendre certains emplois trop coûteux.', dessin: 'smic',
+    pour: [{ qui: argPour!.titre, texte: `${argPour!.appui} À nuancer : ${argPour!.reponse}`, sources: argPour!.sources }],
+    contre: [{ qui: argContre!.titre, texte: `${argContre!.appui} À nuancer : ${argContre!.reponse}`, sources: argContre!.sources }],
+    autre: debat.arguments.slice(2).map((a) => `${a.titre}. ${a.idee}`), cache: debat.iceberg.find((i) => i.titre.startsWith("Moins envie")), vers: 'questionne/smic/' },
+  ...theme.debats.map((d) => ({ id: d.id, q: questions[d.id] ?? d.titre, dilemme: d.objectif, dessin: d.id === 'd-reacteurs' ? 'ampoule' : d.id === 'd-financement' ? 'compare' : 'neuf', pour: d.pour, contre: d.contre, autre: [...d.conditions, ...d.incertain], vers: 'les-idees/climat-energie/' })),
 ];
-const berg = `<svg class="dessin" viewBox="0 14 300 190" aria-hidden="true" focusable="false">${D.berg().replace(/<svg[^>]*>|<\/svg>/g, '')}</svg>`;
+
+// Ce que chaque parti défend, tel que documenté. Mêmes rubriques pour tous, manques compris.
+const idees = (id: string) => [
+  ...theme.questions.map((q) => ({ sujet: q.court, p: theme.positions.find((p) => p.parti === id && p.question === q.id) })),
+  { sujet: 'SMIC', p: debat.positions.find((p) => p.parti === id) },
+].map(({ sujet, p }) => ({ sujet, texte: p && p.etat !== 'aucune' ? p.resume : null, sources: p && p.etat !== 'aucune' ? p.sources : [] }));
+const sujets = [...theme.questions.map((q) => ({ nom: q.court, question: q.question })), { nom: 'SMIC', question: debat.titre }];
+const bases = [
+  ['decouvre/gauche-droite/', "C'est quoi la gauche et la droite ?", 'Une leçon illustrée, à ton rythme.'],
+  ['la-mecanique/', 'Mais qui décide de quoi ?', 'Trouve une majorité avec les 577 sièges.'],
+  ['dico/#inflation', "C'est quoi, l'inflation ?", 'Les mots de l’économie, avec des exemples.'],
+  ['dico/', 'Un mot te bloque ?', 'Le dico explique sans jargon.'],
+];
+const svg = (nom: 'berg') => `<svg class="dessin" viewBox="0 14 300 190" aria-hidden="true" focusable="false">${D[nom]().replace(/<svg[^>]*>|<\/svg>/g, '')}</svg>`;
 ---
-<Base titre={MARQUE.nom} description="La politique, sans le mal de tête. Des faits, des arguments, des sources. Ton avis t'appartient.">
-  <section class="ouverture">
-    <div class="large grille">
-      <div class="pile">
+<Base titre={MARQUE.nom} description="La politique, sans le mal de tête. L'actu, les partis et les débats, avec des faits et des sources.">
+  <div class="mag">
+    <header class="tetiere">
+      <div>
         <h1>{MARQUE.slogan}</h1>
-        <p class="gros-texte">Pas besoin de tout connaître. Pas besoin d'être d'accord. Juste d'avoir envie de comprendre.</p>
-        <p class="rang"><a class="bouton" href={l('decouvre/gauche-droite/')}>Je commence de zéro</a><a class="bouton clair" href={l('surprise/')}>Je suis curieux</a></p>
-        <p><a href={l('commencer/')}>Aide-moi à choisir</a></p>
+        <p>Des faits, des idées, plusieurs perspectives. Et ton propre avis.</p>
       </div>
-      <Dessin nom="hero" />
-    </div>
-  </section>
+      <p class="rang"><a class="bouton" href={l('decouvre/gauche-droite/')}>Je pars de zéro</a><a class="bouton clair" href={l('surprise/')}>Surprends-moi</a></p>
+      <nav class="bandeau" aria-label="Les huit partis comparés"><b>Qui est qui ?</b>{alpha.map((p) => <a href={`#parti-${p.id}`} style={`--c:${p.couleur}`}><i></i>{p.sigle}</a>)}</nav>
+    </header>
 
-  <div class="page"><div class="large blocs">
-    <a id="reprise" class="carte f-menthe" href={l('decouvre/gauche-droite/')} hidden><b>On reprend ?</b> Gauche, droite… et le reste ?</a>
+    <a id="reprise" class="reprise" href={l('decouvre/gauche-droite/')} hidden><b>On reprend ?</b> Gauche, droite… et le reste ?</a>
 
-    <a class="une f-lavande" href={l('questionne/smic/')}>
-      <Dessin nom="smic" />
-      <div class="pile">
-        <p><b>La question de la semaine</b></p>
-        <h2>{debat.titre}</h2>
-        <p>Il vient de monter. Ça paraît simple, puis on regarde qui paie, qui gagne, et ce qui bouge autour.</p>
-        <p><b>6 min</b> en tout, 30 secondes pour l'essentiel</p>
+    <section class="zone" aria-labelledby="parle">
+      <h2 id="parle" class="rubrique">🔥 Ça fait parler</h2>
+      <div class="bento">
+        {[une!, ...suite.slice(0, 2)].map((a, i) => (
+          <article class={i ? 'histoire' : 'histoire grande'}>
+            <Dessin nom={a.dessin} />
+            <div class="corps">
+              <h3><a href={l(`actu/#${a.id}`)}>{a.question}</a></h3>
+              <p><b>Ce qui s'est passé.</b> {a.resume}</p>
+              {!i && <p><b>Qui ça touche.</b> {a.concerne}</p>}
+              {i > 0 && <details><summary>Qui ça touche ?</summary><p>{a.concerne}</p></details>}
+              <p class="meta">{minutes(a)} min · Fait du {dateFr(a.date)} · Vérifié le {verifie(a.sources)} <Src ids={a.sources} claim={a.resume} /></p>
+            </div>
+          </article>
+        ))}
+        <aside class="asuivre">
+          <h3>À suivre</h3>
+          <ul>{dates.slice(0, 3).map((d) => <li><time datetime={d.date}>{dateFr(d.date)}</time><a href="#dates">{d.titre}</a></li>)}</ul>
+          <p><a href={l('actu/')}>Toute l'actu expliquée</a></p>
+        </aside>
       </div>
-    </a>
-
-    <section aria-labelledby="ou"><h2 id="ou">Par où tu veux.</h2>
-      <div class="six">{six.map(([vers, teinte, dessin, nom, sous]) => <a class={teinte} href={l(vers!)}>{dessin === 'bergCarte' ? <Fragment set:html={berg} /> : <Dessin nom={dessin!} />}<span>{nom}<small>{sous}</small></span></a>)}</div>
     </section>
 
-    <div class="duo">
-      <section class="carte f-peche pile"><h2 class="mini">💡 Le petit déclic</h2><p class="titre-declic">{declic.titre}</p><p>{declic.texte}</p><p><a href={l('surprise/#prix')}>En savoir plus</a></p></section>
-      <section class="carte f-papier"><h2 class="mini">📅 Bientôt</h2>
-        {dates.map((d) => <div class="date"><time datetime={d.date}>{dateFr(d.date).replace(/ \d{4}$/, '')}</time><p>{d.titre}<br /><span class="petit doux">{d.confirmee ? 'Date confirmée' : 'Date à confirmer'}</span></p></div>)}
-        <p><a href={l('calendrier/')}>Toutes les dates</a></p>
-      </section>
-    </div>
+    <section class="zone teinte-peche" id="qui" aria-labelledby="qui-titre">
+      <h2 id="qui-titre" class="rubrique">🏛️ Qui est qui en politique ?</h2>
+      <p class="chapo">Le parti principal de chacun des huit plus grands groupes de l'Assemblée, par ordre alphabétique. D'autres partis existent : <a href={l('partis/')}>la règle et ses limites</a>.</p>
+      <div class="puces vues" role="group" aria-label="Choisir une vue">
+        <button type="button" class="puce" data-vue="partis" aria-pressed="true">Les partis</button>
+        <button type="button" class="puce" data-vue="assemblee" aria-pressed="false">L'Assemblée</button>
+        <button type="button" class="puce" data-vue="idees" aria-pressed="false">Les idées</button>
+      </div>
+      <div data-panneau="partis">
+        <ul class="partis">
+          {alpha.map((p) => (
+            <li id={`parti-${p.id}`} style={`--c:${p.couleur}`}>
+              <span class="mono" aria-hidden="true">{p.sigle}</span>
+              <h3>{p.nom}</h3>
+              <p class="petit">{p.lien} <b>{sieges(p.groupe)} députés.</b></p>
+              <details>
+                <summary>Ses idées sur 5 sujets</summary>
+                <dl>{idees(p.id).map((x) => <div><dt>{x.sujet}</dt><dd>{x.texte ?? <em>Rien trouvé à ce jour.</em>} <Src ids={x.sources} claim={`${p.nom} : ${x.texte}`} /></dd></div>)}</dl>
+              </details>
+              <a class="petit" href={l(`qui-pense-quoi/?vue=detaillee&partis=${p.id},${alpha.find((x) => x.id !== p.id)!.id}`)}>Comparer</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div data-panneau="assemblee">
+        <div class="hemi-boite"><Points depart="hemicycle" /></div>
+        <p class="petit">Un groupe réunit des députés à l'Assemblée ; il peut compter plusieurs partis. Une alliance électorale est encore autre chose. <a href={l('partis/#differences')}>Les différences</a> · Total : {hemicycle.total} sièges.</p>
+      </div>
+      <div data-panneau="idees">
+        {sujets.map((s) => (
+          <details class="sujet">
+            <summary>{s.question}</summary>
+            <ul>{alpha.map((p) => { const x = idees(p.id).find((i) => i.sujet === s.nom)!; return <li><b>{p.nom}.</b> {x.texte ?? <em>Rien trouvé à ce jour.</em>} <Src ids={x.sources} claim={`${p.nom} : ${x.texte}`} /></li>; })}</ul>
+          </details>
+        ))}
+        <p><a href={l('qui-pense-quoi/')}>La comparaison détaillée</a></p>
+      </div>
+    </section>
 
-    <p class="gros-texte confiance">Des sources accessibles. Aucun parti recommandé. Ton avis t'appartient. <a href={l('methode/')}>Comment on fait</a></p>
-  </div></div>
+    <section class="zone" aria-labelledby="ligne">
+      <h2 id="ligne" class="rubrique">⬅️➡️ Gauche, droite… et le reste ?</h2>
+      <div class="deux">
+        <div class="pile">
+          <p class="chapo" set:html={lecon.essentiel} />
+          <p>Choisis un axe : on peut pencher d'un côté sur l'un, et de l'autre sur le suivant. Personne ne reçoit de note ici.</p>
+          <p><a class="bouton" href={l('decouvre/gauche-droite/')}>Le guide pour débuter</a></p>
+        </div>
+        <div class="axes">
+          {lecon.axes.map((a, i) => (
+            <details name="axe" open={i === 0}>
+              <summary>{a.nom}</summary>
+              <p class="pole"><span>{a.choix[0]}</span><i aria-hidden="true"></i><span>{a.choix[1]}</span></p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="zone teinte-lavande" aria-labelledby="avis">
+      <h2 id="avis" class="rubrique">💬 Et toi, t'en penses quoi ?</h2>
+      <div class="debats">
+        {cartes.map((c, i) => (
+          <article class={i ? 'debat' : 'debat large-carte'}>
+            {c.dessin === 'berg' ? <Fragment set:html={svg('berg')} /> : <Dessin nom={c.dessin} />}
+            <div class="corps">
+              <h3><a href={l(c.vers)}>{c.q}</a></h3>
+              <p>{c.dilemme}</p>
+              <p class="meta">{lecture([c.q, c.dilemme, ...c.pour.map((a) => a.texte), ...c.contre.map((a) => a.texte), ...c.autre])} min pour tout lire ici</p>
+              {([['Arguments favorables', c.pour], ['Arguments critiques', c.contre]] as const).map(([titre, args]) => (
+                <details name={c.id}><summary>{titre}</summary>{args.map((a) => <p><b>{a.qui}.</b> {a.texte} <Src ids={a.sources} claim={a.texte} /></p>)}</details>
+              ))}
+              <details name={c.id}><summary>{c.id === 'smic' ? 'Les autres possibilités' : 'Ça dépend de quoi ?'}</summary><ul>{c.autre.map((x) => <li>{x}</li>)}</ul></details>
+              {c.cache && <details name={c.id}><summary>La face cachée</summary><p><b>{c.cache.type}.</b> {c.cache.texte} <Src ids={c.cache.sources} claim={c.cache.texte} /></p></details>}
+              <p class="meta"><a href={l(c.vers)}>Le débat complet</a></p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="zone fond" aria-labelledby="cache">
+      <h2 id="cache" class="rubrique">🧊 Tu y avais pensé ?</h2>
+      <p class="chapo">Le SMIC monte. Et après ? Descends sous la surface : chaque étage dit ce qu'on sait vraiment.</p>
+      <div class="deux">
+        <Fragment set:html={svg('berg')} />
+        <ol class="etages">
+          {debat.iceberg.map((i) => <li><details name="etage"><summary>{i.titre}<span>{i.type}</span></summary><p>{i.texte} <Src ids={i.sources} claim={i.texte} /></p>{i.appui && <p class="petit">{i.appui}</p>}</details></li>)}
+        </ol>
+      </div>
+      <p><a href={l('questionne/smic/#face-cachee')}>Tout l'iceberg</a></p>
+    </section>
+
+    <section class="zone teinte-jaune" aria-labelledby="declic">
+      <h2 id="declic" class="rubrique">💡 Le déclic du jour</h2>
+      {declics.declics.map((d, i) => (
+        <article class="declic" data-declic hidden={i > 0}>
+          {d.dessin === 'berg' ? <Fragment set:html={svg('berg')} /> : <Dessin nom={d.dessin} />}
+          <div class="pile"><p class="petit">{d.etiquette}</p><h3>{d.titre}</h3><p>{d.texte}</p><details><summary>La nuance</summary><p>{d.nuance}</p></details><p><Src ids={d.sources} claim={d.texte} /> <a href={l(`surprise/#${d.id}`)}>Le voir en action</a></p></div>
+        </article>
+      ))}
+    </section>
+
+    <section class="zone" aria-labelledby="base">
+      <h2 id="base" class="rubrique">🎒 Je n'ai pas les bases</h2>
+      <p class="chapo">Aucun cours obligatoire. Juste des portes, quand tu en as envie.</p>
+      <ul class="bases">{bases.map(([v, t, s]) => <li><a href={l(v!)}><b>{t}</b><span>{s}</span></a></li>)}</ul>
+    </section>
+
+    <section class="zone teinte-bleu" id="dates" aria-labelledby="dates-titre">
+      <h2 id="dates-titre" class="rubrique">📅 Les dates qui comptent</h2>
+      <ol class="frise">{dates.map((d) => <li><time datetime={d.date}>{dateFr(d.date)}</time><p class={d.confirmee ? 'etat ok' : 'etat'}>{d.confirmee ? 'Confirmée' : 'Provisoire'}</p><h3>{d.titre}</h3><details><summary>Pourquoi ça compte</summary><p>{d.enjeu}</p><p class="petit">{d.passe} <Src ids={d.sources} claim={d.passe} /></p></details></li>)}</ol>
+      <p><a href={l('calendrier/')}>Le calendrier complet</a></p>
+    </section>
+
+    <section class="zone teinte-rose" aria-labelledby="jeu">
+      <h2 id="jeu" class="rubrique">🎲 Vrai, faux ou ça dépend ?</h2>
+      <div class="jeu" data-jeu>
+        {vraiFaux.manches.slice(0, 3).map((m) => (
+          <div class="manche" data-reponse={m.reponse}>
+            <p class="phrase">{m.phrase}</p>
+            <div class="puces">{['Vrai', 'Faux', 'Ça dépend'].map((r) => <button type="button" class="puce" data-choix={r}>{r}</button>)}</div>
+            <details><summary>La réponse</summary><p><b>{m.reponse}.</b> {m.explication} <Src ids={m.sources} claim={m.explication} /></p></details>
+          </div>
+        ))}
+      </div>
+      <p><a href={l('joue/')}>Tous les jeux</a></p>
+    </section>
+
+    <p class="confiance">Des sources accessibles. Aucun parti recommandé. Ton avis t'appartient. <a href={l('methode/')}>Comment on fait</a></p>
+  </div>
 </Base>
 <script>
   // Proposé seulement à qui a déjà commencé la leçon sans la finir.
   try { if (localStorage.getItem('politiquoi.lecon') === 'commencee') document.getElementById('reprise')!.hidden = false; } catch { /* sans mémoire, rien à reprendre */ }
+  // Trois vues sur les partis. Sans JavaScript, les trois restent affichées.
+  const vues = [...document.querySelectorAll<HTMLButtonElement>('[data-vue]')];
+  const voir = (v: string) => {
+    for (const b of vues) b.ariaPressed = String(b.dataset.vue === v);
+    for (const p of document.querySelectorAll<HTMLElement>('[data-panneau]')) p.hidden = p.dataset.panneau !== v;
+  };
+  for (const b of vues) b.addEventListener('click', () => voir(b.dataset.vue!));
+  voir('partis');
+  for (const a of document.querySelectorAll('.bandeau a')) a.addEventListener('click', () => voir('partis'));
+  // Un déclic par jour, le même pour tout le monde.
+  const d = [...document.querySelectorAll<HTMLElement>('[data-declic]')], jour = Math.floor(Date.now() / 864e5) % d.length;
+  d.forEach((e, i) => { e.hidden = i !== jour; });
+  for (const m of document.querySelectorAll<HTMLElement>('.manche')) m.addEventListener('click', (ev) => {
+    const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-choix]');
+    if (!b) return;
+    for (const x of m.querySelectorAll<HTMLButtonElement>('[data-choix]')) x.ariaPressed = String(x === b);
+    m.querySelector('details')!.open = true;
+  });
 </script>
 <style>
-  .ouverture { padding: clamp(18px, 4vw, 52px) var(--cote) 0; }
-  .grille { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(10px, 4vw, 56px); align-items: center; }
-  .grille h1 { font-size: clamp(44px, 7vw, 86px); letter-spacing: -0.045em; line-height: 0.98; }
-  .grille :global(.dessin) { max-width: 560px; margin-inline: auto; }
-  @media (max-width: 760px) { .grille { grid-template-columns: minmax(0, 1fr); } .grille :global(.dessin) { max-width: 330px; } }
-  .blocs { display: grid; gap: clamp(30px, 5vw, 60px); } .blocs h2 { margin-bottom: 16px; }
-  .une { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 20px 48px; border-radius: 34px; padding: clamp(22px, 4vw, 52px); text-decoration: none; } .une h2 { margin: 0; font-size: clamp(32px, 4.8vw, 56px); }
-  @media (max-width: 760px) { .une { grid-template-columns: minmax(0, 1fr); } }
-  .six { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .six a { display: flex; flex-direction: column; justify-content: space-between; border-radius: 26px; padding-bottom: 18px; overflow: hidden; text-decoration: none; font: 700 19px/1.2 var(--titre); } .six :global(.dessin) { aspect-ratio: 300 / 190; }
-  .six span { padding: 12px 18px 0; } .six small { display: block; font: 400 16px/1.4 var(--texte); margin-top: 4px; }
-  @media (max-width: 760px) { .six { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .six span { padding-inline: 14px; } }
-  .mini { font-size: 18px; margin: 0; } .titre-declic { font: 800 30px/1.1 var(--titre); letter-spacing: -0.02em; margin: 0; }
-  .confiance { text-align: center; justify-self: center; }
+  .mag { padding: 0 var(--cote) 56px; max-width: calc(1360px + 2 * var(--cote)); margin-inline: auto; }
+  .mag h3 { margin: 0; } .mag h3 a { text-decoration: none; } .mag h3 a:hover { text-decoration: underline; }
+  .mag summary { min-height: 40px; display: list-item; padding: 8px 0; font-weight: 700; cursor: pointer; } .mag details p { margin: 4px 0 10px; }
+  .tetiere { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: end; padding: 16px 0 10px; border-bottom: 3px solid var(--encre); }
+  .tetiere h1 { font-size: clamp(30px, 3.8vw, 52px); letter-spacing: -0.04em; } .tetiere p { margin: 0; }
+  .bandeau { grid-column: 1 / -1; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 15px; } .bandeau b { margin-right: 6px; }
+  .bandeau a { display: inline-flex; gap: 6px; align-items: center; min-height: 36px; padding: 4px 11px; border: var(--bord); border-radius: 99px; background: var(--papier); text-decoration: none; font-weight: 700; } .bandeau i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+  .reprise { display: block; margin-top: 14px; padding: 12px 18px; background: var(--menthe); border-radius: 14px; }
+  .zone { padding: clamp(22px, 3.4vw, 48px) 0; scroll-margin-top: 80px; }
+  .rubrique { font-size: clamp(27px, 3.4vw, 44px); margin: 0 0 14px; }
+  .chapo { font-size: clamp(18px, 1.6vw, 22px); max-width: 46em; margin: 0 0 18px; }
+  .teinte-peche, .teinte-lavande, .teinte-jaune, .teinte-bleu, .teinte-rose, .fond { margin-inline: calc(50% - 50vw); padding-inline: max(var(--cote), calc(50vw - 680px)); }
+  .teinte-peche { background: var(--peche); } .teinte-lavande { background: var(--lavande); } .teinte-jaune { background: var(--jaune); } .teinte-bleu { background: var(--bleu); } .teinte-rose { background: var(--rose); }
+  .bento { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.3fr) minmax(0, 1fr); grid-template-rows: auto auto; gap: 14px; }
+  .histoire { background: var(--papier); border: var(--bord); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+  .histoire .corps { padding: 16px 18px 18px; display: grid; gap: 8px; } .histoire p { margin: 0; font-size: 16px; } .histoire h3 { font-size: 21px; }
+  .histoire :global(.dessin) { aspect-ratio: 300 / 120; width: 100%; background: var(--bleu); }
+  .grande { grid-row: span 2; background: var(--encre); color: var(--creme); } .grande h3 { font-size: clamp(28px, 3vw, 42px); line-height: 1.05; } .grande :global(.dessin) { aspect-ratio: 300 / 130; background: var(--peche); } .grande p { font-size: 18px; }
+  .grande :global(.src) { background: #443d59; color: #e2d8ff; }
+  .meta { font-size: 14px; opacity: 0.9; } .histoire .meta { font-size: 14px; }
+  .asuivre { grid-column: 3; grid-row: 1 / span 2; border-top: 6px solid var(--violet); padding-top: 12px; } .asuivre ul { list-style: none; padding: 0; margin: 10px 0; } .asuivre li { border-bottom: var(--bord); padding: 10px 0; } .asuivre time { display: block; font-size: 14px; font-weight: 700; }
+  @media (max-width: 980px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grande { grid-column: 1 / -1; grid-row: auto; } .asuivre { grid-column: 1 / -1; grid-row: auto; } }
+  @media (max-width: 640px) { .bento { grid-template-columns: minmax(0, 1fr); } .tetiere { grid-template-columns: minmax(0, 1fr); } .tetiere .rang { gap: 8px; } .tetiere .bouton { min-height: 44px; padding: 8px 16px; font-size: 16px; } .bandeau { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; } .bandeau > * { flex: none; } }
+  .vues { margin-bottom: 18px; }
+  .partis { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 14px; align-items: start; }
+  .partis li { margin: 0; background: var(--papier); border-radius: 16px; border-top: 8px solid var(--c); padding: 16px 18px; display: grid; gap: 8px; scroll-margin-top: 90px; } .partis p { margin: 0; }
+  .mono { display: inline-grid; place-items: center; width: 62px; height: 62px; border-radius: 14px; background: var(--c); color: #fff; font: 800 19px var(--titre); border: var(--bord); }
+  .partis li[style*='#c98a00'] .mono { color: #1c1830; }
+  .partis dl { margin: 6px 0; } .partis dt { font-weight: 700; font-size: 14px; } .partis dd { margin: 0 0 8px; font-size: 16px; }
+  .hemi-boite { background: var(--papier); border-radius: 18px; padding: 18px; max-width: 900px; margin: 0 auto 12px; }
+  .sujet { background: var(--papier); border-radius: 14px; padding: 4px 18px; margin-bottom: 10px; } .sujet summary { font: 700 19px/1.3 var(--titre); }
+  .deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 4vw, 60px); align-items: start; } @media (max-width: 800px) { .deux { grid-template-columns: minmax(0, 1fr); } }
+  .axes details { border-bottom: var(--bord); } .axes summary { font: 700 20px var(--titre); }
+  .pole { display: grid; grid-template-columns: 1fr 40px 1fr; gap: 10px; align-items: center; } .pole i { height: 3px; background: var(--encre); } .pole span { background: var(--lin); border-radius: 12px; padding: 12px; text-align: center; font-weight: 700; }
+  .debats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .debat { background: var(--papier); border-radius: 18px; overflow: hidden; } .debat .corps { padding: 16px 20px; display: grid; gap: 6px; } .debat p { margin: 0; } .debat h3 { font-size: clamp(22px, 2.2vw, 30px); } .debat details { border-top: var(--bord); }
+  .debat :global(.dessin) { aspect-ratio: 300 / 100; width: 100%; background: var(--lin); }
+  .large-carte { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } .large-carte :global(.dessin) { aspect-ratio: auto; height: 100%; }
+  @media (max-width: 800px) { .debats, .large-carte { grid-template-columns: minmax(0, 1fr); } .large-carte :global(.dessin) { height: auto; aspect-ratio: 300 / 140; } }
+  .fond { background: #172b4a; color: #f4f8ff; } .fond a { color: inherit; } .fond :global(.src) { background: #2b446b; color: #e6eeff; }
+  .etages { list-style: none; padding: 0; margin: 0; } .etages li { margin: 0; border-bottom: 1.5px solid #f4f8ff40; } .etages summary { font: 700 19px/1.3 var(--titre); } .etages summary span { display: block; margin-left: 1.1em; font: 400 14px var(--texte); opacity: 0.85; }
+  .declic { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; align-items: center; } .declic[hidden] { display: none; } .declic h3 { font-size: clamp(26px, 3vw, 40px); } @media (max-width: 700px) { .declic { grid-template-columns: minmax(0, 1fr); } }
+  .bases { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 12px; } .bases li { margin: 0; } .bases a { display: grid; gap: 6px; height: 100%; padding: 18px; border: 2px solid var(--encre); border-radius: 4px 22px; text-decoration: none; background: var(--papier); } .bases b { font: 700 20px/1.25 var(--titre); } .bases a:hover { background: var(--menthe); }
+  .frise { list-style: none; padding: 0; margin: 0 0 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 0 18px; align-items: start; } .frise li { margin: 0; border-top: 4px solid var(--encre); padding: 12px 0; } .frise time { font: 800 20px var(--titre); } .frise h3 { font-size: 19px; }
+  .etat { font-size: 14px; width: fit-content; display: block; margin: 4px 0 6px; border: 2px dashed var(--encre); border-radius: 99px; padding: 0 9px; } .etat.ok { border-style: solid; }
+  .jeu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px; align-items: start; margin-bottom: 14px; } .manche { background: var(--papier); border-radius: 18px; padding: 18px; display: grid; gap: 12px; } .phrase { font: 700 21px/1.3 var(--titre); margin: 0; }
+  /* Sur téléphone, les cartes se feuillettent : la page ne s'allonge pas et ne déborde pas. */
+  @media (max-width: 640px) {
+    .partis, .debats, .jeu, .frise { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 10px; align-items: flex-start; }
+    .partis > *, .debats > *, .jeu > *, .frise > * { flex: 0 0 85%; scroll-snap-align: start; }
+    .etages li:nth-child(n + 7) { display: none; }
+  }
+  .confiance { text-align: center; padding-top: 28px; margin: 0 auto; }
 </style>

@@ -63,7 +63,7 @@ export const Theme = z.object({
 
 export const Terme = z.object({ id: z.string(), mot: z.string(), def: z.string(), exemple: z.string(), theme: z.string() }).strict();
 export const Actu = z.object({
-  id: z.string(), date: jour, titre: z.string(), ...editorial, resume: z.string(), sources: refs, passe: z.string(), pourquoi: z.string(), concerne: z.string(),
+  id: z.string(), date: jour, titre: z.string(), question: z.string(), dessin: z.string(), ...editorial, resume: z.string(), sources: refs, passe: z.string(), pourquoi: z.string(), concerne: z.string(),
   debat: z.string(), confirme: z.array(z.string()), incertain: z.array(z.string()), suite: z.string(), theme: z.string().optional(),
 }).strict();
 export const Manche = z.object({ phrase: z.string(), type: z.enum(['fait', 'position', 'opinion', 'analyse', 'hypothese', 'incertitude']), explication: z.string(), sources: refsLibres }).strict();
