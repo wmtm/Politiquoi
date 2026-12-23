@@ -25,7 +25,7 @@ const vide = "Pas encore documenté. Nous préférons le dire plutôt que de le 
     <p><a class="retour" href={l('partis/')}>Tous les partis</a></p>
     <h1 style={`border-left:12px solid ${p.couleur};padding-left:16px`}>{p.nom}</h1>
     <p class="petit doux">Fiche vérifiée le {dateFr(fiches.verifie_le)}. Les mêmes rubriques pour les huit partis.</p>
-    <nav aria-label="Dans cette fiche" class="puces">{rubriques.map(([id, n]) => <a class="puce" href={`#${id}`}>{n}</a>)}</nav>
+    <nav aria-label="Dans cette fiche"><details><summary>Dans cette fiche : {rubriques.length} rubriques</summary><p class="puces">{rubriques.map(([id, n]) => <a class="puce" href={`#${id}`}>{n}</a>)}</p></details></nav>
 
     <section id="resume" class="carte f-papier"><h2>{titre('resume')}</h2>
       <p>{f.positionnement} C'est le classement d'un média, pas forcément celui du parti. <Src ids={f.identite_sources} claim={f.positionnement} /></p>
@@ -54,6 +54,7 @@ const vide = "Pas encore documenté. Nous préférons le dire plutôt que de le 
   </div></article>
 </Base>
 <style>
+  h1 { font-size: clamp(30px, 6vw, 64px); overflow-wrap: anywhere; hyphens: auto; }
   section h2 { font-size: clamp(24px, 3vw, 32px); margin-bottom: 10px; }
   .voix { display: flex; flex-wrap: wrap; gap: 10px; } .voix span { border: var(--bord); border-radius: 14px; padding: 8px 16px; background: var(--papier); } .voix b { font: 800 28px var(--titre); }
   summary { padding: 8px 0; font-weight: 700; }
