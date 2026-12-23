@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro';
+import Quoi from '../components/Quoi.astro';
+import { l } from '../lib/liens.ts';
+---
+<Base titre="Page introuvable" description="Cette page n'existe pas."><section class="bande"><div class="large tete"><Quoi humeur="perplexe" /><h1>Cette page n'existe pas.</h1><p class="intro">Ni ici, ni dans une niche parlementaire.</p><p><a class="bouton" href={l()}>Retour à l'accueil</a></p></div></section></Base>

@@ -1,0 +1,128 @@
+---
+import Base from '../layouts/Base.astro';
+import Points from '../components/Points.astro';
+import Icone from '../components/Icone.astro';
+import Quoi from '../components/Quoi.astro';
+import Src from '../components/Src.astro';
+import Type from '../components/Type.astro';
+import Garder from '../components/Garder.astro';
+import { actus, themes } from '../lib/contenu.ts';
+import { l, dateFr } from '../lib/liens.ts';
+const t = themes[0]!;
+const entrees = [
+  { nom: "Je veux comprendre l'actu", sous: 'Deux événements, sans jargon', vers: 'actu/', icone: 'journal', f: 'peche' },
+  { nom: 'Je veux comparer les partis', sous: 'Mêmes questions pour tous', vers: 'qui-pense-quoi/', icone: 'bulles', f: 'lavande' },
+  { nom: 'Je veux comprendre un sujet', sous: 'Premier dossier : climat et énergie', vers: 'les-idees/', icone: 'eclair', f: 'menthe' },
+  { nom: 'Je ne comprends rien à la politique', sous: 'Parfait, on commence par le début', vers: 'la-mecanique/', icone: 'rouage', f: 'jaune' },
+  { nom: "J'ai envie de jouer", sous: 'Fait ou opinion ? 9 phrases à trier', vers: 'on-joue/', icone: 'des', f: 'rose' },
+  { nom: 'Je prépare un débat', sous: 'Les faits, les questions, les sources', vers: 'les-idees/climat-energie/#debattre', icone: 'dossier', f: 'bleu' },
+];
+---
+<Base titre="PolitiQuoi ?" description="La politique, sans le mal de tête. Des faits. Des perspectives. Des sources. Et ton propre avis.">
+  <section class="hero">
+    <div class="large">
+      <div class="enseigne">
+        <h1><span>politi</span><span>quoi</span><span class="sr"> ?</span></h1>
+        <p class="accroche">La politique, sans le mal de tête.</p>
+        <p class="intro">Des faits. Des perspectives. Des sources. Et ton propre avis.</p>
+      </div>
+      <Points />
+    </div>
+  </section>
+
+  <nav class="plateau" aria-label="Par où commencer">
+    {entrees.map((e) => <a href={l(e.vers)} class={`f-${e.f}`}><Icone nom={e.icone} taille={64} /><strong>{e.nom}</strong><span>{e.sous}</span></a>)}
+  </nav>
+
+  <section class="bande f-encre declic" aria-labelledby="declic">
+    <div class="large">
+      <Quoi taille={130} humeur="content" couleur="var(--jaune)" />
+      <div>
+        <h2 id="declic" class="etiquette">Le déclic du jour</h2>
+        {t.faits.map((f, i) => (
+          <div class="declic-fait" hidden={i > 0}>
+            <p class="geant">{f.chiffre}</p>
+            <p class="intro">{f.titre}. {f.texte}</p>
+            <p class="ligne"><Type t="fait" /> <Src ids={f.sources} claim={`${f.chiffre} ${f.titre}`} /> <Garder id={f.id} texte={`${f.chiffre} ${f.titre}. ${f.texte}`} sources={f.sources} /> <a href={l('les-idees/climat-energie/')}>Creuser le sujet</a></p>
+          </div>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bande">
+    <div class="large">
+      <div class="tete"><h2>Ce qui vient de bouger</h2></div>
+      <div class="duo">
+        {actus.map((a) => (
+          <article class="depeche">
+            <p class="petit doux">{dateFr(a.date)}</p>
+            <h3><a href={l(`actu/#${a.id}`)}>{a.titre}</a></h3>
+            <p>{a.resume}</p>
+            <Src ids={a.sources} claim={a.resume} />
+          </article>))}
+      </div>
+      <p class="petit doux" style="margin-top:28px">Choisis parce qu'ils changent une règle ou engagent de l'argent public, et qu'on les confond souvent.</p>
+    </div>
+  </section>
+
+  <section class="bande f-jaune accord">
+    <div class="large duo">
+      <div class="tete" style="margin:0">
+        <h2>Trois partis, deux camps ? Pas si vite.</h2>
+        <p class="intro">Nucléaire ou renouvelables : on croit souvent qu'il faut choisir. Pourtant, Renaissance, le Parti socialiste et Horizons documentent les deux à la fois. Pas dans les mêmes proportions.</p>
+        <p><Src ids={['attal-messmer', 'gaz-attal', 'ps-ppe', 'fi-nucleaire', 'repere-philippe']} claim="Renaissance, le PS et Horizons défendent à la fois de nouveaux réacteurs et le développement des renouvelables." /></p>
+        <p><a class="bouton" href={l('les-idees/climat-energie/#commun')}>Voir le terrain commun</a></p>
+      </div>
+      <svg viewBox="0 0 520 330" role="img" aria-label="Deux cercles qui se recoupent : nouveaux réacteurs et éolien-solaire. Au milieu : Renaissance, PS et Horizons.">
+        <circle cx="180" cy="165" r="150" fill="var(--lavande)" stroke="var(--encre)" stroke-width="4" /><circle cx="340" cy="165" r="150" fill="var(--menthe)" stroke="var(--encre)" stroke-width="4" />
+        <path d="M260 38a150 150 0 0 1 0 254 150 150 0 0 1 0-254z" fill="var(--papier)" stroke="var(--encre)" stroke-width="4" />
+        <g font-family="var(--titre)" font-weight="800" text-anchor="middle" fill="var(--encre)" font-size="21"><text x="108" y="160">Nouveaux</text><text x="108" y="184">réacteurs</text><text x="413" y="160">Éolien et</text><text x="413" y="184">solaire</text><text x="260" y="135" font-size="17">Renaissance</text><text x="260" y="171" font-size="17">PS</text><text x="260" y="207" font-size="17">Horizons</text></g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="bande">
+    <div class="large">
+      <div class="tete"><h2>Comment on évite de t'embobiner</h2></div>
+      <ol class="regles">
+        <li><h3>Mêmes questions, mêmes règles</h3><p>Huit partis, traités pareil. L'ordre d'affichage est tiré au sort à chaque visite.</p></li>
+        <li><h3>Chaque affirmation remonte à sa source</h3><p>Touche une pastille violette : qui l'a dit, quand, et ce qu'on a vraiment lu.</p></li>
+        <li><h3>Quand on ne sait pas, on le dit</h3><p>« Rien trouvé » ne veut pas dire « rien à dire ». Et aucun score, jamais, sur tes idées.</p></li>
+      </ol>
+      <p style="margin-top:32px"><a class="bouton clair" href={l('methode/')}>Lire notre méthode</a></p>
+    </div>
+  </section>
+</Base>
+<script>
+  // Le déclic change chaque jour, sans serveur.
+  const faits = document.querySelectorAll<HTMLElement>('.declic-fait'), j = new Date();
+  const n = Math.floor(Date.UTC(j.getFullYear(), j.getMonth(), j.getDate()) / 864e5) % faits.length;
+  faits.forEach((f, i) => { f.hidden = i !== n; });
+</script>
+<style>
+  .hero { padding: clamp(20px, 3vw, 44px) var(--cote) clamp(40px, 5vw, 72px); }
+  .hero .large { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(10px, 3vw, 48px); align-items: start; }
+  .hero h1 { font-size: clamp(82px, 15vw, 216px); line-height: 0.76; letter-spacing: -0.075em; margin-bottom: clamp(28px, 3vw, 46px); }
+  .hero h1 span:not(.sr) { display: block; } .hero h1 span:nth-child(2) { margin-left: 0.32em; }
+  .accroche { font: 800 clamp(25px, 2.7vw, 38px)/1.08 var(--titre); letter-spacing: -0.025em; margin-bottom: 12px; }
+  .hero :global(.pilote) { text-align: center; } .hero :global(.groupes) { justify-content: center; } .hero :global(.note) { margin: 16px auto 0; }
+  @media (max-width: 860px) { .hero .large { grid-template-columns: minmax(0, 1fr); } .hero h1 { font-size: min(27vw, 150px); margin-top: 14px; } }
+
+  .plateau { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: var(--bord); }
+  .plateau a { display: grid; align-content: end; gap: 6px; min-height: clamp(210px, 23vw, 320px); padding: clamp(20px, 2.6vw, 40px); text-decoration: none; position: relative; overflow: hidden; }
+  .plateau :global(svg) { margin-bottom: auto; transition: transform 0.35s cubic-bezier(0.3, 1.8, 0.5, 1); transform-origin: 0 100%; } .plateau a:hover :global(svg) { transform: scale(1.25) rotate(-6deg); }
+  .plateau strong { font: 800 clamp(23px, 2.5vw, 36px)/1.04 var(--titre); letter-spacing: -0.025em; margin-top: 26px; text-wrap: balance; }
+  .plateau a:nth-child(1), .plateau a:nth-child(6) { border-radius: 0 0 clamp(50px, 9vw, 130px) 0; } .plateau a:nth-child(3) { border-radius: 0 0 0 clamp(50px, 9vw, 130px); } .plateau a:nth-child(5) { border-radius: clamp(50px, 9vw, 130px) 0 0 0; padding-left: clamp(30px, 5vw, 80px); }
+  .plateau a:focus-visible { outline-offset: -7px; }
+  @media (max-width: 760px) { .plateau { grid-template-columns: repeat(2, minmax(0, 1fr)); } .plateau a { min-height: 215px; border-radius: 0 !important; padding: 18px !important; } .plateau a :global(svg) { width: 46px; height: 46px; } .plateau span { font-size: 16px; line-height: 1.35; } .plateau strong { font-size: 22px; } }
+
+  .declic .large { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(24px, 6vw, 100px); align-items: center; }
+  .etiquette { font-size: clamp(22px, 2vw, 28px); color: var(--jaune); } .geant { font: 800 clamp(64px, 13vw, 190px)/0.95 var(--titre); letter-spacing: -0.06em; max-width: none; margin: 10px 0 14px; }
+  .ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 22px; max-width: none; }
+  .declic :global(.yeux circle:nth-child(-n + 2)) { fill: #fff; }
+  @media (max-width: 760px) { .declic .large { grid-template-columns: minmax(0, 1fr); } .declic :global(.quoi) { width: 74px; height: auto; } }
+  .depeche { display: grid; gap: 10px; align-content: start; justify-items: start; } .depeche h3 { font-size: clamp(27px, 3vw, 40px); }
+  .accord .large { align-items: center; } .accord svg { width: 100%; height: auto; }
+  .regles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(22px, 3.4vw, 56px); } .regles li { margin: 0; border-top: 5px dotted var(--violet); padding-top: 20px; } .regles h3 { margin-bottom: 10px; }
+  @media (max-width: 760px) { .regles { grid-template-columns: minmax(0, 1fr); } }
+</style>

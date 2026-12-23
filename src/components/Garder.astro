@@ -1,0 +1,5 @@
+---
+interface Props { id: string; texte: string; sources: string[] }
+const { id, texte, sources } = Astro.props;
+---
+<button type="button" class="garder" data-garder={id} data-texte={texte} data-sources={sources.join(',')} aria-pressed="false">Garder</button>

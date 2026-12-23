@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Type from '../components/Type.astro';
+import { l, TYPES, type TypeInfo } from '../lib/liens.ts';
+const types = Object.entries(TYPES) as [TypeInfo, { nom: string; aide: string }][];
+const delais = [['Effectifs des groupes', 'chaque semaine'], ['Positions des partis', 'chaque mois, et chaque semaine pendant une campagne'], ["Actualités", "à chaque étape officielle"], ['Statistiques', 'à chaque nouvelle publication annuelle'], ['Institutions et dico', 'une fois par an, ou si la règle change']];
+---
+<Base titre="Notre méthode" description="Comment on choisit, on vérifie, on corrige, et ce qu'on s'interdit.">
+  <section class="bande"><div class="large tete" style="margin:0 auto"><h1>Notre méthode</h1><p class="intro">Comprendre ne veut pas dire être d'accord. Alors on montre comment on travaille, et tu juges.</p></div></section>
+  <section class="bande f-encre"><div class="large duo"><div><h2>Ce qu'on s'interdit</h2></div><ul class="non"><li>Conseiller un vote</li><li>Classer les partis</li><li>Calculer une compatibilité</li><li>Prêter une intention à un silence</li><li>Inventer un chiffre, une citation ou un lien</li><li>Présenter une annonce comme une décision</li></ul></div></section>
+  <section class="bande"><div class="large"><div class="tete"><h2>Six natures d'information</h2><p>Chacune a son mot, son dessin et son contour. La couleur ne suffit jamais.</p></div><dl>{types.map(([k, t]) => <div><dt><Type t={k} /></dt><dd>{t.aide}</dd></div>)}</dl></div></section>
+  <section class="bande f-jaune" id="relecture"><div class="large duo"><div class="tete"><h2>Pourquoi « prototype » ?</h2></div><div class="tete"><p>Les textes ont été préparés avec l'aide d'une intelligence artificielle, à partir de documents identifiés. Aucun humain ne les a encore relus.</p><p>Chaque source indique si l'original a été ouvert ou seulement repéré par un extrait de recherche. Un contenu ne peut passer en « publié » que si toutes ses sources ont été vérifiées dans l'original et si une personne a signé la relecture. C'est le code du site qui l'impose.</p></div></div></section>
+  <section class="bande"><div class="large duo"><div class="tete"><h2>Équitable, concrètement</h2><p>Chaque parti reçoit les mêmes questions, le même espace et la même recherche. S'il manque une réponse, la case reste visible avec « Rien trouvé pour l'instant ».</p><p>Les partis sont choisis selon une <a href={l('partis/')}>règle publique</a>, et affichés dans un ordre tiré au sort.</p></div><div class="tete"><h2>« Rien trouvé »</h2><p>Cela veut dire que notre recherche, limitée, n'a rien donné. Le parti a peut-être une position ailleurs. L'absence de preuve n'est pas la preuve d'une absence.</p></div></div></section>
+  <section class="bande f-menthe"><div class="large"><div class="tete"><h2>À quelle fréquence on vérifie</h2><p>C'est le rythme visé une fois l'équipe de relecture en place.</p></div><dl>{delais.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div></section>
+</Base>
+<style>
+  .non { list-style: none; padding: 0; } .non li { font: 700 clamp(21px, 2.3vw, 30px)/1.15 var(--titre); letter-spacing: -0.015em; padding: 11px 0; margin: 0; border-bottom: 2px dotted #857b99; } dl { margin: 0; } dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 20px; padding: 14px 0; border-top: var(--bord); align-items: center; } dt { font-weight: 700; } dd { margin: 0; }
+</style>

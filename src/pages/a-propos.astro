@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Quoi from '../components/Quoi.astro';
+---
+<Base titre="À propos" description="Qui publie PolitiQuoi ?, comment c'est financé, et ce qu'on fait de tes données.">
+  <section class="bande f-lavande"><div class="large duo"><div><h1>À propos</h1></div><p class="manif">Pas là pour te dire quoi penser. Là pour te donner de quoi penser. Parce que comprendre ne veut pas dire être d'accord. Et parce qu'on a aussi le droit de changer d'avis.</p></div></section>
+  <section class="bande" id="erreur"><div class="large duo"><div class="tete"><Quoi taille={90} humeur="perplexe" /><h2>Une erreur ?</h2></div><div class="tete"><p>L'adresse de contact sera affichée ici avant l'ouverture au public. Une bonne alerte contient trois choses : la page, la phrase, et le document qui dit autre chose.</p></div></div></section>
+  <section class="bande f-papier"><div class="large duo">
+    <div class="tete"><h2>Qui publie ?</h2><p>À compléter avant l'ouverture au public : éditeur, directeur ou directrice de la publication, hébergeur, contact. La loi l'exige.</p><h3>Qui paie ?</h3><p>À compléter. Le site n'affiche aucune publicité et n'utilise aucun service payant.</p></div>
+    <div class="tete"><h2>Tes données</h2><p>Aucun compte, aucun traceur, aucun cookie. Ton dossier et l'ordre des partis sont rangés dans la mémoire de ton navigateur. Les réponses aux jeux ne sont ni gardées, ni envoyées.</p><p>Pour tout effacer, utilise « Tout effacer » dans ton dossier.</p><h3>Dessins, noms, logos</h3><p>Les illustrations sont originales. Aucun logo de parti n'est utilisé. Les articles de presse sont résumés avec nos mots et liés, jamais recopiés.</p></div>
+  </div></section>
+</Base>
+<style>.manif { font: 700 clamp(24px, 2.7vw, 36px)/1.2 var(--titre); letter-spacing: -0.02em; }</style>

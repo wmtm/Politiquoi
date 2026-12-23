@@ -1,0 +1,30 @@
+- id: huit-reacteurs
+  date: 2026-12-10
+  titre: Quatorze réacteurs annoncés, six décidés
+  statut: a_relire
+  relecteur: null
+  resume: "Deux annonces en trois jours, souvent mélangées. EDF a décidé d'investir dans six réacteurs. Pour les huit autres, on en est aux études."
+  sources: [vp-huit, edf-fid, ppe3-gouv]
+  passe: "Le 8 décembre, le Président annonce huit EPR2 supplémentaires sur quatre sites. Le 10, le conseil d'administration d'EDF valide l'investissement dans les six premiers et lance les études des huit suivants."
+  pourquoi: "La feuille de route de février 2026 laissait ouverte l'option de huit réacteurs supplémentaires."
+  concerne: "Les habitants de Chinon, Nogent-sur-Seine, Creys-Mépieu et Le Blayais pour les nouveaux sites. Penly, Gravelines et Bugey pour les six premiers. Et, à long terme, tous les consommateurs d'électricité."
+  debat: "Combien ça coûtera vraiment, si les délais tiendront, et si cet argent serait mieux employé ailleurs."
+  confirme: ["Investissement décidé pour six réacteurs", "Quatre sites retenus pour huit autres", "Première mise en service visée en 2038"]
+  incertain: ["Le coût final", "L'autorisation formelle de la Commission européenne", "La décision d'investir dans les huit, visée pour 2030"]
+  suite: "La Commission européenne doit se prononcer sur le financement. La décision sur les huit réacteurs reviendra après l'élection présidentielle."
+  theme: climat-energie
+- id: zfe
+  date: 2026-10-08
+  titre: "ZFE : supprimées en avril, rétablies en mai"
+  statut: a_relire
+  relecteur: null
+  resume: "L'Assemblée a voté la fin des zones à faibles émissions en avril. Le Conseil constitutionnel a annulé cette suppression en mai. En octobre, une nouvelle tentative n'a pas abouti."
+  sources: [reporterre-zfe, nosparl-zfe, cnews-zfe, auto-zfe]
+  passe: "Le 14 avril 2026, la suppression est adoptée dans la loi de simplification, par 275 voix contre 225. Le 21 mai, le Conseil constitutionnel la retire. Une proposition de loi revient en séance le 8 octobre, sans vote final selon plusieurs médias."
+  pourquoi: "Le Conseil n'a pas jugé les ZFE bonnes ou mauvaises. Il a estimé que la mesure n'avait pas sa place dans cette loi : c'est un cavalier législatif."
+  concerne: "Les conducteurs de véhicules anciens dans les grandes villes, et les personnes qui y respirent."
+  debat: "Pour les uns, la mesure pénalise ceux qui ne peuvent pas changer de voiture. Pour les autres, elle protège la santé en réduisant la pollution de l'air."
+  confirme: ["Vote du 14 avril 2026 : 275 pour, 225 contre", "Suppression annulée le 21 mai 2026"]
+  incertain: ["Le déroulé exact de la séance d'octobre : nos sources se contredisent", "Une nouvelle proposition de loi"]
+  suite: "Même votée par l'Assemblée, une nouvelle suppression devrait encore passer par le Sénat."
+  theme: climat-energie

@@ -1,0 +1,10 @@
+# type : fait | position | opinion | analyse | hypothese | incertitude
+- { phrase: "Le nucléaire a produit 373 TWh d'électricité en France en 2025.", type: fait, explication: "Un chiffre mesuré, daté, que n'importe qui peut vérifier auprès de RTE.", sources: [rte-2025] }
+- { phrase: "Il faut arrêter le financement public de l'éolien et du solaire.", type: position, explication: "Le « il faut » met la puce à l'oreille. C'est une mesure que Les Républicains défendent officiellement.", sources: [lr-plan] }
+- { phrase: "Les éoliennes gâchent le paysage.", type: opinion, explication: "Un jugement de goût. On peut le partager ou non, mais aucune mesure ne le prouvera.", sources: [] }
+- { phrase: "Se passer de nouveaux réacteurs oblige à installer des renouvelables plus vite que les pays européens les plus rapides.", type: analyse, explication: "RTE part de données et en tire une conséquence. C'est solide, mais ça dépend de sa méthode.", sources: [rte-2050] }
+- { phrase: "Si les EPR2 prennent autant de retard que Flamanville, il faudra trouver de l'électricité ailleurs.", type: hypothese, explication: "Tout tient au « si ». Le scénario est plausible, mais il n'est pas arrivé.", sources: [] }
+- { phrase: "Le coût final des six premiers EPR2.", type: incertitude, explication: "Il existe des estimations, mais aucun EPR2 n'a été construit. Personne ne connaît encore la facture finale.", sources: [cdc-epr] }
+- { phrase: "Il faut planifier la sortie du nucléaire.", type: position, explication: "C'est ce que propose officiellement La France insoumise dans son programme.", sources: [lfi-chap3] }
+- { phrase: "Les transports sont le premier secteur émetteur de gaz à effet de serre en France.", type: fait, explication: "Mesuré chaque année : environ 123 millions de tonnes en 2025, donnée provisoire.", sources: [secten-fiche] }
+- { phrase: "La transition écologique va trop vite.", type: opinion, explication: "Trop vite par rapport à quoi ? Sans point de comparaison, c'est un ressenti. Il compte, mais il ne se vérifie pas.", sources: [] }

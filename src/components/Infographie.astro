@@ -1,0 +1,85 @@
+---
+// « Un point, un térawattheure » : la production d'électricité en points, puis l'énergie réellement consommée.
+import type { Theme } from '../lib/contenu.ts';
+import Src from './Src.astro';
+interface Props { mix: Theme['mix'] }
+const { mix } = Astro.props;
+const n = Math.round(mix.total), rangs = 13;
+// Répartition au plus fort reste : la somme des points tombe juste.
+const brut = mix.filieres.map((f) => ({ f, e: Math.floor(f.valeur), r: f.valeur % 1 }));
+let reste = n - brut.reduce((s, b) => s + b.e, 0);
+for (const b of [...brut].sort((a, b) => b.r - a.r)) if (reste-- > 0) b.e++;
+const points = brut.flatMap(({ f, e }) => Array(e).fill(f) as typeof mix.filieres);
+const colonnes = Math.ceil(n / rangs), pct = (v: number) => Math.round((v / mix.total) * 100);
+const nb = (v: number) => v.toFixed(1).replace('.', ',').replace(',0', '');
+// Vue « regroupée » : une colonne par filière, comme des piles de jetons.
+const larg = 1000, pas = larg / colonnes, H = 460;
+const cols = brut.map((b) => Math.max(3, Math.ceil(b.e / 26))), vide = (larg - 28 - cols.reduce((a, b) => a + b * 17, 0)) / (cols.length - 1);
+const pile = (i: number) => { let k = i, x = 0; for (const [z, { e }] of brut.entries()) { const c = cols[z]!; if (k < e) return { x: x + (k % c) * 17 + 14, y: H - 14 - Math.floor(k / c) * 17 }; k -= e; x += c * 17 + vide; } return { x: 0, y: 0 }; };
+---
+<figure class="info" data-vue="melange">
+  <div class="puces" role="group" aria-label="Changer de vue">
+    <button class="puce" type="button" data-v="melange" aria-pressed="true">Tout mélangé</button>
+    <button class="puce" type="button" data-v="piles" aria-pressed="false">Par source</button>
+    <button class="puce" type="button" data-v="final" aria-pressed="false">Et toute l'énergie ?</button>
+  </div>
+  <p class="legende" aria-live="polite">
+    <span data-l="melange">Voici toute l'électricité produite en {mix.annee} : {nb(mix.total)} TWh, un point pour chacun.</span>
+    <span data-l="piles" hidden>Le nucléaire en fournit plus des deux tiers. Touche une source pour l'isoler.</span>
+    <span data-l="final" hidden>L'électricité n'est qu'une part de l'énergie consommée. Le reste, c'est surtout du pétrole et du gaz.</span>
+  </p>
+  <div class="scene">
+    <svg viewBox={`0 0 ${larg} ${H}`} role="img" aria-label={`Production d'électricité ${mix.annee}. ${mix.filieres.map((f) => `${f.nom} : ${nb(f.valeur)} TWh`).join('. ')}.`}>
+      {points.map((f, i) => {
+        // Ordre mélangé mais stable : 197 est premier avec 547.
+        const m = (i * 197) % n, a = { x: Math.floor(m / rangs) * pas + pas / 2, y: (m % rangs) * 33 + 24 }, b = pile(i);
+        return <circle r="7.6" data-f={f.id} style={`--ax:${a.x.toFixed(1)}px;--ay:${a.y}px;--bx:${b.x}px;--by:${b.y}px;--c:${f.couleur};--d:${m}`} />;
+      })}
+    </svg>
+    <div class="barre">
+      {mix.final.parts.map((p) => <div style={`flex:${p.part} 0 0;--c:${p.couleur}`} class:list={{ clair: ['#f2b51d'].includes(p.couleur), mince: p.part < 6 }}><strong>{p.part} %</strong><span>{p.nom}</span></div>)}
+    </div>
+  </div>
+  <div class="filieres" role="group" aria-label="Isoler une source">
+    {mix.filieres.map((f) => <button type="button" data-filiere={f.id} aria-pressed="false" style={`--c:${f.couleur}`}><i></i><span>{f.nom}</span><strong>{nb(f.valeur)}</strong><small>TWh, {pct(f.valeur)} %</small></button>)}
+  </div>
+  <figcaption class="petit">
+    <span data-l="elec">{mix.perimetre}, {mix.annee}. {mix.limites} <Src ids={mix.sources} claim={`Production d'électricité ${mix.annee} par source`} /></span>
+    <span data-l="tout" hidden>{mix.final.perimetre}, {mix.final.annee}. Le nucléaire, le vent ou l'hydraulique sont comptés dans « Électricité ». <Src ids={mix.final.sources} claim="Part de chaque énergie dans la consommation finale" /></span>
+  </figcaption>
+</figure>
+<script>
+  for (const z of document.querySelectorAll<HTMLElement>('.info')) {
+    const vues = [...z.querySelectorAll<HTMLButtonElement>('[data-v]')], fil = [...z.querySelectorAll<HTMLButtonElement>('[data-filiere]')];
+    const voir = (v: string) => {
+      z.dataset.vue = v;
+      for (const b of vues) b.ariaPressed = String(b.dataset.v === v);
+      const ouvertes = new Set([v, v === 'final' ? 'tout' : 'elec']);
+      for (const s of z.querySelectorAll<HTMLElement>('[data-l]')) s.hidden = !ouvertes.has(s.dataset.l!);
+    };
+    for (const b of vues) b.addEventListener('click', () => voir(b.dataset.v!));
+    for (const f of fil) f.addEventListener('click', () => {
+      const on = f.ariaPressed !== 'true';
+      for (const g of fil) g.ariaPressed = String(on && g === f);
+      z.classList.toggle('isole', on);
+      for (const c of z.querySelectorAll<SVGCircleElement>('circle')) c.classList.toggle('pris', on && c.dataset.f === f.dataset.filiere);
+    });
+  }
+</script>
+<style is:global>
+  .info { margin: 0; } .legende { font: 700 clamp(21px, 2.3vw, 31px)/1.2 var(--titre); letter-spacing: -0.02em; margin: 24px 0; min-height: 2.4em; max-width: 34em; }
+  .scene { position: relative; } .scene svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .scene circle { fill: var(--c); transform: translate(var(--ax), var(--ay)); transition: transform 0.9s cubic-bezier(0.3, 0.9, 0.3, 1), opacity 0.3s; transition-delay: calc(var(--d) * 0.6ms), 0s; }
+  .info[data-vue='piles'] circle { transform: translate(var(--bx), var(--by)); } .info.isole circle:not(.pris) { opacity: 0.13; }
+  .info[data-vue='final'] svg { visibility: hidden; }
+  .barre { position: absolute; inset: 0; display: flex; gap: 4px; visibility: hidden; transform: scaleY(0.3); transform-origin: 0 100%; transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1); }
+  .info[data-vue='final'] .barre { visibility: visible; transform: none; } .info[data-vue='final'] .filieres { display: none; }
+  .barre div { background: var(--c); color: #fff; padding: 16px; display: flex; flex-direction: column; justify-content: end; border-radius: 8px; overflow: hidden; } .barre .clair { color: var(--encre); } .barre strong { font: 800 clamp(24px, 4vw, 58px)/1 var(--titre); letter-spacing: -0.04em; } .barre span { font-size: 16px; line-height: 1.25; } .barre .mince { padding: 16px 4px; } .barre .mince strong { font-size: 18px; } .barre .mince span { writing-mode: vertical-rl; order: -1; margin-bottom: 8px; }
+  .filieres { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 26px 0 18px; border: var(--bord); border-radius: 18px; overflow: hidden; background: var(--papier); }
+  .filieres button { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 8px; align-items: center; text-align: left; padding: 14px 16px; border: 0; border-left: var(--bord); background: none; cursor: pointer; line-height: 1.25; } .filieres button:first-child { border: 0; } .filieres button:hover { background: var(--jaune); } .filieres button[aria-pressed='true'] { background: var(--encre); color: var(--creme); }
+  .filieres i { width: 16px; height: 16px; border-radius: 50%; background: var(--c); } .filieres strong { grid-column: 1 / -1; font: 800 30px/1.1 var(--titre); letter-spacing: -0.03em; } .filieres small { grid-column: 1 / -1; font-size: 15px; } .filieres button:focus-visible { outline-offset: -5px; }
+  @media (max-width: 760px) {
+    .filieres { grid-template-columns: minmax(0, 1fr); } .filieres button { border-left: 0; border-top: 2px solid var(--encre); grid-template-columns: 16px minmax(0, 1fr) auto auto; min-height: 48px; padding: 9px 14px; } .filieres strong, .filieres small { grid-column: auto; font-size: 18px; } .filieres small { font-size: 15px; min-width: 5.4em; }
+    .info[data-vue='final'] .scene { min-height: 440px; } .barre { flex-direction: column; } .barre div, .barre .mince { flex-direction: row; justify-content: space-between; align-items: center; padding: 6px 14px; } .barre .mince span { writing-mode: initial; margin: 0; } .barre strong { order: 2; } .barre span { order: 1; }
+  }
+</style>

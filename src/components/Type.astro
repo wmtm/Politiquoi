@@ -1,0 +1,7 @@
+---
+import Icone from './Icone.astro';
+import { TYPES, type TypeInfo } from '../lib/liens.ts';
+interface Props { t: TypeInfo; texte?: string }
+const { t, texte } = Astro.props;
+---
+<span class={`type t-${t}`} title={TYPES[t].aide}><Icone nom={t} taille={18} />{texte ?? TYPES[t].nom}</span>

@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icone from '../../components/Icone.astro';
+import Type from '../../components/Type.astro';
+import Src from '../../components/Src.astro';
+import Quoi from '../../components/Quoi.astro';
+import { manches } from '../../lib/contenu.ts';
+import { l, TYPES, type TypeInfo } from '../../lib/liens.ts';
+const types = Object.entries(TYPES) as [TypeInfo, (typeof TYPES)[TypeInfo]][];
+---
+<Base titre="Fait ou opinion ? Le jeu" description="Neuf phrases à trier : fait, position, opinion, analyse, hypothèse ou incertitude." univers="on-joue">
+  <section class="jeu" id="jeu"><div class="large">
+    <div class="barrejeu"><h1>Fait ou opinion ?</h1><ol class="pistes" aria-hidden="true">{manches.map(() => <li></li>)}</ol><p class="petit" id="ou" aria-live="polite">Phrase 1 sur {manches.length}</p></div>
+    {manches.map((m, i) => (
+      <article class="manche" data-type={m.type} hidden={i > 0}>
+        <h2 tabindex="-1">« {m.phrase.replace(/\.$/, '')} »</h2>
+        <div class="choix" role="group" aria-label="C'est plutôt…">{types.map(([k, t]) => <button type="button" data-c={k} class={`t-${k}`}><Icone nom={k} taille={34} /><strong>{t.nom}</strong><span>{t.aide}</span></button>)}</div>
+        <div class="reponse" role="status" hidden>
+          <div class="mot-fin"><p class="verdict"></p><Type t={m.type} /></div>
+          <p class="intro">{m.explication} <Src ids={m.sources} claim={m.phrase} /></p>
+          <button type="button" class="bouton suivant">{i === manches.length - 1 ? 'Voir le bilan' : 'Phrase suivante'}</button>
+        </div>
+      </article>))}
+    <div class="bilan" hidden><Quoi taille={130} humeur="content" /><h2 tabindex="-1">Tu sais trier.</h2><p class="intro" id="score"></p><p class="intro">Le réflexe à garder : avant de répondre à une phrase, demande-toi ce qu'elle est. On ne réfute pas une opinion comme un chiffre.</p><p class="suite"><button type="button" class="bouton" id="encore">Rejouer</button><a class="bouton clair" href={l('les-idees/climat-energie/')}>Lire le dossier</a></p></div>
+    <noscript><p class="intro">Le jeu a besoin de JavaScript. Voici les réponses :</p><ul>{manches.map((m) => <li>« {m.phrase} » {TYPES[m.type].nom}. {m.explication}</li>)}</ul></noscript>
+  </div></section>
+</Base>
+<script>
+  const jeu = document.getElementById('jeu')!, manches = [...jeu.querySelectorAll<HTMLElement>('.manche')], pistes = jeu.querySelectorAll('.pistes li');
+  const ou = document.getElementById('ou')!, bilan = jeu.querySelector<HTMLElement>('.bilan')!;
+  let i = 0, justes = 0;
+  function montrer(focus = true) {
+    manches.forEach((m, k) => { m.hidden = k !== i; });
+    pistes.forEach((p, k) => p.classList.toggle('ici', k === i));
+    bilan.hidden = i < manches.length;
+    ou.textContent = i < manches.length ? `Phrase ${i + 1} sur ${manches.length}` : 'Terminé';
+    if (i >= manches.length) document.getElementById('score')!.textContent = `${justes} sur ${manches.length} du premier coup. Certaines phrases sont des pièges, même pour des habitués.`;
+    if (focus) (i < manches.length ? manches[i]! : bilan).querySelector<HTMLElement>('h2')!.focus();
+  }
+  jeu.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (!b) return;
+    if (b.dataset.c) {
+      const m = manches[i]!, ok = b.dataset.c === m.dataset.type, r = m.querySelector<HTMLElement>('.reponse')!;
+      if (ok) justes++;
+      for (const x of m.querySelectorAll<HTMLButtonElement>('[data-c]')) { x.disabled = true; x.classList.toggle('bon', x.dataset.c === m.dataset.type); x.classList.toggle('mien', x === b); }
+      pistes[i]!.classList.add(ok ? 'juste' : 'vu');
+      r.hidden = false; r.querySelector('.verdict')!.textContent = ok ? 'Bien vu, c\'est ça :' : 'Pas tout à fait, c\'est plutôt :';
+      r.querySelector<HTMLButtonElement>('.suivant')!.focus({ preventScroll: true }); r.scrollIntoView({ block: 'nearest' });
+    } else if (b.classList.contains('suivant')) { i++; montrer(); }
+    else if (b.id === 'encore') {
+      i = justes = 0;
+      for (const m of manches) { m.querySelector<HTMLElement>('.reponse')!.hidden = true; for (const x of m.querySelectorAll<HTMLButtonElement>('[data-c]')) { x.disabled = false; x.classList.remove('bon', 'mien'); } }
+      pistes.forEach((p) => { p.className = ''; }); montrer();
+    }
+  });
+  montrer(false);
+</script>
+<style>
+  .jeu { background: var(--rose); padding: 26px var(--cote) clamp(48px, 6vw, 90px); min-height: 80vh; } .barrejeu { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; justify-content: space-between; } .barrejeu h1 { font-size: 24px; letter-spacing: -0.02em; } .pistes { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; } .pistes li { margin: 0; width: 20px; height: 20px; border-radius: 50%; border: var(--bord); background: var(--papier); } .pistes li:global(.juste) { background: var(--violet); } .pistes li:global(.vu) { background: var(--jaune); } .pistes li:global(.ici) { box-shadow: 0 0 0 4px var(--encre); }
+  .manche h2 { font-size: clamp(31px, 5vw, 68px); max-width: 17em; margin: clamp(30px, 5vw, 66px) 0 clamp(26px, 4vw, 52px); } h2:focus { outline: 0; }
+  .choix { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; } .choix button { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; min-height: 172px; padding: 16px 14px; border: var(--bord); text-align: left; cursor: pointer; line-height: 1.25; transition: transform 0.15s; } .choix strong { font: 800 20px/1.1 var(--titre); margin-top: auto; } .choix span { font-size: 15px; } .choix .t-incertitude { background: var(--papier); border-style: dotted; border-width: 4px; } .choix .t-hypothese { border-style: dashed; } .choix button.t-hypothese, .choix button.t-analyse { border-radius: 34px; } .choix button.t-position { border-radius: 4px 44px 44px 4px; } .choix button.t-opinion { border-radius: 30px 30px 30px 0; } .choix button:hover:enabled { transform: translateY(-6px) rotate(-1deg); } .choix button:disabled { opacity: 0.32; cursor: default; } .choix button:global(.bon):disabled { opacity: 1; box-shadow: 0 0 0 5px var(--encre); } .choix button:global(.mien):not(:global(.bon)):disabled { opacity: 0.75; }
+  .reponse { margin-top: 26px; padding: clamp(20px, 3vw, 36px); background: var(--papier); border: var(--bord); border-radius: 26px; display: grid; gap: 14px; justify-items: start; } .mot-fin { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; } .verdict { font: 800 24px/1.1 var(--titre); }
+  .bilan { display: grid; gap: 18px; justify-items: start; padding-top: 50px; } .bilan h2 { font-size: clamp(48px, 9vw, 120px); } .suite { display: flex; gap: 14px; flex-wrap: wrap; }
+  @media (max-width: 960px) { .choix { grid-template-columns: repeat(3, minmax(0, 1fr)); } } @media (max-width: 620px) { .choix { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .choix button { min-height: 116px; padding: 12px; } .choix button :global(svg) { width: 26px; height: 26px; } .choix strong { font-size: 18px; } }
+</style>

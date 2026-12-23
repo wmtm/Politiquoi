@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Quoi from '../components/Quoi.astro';
+import { dico, recherche, sujets } from '../lib/contenu.ts';
+const index = [
+  ...recherche,
+  ...dico.map((d) => ({ titre: `Le dico : ${d.mot}`, vers: `dico/#${d.id}`, mots: d.def })),
+  ...sujets.filter((s) => !s.pret).map((s) => ({ titre: `${s.nom} : dossier en préparation`, vers: 'les-idees/', mots: ({ retraites: 'retraite age depart 62 64 pension', 'impots-dette': 'dette deficit impot taxe budget argent 100 euros', 'pouvoir-achat': 'pouvoir achat salaire smic inflation prix courses', immigration: 'immigration immigre etranger asile frontiere integration' } as Record<string, string>)[s.id] ?? s.nom })),
+];
+const exemples = ["Pourquoi l'électricité coûte cher ?", 'Qui veut arrêter les éoliennes ?', "C'est quoi un décret ?", 'Qui a la majorité ?'];
+---
+<Base titre="Chercher" description="Pose ta question comme elle te vient.">
+  <section class="bande f-jaune"><div class="large"><form id="f" role="search"><label for="q"><h1>Pose ta question</h1></label><input id="q" name="q" type="search" autocomplete="off" placeholder="Comme elle te vient" /></form><div class="puces" style="margin-top:18px">{exemples.map((e) => <button type="button" class="puce" data-ex>{e}</button>)}</div></div></section>
+  <section class="bande"><div class="large"><p id="etat" class="sr" role="status"></p><ul id="res"></ul><div id="rien" class="rien" hidden><Quoi taille={90} humeur="perplexe" /><div><h2>Là, je sèche.</h2><p>Le site n'a pas encore de réponse à cette question. Essaie un mot plus simple, ou passe par les sujets.</p></div></div></div></section>
+  <script type="application/json" id="index" is:inline set:html={JSON.stringify(index).replace(/</g, '\\u003c')} />
+</Base>
+<script>
+  import { chercher, termes } from '../scripts/chercher.ts';
+  const index = JSON.parse(document.getElementById('index')!.textContent!), q = document.getElementById('q') as HTMLInputElement, res = document.getElementById('res')!, racine = document.documentElement.dataset.racine!;
+  function go() {
+    const r = chercher(q.value, index), pose = termes(q.value).length > 0;
+    res.replaceChildren(...r.map((e) => { const li = document.createElement('li'), a = document.createElement('a'); a.href = racine + e.vers; a.textContent = e.titre; li.append(a); return li; }));
+    document.getElementById('rien')!.hidden = !pose || r.length > 0;
+    document.getElementById('etat')!.textContent = pose ? `${r.length} résultat${r.length > 1 ? 's' : ''}` : '';
+  }
+  q.value = new URLSearchParams(location.search).get('q') ?? '';
+  q.addEventListener('input', go);
+  document.getElementById('f')!.addEventListener('submit', (e) => { e.preventDefault(); go(); });
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-ex]')) b.addEventListener('click', () => { q.value = b.textContent!.replace(/\u00a0/g, ' '); go(); q.focus(); });
+  go();
+</script>
+<style is:global>
+  #q { width: 100%; margin-top: 24px; min-height: 76px; padding: 12px 26px; font: 700 clamp(21px, 3vw, 34px)/1.2 var(--titre); border: 3px solid var(--encre); border-radius: 99px; background: var(--papier); } #res { list-style: none; padding: 0; } #res li { margin: 0; border-bottom: var(--bord); } #res a { display: block; padding: 18px 0; font: 800 clamp(22px, 2.6vw, 34px)/1.12 var(--titre); letter-spacing: -0.02em; text-decoration: none; } #res a:hover { text-decoration: underline; text-decoration-thickness: 4px; } .rien { display: flex; gap: 30px; align-items: center; } .rien h2 { margin-bottom: 10px; }
+</style>

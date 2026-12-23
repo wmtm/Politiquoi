@@ -1,0 +1,19 @@
+# Ordre = de la gauche vers la droite de l'hémicycle, vu depuis la tribune (disposition schématique).
+date: 2026-12-09
+sources: [an-groupes, wiki-groupes]
+total: 577
+limites: "Places schématiques : chaque point est un siège, pas l'emplacement exact d'un député."
+groupes:
+  - { id: gdr, nom: Gauche démocrate et républicaine, court: GDR, sieges: 17, couleur: "#8c1d18" }
+  - { id: lfi, nom: La France insoumise – NFP, court: LFI, sieges: 70, couleur: "#d0453c" }
+  - { id: ecos, nom: Écologiste et social, court: Écologistes, sieges: 39, couleur: "#3f9a54" }
+  - { id: soc, nom: Socialistes et apparentés, court: Socialistes, sieges: 67, couleur: "#ee7aa6" }
+  - { id: liot, nom: "LIOT (Libertés, indépendants, outre-mer et territoires)", court: LIOT, sieges: 24, couleur: "#a39a8b" }
+  - { id: dem, nom: Les Démocrates, court: Démocrates, sieges: 37, couleur: "#f0893c" }
+  - { id: epr, nom: Ensemble pour la République, court: EPR, sieges: 89, couleur: "#f3c02f" }
+  - { id: hor, nom: Horizons & Indépendants, court: Horizons, sieges: 35, couleur: "#2aa3b8" }
+  - { id: dr, nom: Droite républicaine, court: Droite rép., sieges: 47, couleur: "#4d9ddb" }
+  - { id: udr, nom: Union des droites pour la République, court: UDR, sieges: 17, couleur: "#7d6bb3" }
+  - { id: rn, nom: Rassemblement national, court: RN, sieges: 120, couleur: "#22408a" }
+  - { id: ni, nom: Non-inscrits, court: Non-inscrits, sieges: 12, couleur: "#d8d0c2", horsGroupe: true }
+  - { id: vacant, nom: Sièges vacants, court: Vacants, sieges: 3, couleur: "#ffffff", horsGroupe: true }

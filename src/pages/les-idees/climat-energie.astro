@@ -1,0 +1,163 @@
+---
+import Base from '../../layouts/Base.astro';
+import Infographie from '../../components/Infographie.astro';
+import Quoi from '../../components/Quoi.astro';
+import Src from '../../components/Src.astro';
+import Type from '../../components/Type.astro';
+import Mot from '../../components/Mot.astro';
+import Garder from '../../components/Garder.astro';
+import { dico, themes } from '../../lib/contenu.ts';
+import { parti } from '../../lib/comparer.ts';
+import { l, dateFr } from '../../lib/liens.ts';
+const t = themes.find((x) => x.id === 'climat-energie')!;
+const pos = (q: string) => t.positions.filter((p) => p.question === q);
+const compte = (f: (p: (typeof t.positions)[number]) => boolean) => new Set(t.positions.filter(f).map((p) => p.parti)).size;
+const chiffres = compte((p) => p.etat !== 'aucune' && p.indices.includes('chiffre'));
+---
+<Base titre={t.titre} description="Climat et énergie : les chiffres, les désaccords, les partis et les sources, sans jargon." univers="les-idees">
+  <div data-niveau="2" id="dossier">
+    <section class="f-menthe ouverture">
+      <div class="large">
+        <h1>Climat<br />&amp;&nbsp;énergie</h1>
+        <div class="dix">
+          <h2>En 10 secondes</h2>
+          <p class="intro">{t.dix_secondes}</p>
+          <p style="margin-top:12px"><Src ids={t.dix_secondes_sources} claim="L'électricité représente environ un quart de l'énergie finale consommée." /></p>
+        </div>
+        <svg class="paysage" viewBox="0 0 1280 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <circle cx="1010" cy="120" r="78" fill="var(--jaune)" stroke="var(--encre)" stroke-width="5" />
+          <path d="M0 250Q220 130 470 228T900 200t380 30v80H0z" fill="#7fd9ae" /><path d="M0 292Q330 206 640 268t640-14v60H0z" fill="#3fae7e" />
+          <g stroke="var(--encre)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="var(--papier)">
+            {[[190, 74, 1], [330, 120, 0.72]].map(([x, y, s]) => <g transform={`translate(${x} ${y}) scale(${s})`}><path d="M-5 0-9 170H9L5 0z" /><g class="helice">{[0, 120, 240].map((a) => <path d="M0 0q-13-32 0-84 13 52 0 84z" transform={`rotate(${a})`} />)}</g><circle r="8" /></g>)}
+            <path d="M620 262c18-40 18-90 4-140h104c-14 50-14 100 4 140z" /><path d="M640 122c-26-10-24-46 8-44 6-34 56-34 62-4 34-8 44 38 12 48z" fill="#fff" /><path d="M740 262v-62a38 38 0 0 1 76 0v62z" fill="var(--lavande)" /><path d="M612 262h220" />
+            <path d="M1080 268l26-62h118l-22 62zM1097 228h120M1088 248h122M1136 206l-18 62M1176 206l-16 62" fill="var(--bleu)" />
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <div class="reglage" role="group" aria-label="Profondeur de lecture"><span>Tu as combien de temps ?</span>
+      <div class="puces"><button class="puce" type="button" data-n="1" aria-pressed="false">10 secondes</button><button class="puce" type="button" data-n="2" aria-pressed="true">1 minute par sujet</button><button class="puce" type="button" data-n="3" aria-pressed="false">Je veux creuser</button></div>
+    </div>
+
+    <section class="bande" id="mix"><div class="large">
+      <div class="tete"><h2>D'où vient notre électricité ?</h2></div>
+      <Infographie mix={t.mix} />
+    </div></section>
+
+    <section class="bande f-encre" data-min="2"><div class="large">
+      <div class="tete"><h2>Pourquoi ça te concerne</h2></div>
+      <div class="trois">{t.pourquoi.map((p) => <div><h3>{p.titre}</h3><p>{p.texte}</p></div>)}</div>
+    </div></section>
+
+    <section class="bande f-papier" data-min="2" id="frise"><div class="large">
+      <div class="tete"><h2>Remontons un peu dans le temps</h2></div>
+      <ol class="frise">{t.frise.map((e, i) => <li><details open={i >= t.frise.length - 2}><summary><time>{e.date}</time><strong>{e.titre}</strong></summary><p>{e.texte}</p><Src ids={e.sources} claim={`${e.titre}, ${e.date}`} /></details></li>)}</ol>
+    </div></section>
+
+    <section class="bande f-jaune" id="commun"><div class="large">
+      <div class="tete"><h2>On est d'accord, en fait ?</h2><p class="intro">Deux idées, huit partis. Chacun est placé selon ses documents, pas selon son camp.</p></div>
+      <div class="venn">
+        <div class="cercle g"><h3>{t.commun.gauche.titre}</h3><ul>{t.commun.gauche.seuls.map((p) => <li>{parti(p).nom}</li>)}</ul></div>
+        <div class="cercle d"><h3>{t.commun.droite.titre}</h3><ul>{t.commun.droite.seuls.map((p) => <li>{parti(p).nom}</li>)}</ul></div>
+        <div class="milieu"><h3>Les deux</h3><ul>{t.commun.deux.map((p) => <li>{parti(p).nom}</li>)}</ul></div>
+      </div>
+      <p class="petit" style="margin-top:26px">{t.commun.note} Partager une idée ne veut pas dire partager la méthode, ni être alliés. <Src ids={t.commun.sources} claim="Positions des huit partis sur les nouveaux réacteurs et sur l'éolien et le solaire" /></p>
+    </div></section>
+
+    <section class="bande" id="debats"><div class="large">
+      <div class="tete"><h2>Là où ça se complique</h2><p class="intro">Trois propositions qui divisent. Les arguments sont attribués. À toi de les peser.</p></div>
+      {t.debats.map((d, i) => (
+        <details class="debat" open={i === 0}>
+          <summary><h3>{d.titre}</h3></summary>
+          <p class="intro but"><strong>Le but affiché.</strong> {d.objectif}</p>
+          <div class="face">
+            <div class="cote"><h4>Pourquoi certains défendent cette idée</h4>{d.pour.map((a) => <blockquote><p>{a.texte}</p><footer>{a.qui} <Src ids={a.sources} claim={`${a.qui} : ${a.texte}`} /></footer></blockquote>)}</div>
+            <div class="cote"><h4>Pourquoi d'autres la contestent</h4>{d.contre.map((a) => <blockquote><p>{a.texte}</p><footer>{a.qui} <Src ids={a.sources} claim={`${a.qui} : ${a.texte}`} /></footer></blockquote>)}</div>
+          </div>
+          <div class="sait">
+            <div><Type t="fait" texte="Ce qu'on sait" /><ul>{d.etabli.map((a) => <li>{a.texte} <Src ids={a.sources} claim={a.texte} /></li>)}</ul></div>
+            <div><Type t="incertitude" texte="Ce qu'on ne sait pas" /><ul>{d.incertain.map((a) => <li>{a}</li>)}</ul></div>
+            <div><Type t="hypothese" texte="De quoi ça dépend" /><ul>{d.conditions.map((a) => <li>{a}</li>)}</ul></div>
+          </div>
+        </details>))}
+    </div></section>
+
+    <section class="bande f-lavande" id="partis"><div class="large">
+      <div class="tete"><h2>Qui propose quoi ?</h2><p class="intro">{chiffres} partis sur 8 publient au moins un objectif chiffré sur ces questions, d'après ce que nous avons trouvé. Ne pas en trouver ne prouve pas l'indifférence.</p></div>
+      <div class="ques">{t.questions.map((q) => <a href={l(`qui-pense-quoi/?q=${q.id}`)}><strong>{q.question}</strong><span>{pos(q.id).filter((p) => p.etat !== 'aucune').length} réponses trouvées sur 8</span></a>)}</div>
+    </div></section>
+
+    <section class="bande f-papier" data-min="2" id="qui-decide"><div class="large">
+      <div class="tete"><h2>Promis, mais possible ?</h2><p class="intro">Construire un réacteur, ce n'est pas appuyer sur un bouton. Voici le chemin.</p></div>
+      <ol class="chemin">{t.qui_decide.map((e) => <li><h3>{e.titre}</h3><p>{e.texte}</p><Src ids={e.sources} claim={e.texte} /></li>)}</ol>
+    </div></section>
+
+    <section class="bande f-peche" data-min="2" id="ailleurs"><div class="large duo">
+      <div class="tete" style="margin:0"><h2>Et ailleurs ? En {t.ailleurs.pays}</h2><p class="intro">{t.ailleurs.quand}. {t.ailleurs.fait}</p><p>{t.ailleurs.texte} <Src ids={t.ailleurs.sources} claim={t.ailleurs.texte} /></p></div>
+      <div>
+        {t.ailleurs.chiffres.map((c) => <div class="jauge"><p><strong>{c.part} %</strong> {c.nom}</p><div><i style={`width:${c.part}%`}></i></div></div>)}
+        <p class="petit">Part de l'électricité allemande. <Src ids={t.ailleurs.chiffres[0]!.sources} claim="Mix électrique allemand en 2025" /></p>
+        <p class="garde"><strong>Attention à la comparaison.</strong> {t.ailleurs.prudence}</p>
+        <details class="petit"><summary>Et le CO₂ dans tout ça ?</summary><p style="margin-top:8px">{t.ailleurs.conteste} <Src ids={t.ailleurs.conteste_sources} /></p></details>
+      </div>
+    </div></section>
+
+    <section class="bande" id="debattre"><div class="large">
+      <div class="tete"><h2>Kit de survie du débat</h2><p class="intro">Garde ce qui te sert. Tu retrouveras tout dans <a href={l('mon-dossier/')}>ton dossier</a>, prêt à copier ou à imprimer.</p></div>
+      <ul class="faits">{t.faits.map((f) => <li><strong>{f.chiffre}</strong><div><h3>{f.titre}</h3><p>{f.texte}</p></div><div class="actes"><Src ids={f.sources} claim={`${f.chiffre} ${f.titre}`} /><Garder id={f.id} texte={`${f.chiffre} ${f.titre}. ${f.texte}`} sources={f.sources} /></div></li>)}</ul>
+      <div class="duo" style="margin-top:clamp(40px,5vw,72px)">
+        <div><h3 class="gros">Ce qu'on entend souvent</h3>{t.idees_recues.map((x) => <div class="recue"><p class="dit">{x.dit}</p><p>{x.reponse} <Src ids={x.sources} claim={x.reponse} /></p></div>)}</div>
+        <div class="avant"><Quoi taille={70} humeur="perplexe" /><h3 class="gros">Avant d'en débattre, pose-toi ces questions</h3><ul>{t.bonnes_questions.map((q) => <li>{q}</li>)}</ul></div>
+      </div>
+    </div></section>
+
+    <section class="bande f-bleu" data-min="2" id="mots"><div class="large">
+      <div class="tete"><h2>Les mots à connaître</h2></div>
+      <dl class="mots">{t.termes.map((id) => dico.find((d) => d.id === id)!).map((d) => <div><dt><Mot id={d.id}>{d.mot}</Mot></dt><dd>{d.def}</dd></div>)}</dl>
+    </div></section>
+
+    <section class="bande f-papier"><div class="large tete" style="margin:0 auto">
+      <h2>Ce qui manque encore</h2>
+      <p>Les ZFE, la rénovation des logements, les transports et l'agriculture ne sont pas encore traités en détail. Nous n'avons pas chiffré le coût des programmes : aucun chiffrage indépendant n'a été relu à ce stade.</p>
+      <p class="petit doux">Dossier modifié le {dateFr(t.modifie_le)}. {t.relecteur ? `Relu par ${t.relecteur.nom} le ${dateFr(t.relecteur.date)}.` : 'Pas encore relu par un humain.'} <a href={l('sources/')}>Toutes les sources</a></p>
+    </div></section>
+  </div>
+</Base>
+<script>
+  const d = document.getElementById('dossier')!, b = [...document.querySelectorAll<HTMLButtonElement>('[data-n]')];
+  for (const x of b) x.addEventListener('click', () => {
+    d.dataset.niveau = x.dataset.n;
+    for (const y of b) y.ariaPressed = String(y === x);
+    if (x.dataset.n === '3') for (const o of d.querySelectorAll('details')) o.open = true;
+  });
+  // Un lien direct vers une section masquée la rouvre toujours.
+  const cible = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  if (cible) cible.scrollIntoView();
+</script>
+<style>
+  .ouverture { padding: clamp(36px, 5vw, 76px) var(--cote) 0; overflow: hidden; border-bottom: var(--bord); }
+  .ouverture .large { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px clamp(28px, 5vw, 80px); align-items: end; } .ouverture h1 { font-size: clamp(62px, 11.5vw, 164px); line-height: 0.84; letter-spacing: -0.06em; }
+  .dix h2 { font-size: 24px; margin-bottom: 10px; } .paysage { grid-column: 1 / -1; width: calc(100% + 2 * var(--cote)); margin: 0 calc(-1 * var(--cote)); height: clamp(170px, 23vw, 300px); display: block; }
+  @media (max-width: 860px) { .ouverture .large { grid-template-columns: minmax(0, 1fr); } }
+  .helice { animation: tourne 9s linear infinite; } @keyframes tourne { to { transform: rotate(360deg); } }
+  .reglage { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; padding: 18px var(--cote); border-bottom: var(--bord); background: var(--papier); } .reglage span { font: 700 19px/1.2 var(--titre); }
+  [data-niveau='1'] [data-min] { display: none; }
+  .trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(22px, 4vw, 64px); } .trois h3 { font-size: clamp(26px, 3vw, 40px); margin-bottom: 12px; color: var(--jaune); }
+  .frise { list-style: none; padding: 0; margin: 0; border-left: 6px dotted var(--violet); } .frise li { margin: 0; padding: 0 0 26px 34px; position: relative; } .frise li::before { content: ''; position: absolute; left: -17px; top: 5px; width: 28px; height: 28px; border-radius: 50%; background: var(--jaune); border: var(--bord); } .frise li:last-child { padding-bottom: 0; }
+  .frise summary { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: baseline; list-style: none; min-height: 40px; } .frise summary::-webkit-details-marker { display: none; } .frise summary:hover strong { text-decoration: underline; } .frise time { min-width: 9.5em; } .frise strong { font: 800 clamp(21px, 2.1vw, 28px)/1.15 var(--titre); letter-spacing: -0.02em; } .frise p { margin: 4px 0 8px; } .frise details[open] { display: grid; justify-items: start; } @media (min-width: 761px) { .frise details > :global(:not(summary)) { margin-left: calc(9.5em + 20px) !important; } }
+  .venn { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); max-width: 1060px; margin-inline: auto; isolation: isolate; } .venn h3 { font-size: clamp(20px, 2.2vw, 30px); margin-bottom: 12px; } .venn ul { list-style: none; padding: 0; } .venn li { font-weight: 700; margin-top: 3px; line-height: 1.3; }
+  .cercle { grid-row: 1; aspect-ratio: 1; border-radius: 50%; border: 4px solid var(--encre); display: flex; flex-direction: column; justify-content: center; } .g { grid-column: 1 / 8; background: var(--lavande); padding: 0 45% 0 9%; } .d { grid-column: 6 / 13; background: var(--menthe); padding: 0 7% 0 38%; mix-blend-mode: multiply; } .milieu { grid-row: 1; grid-column: 6 / 8; align-self: center; text-align: center; z-index: 1; margin-inline: -8px; }
+  @media (max-width: 760px) { .venn { grid-template-columns: minmax(0, 1fr); } .cercle, .milieu { grid-column: 1; grid-row: auto; aspect-ratio: auto; padding: 34px 28px; border-radius: 44px; } .d { order: 3; padding-top: 74px; margin-top: -52px; } .milieu { order: 2; background: var(--papier); border: 4px solid var(--encre); border-radius: 30px; margin: -30px 22px 0; padding: 18px; } .g { padding-bottom: 56px; } }
+  .debat { border-top: var(--bord); padding: 10px 0; } .debat:last-child { border-bottom: var(--bord); } .debat > summary { padding: 14px 0; } .debat > summary h3 { display: inline; font-size: clamp(25px, 3.2vw, 42px); } .debat > summary:hover h3 { text-decoration: underline; text-decoration-thickness: 4px; } .but { margin: 4px 0 26px; }
+  .face { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: var(--bord); border-radius: 26px; overflow: hidden; background: var(--papier); } .cote { padding: clamp(20px, 3vw, 40px); } .cote + .cote { border-left: var(--bord); } .cote h4 { font-size: 21px; line-height: 1.15; margin-bottom: 20px; } blockquote { margin: 0 0 22px; } blockquote p { font-size: 19px; } blockquote footer { margin-top: 6px; font-weight: 700; } blockquote:last-child { margin: 0; }
+  .sait { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; margin: 30px 0; } .sait ul { margin-top: 14px; }
+  @media (max-width: 760px) { .face, .sait, .trois { grid-template-columns: minmax(0, 1fr); } .cote + .cote { border-left: 0; border-top: var(--bord); } }
+  .ques { display: grid; } .ques a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; padding: 20px 0; border-top: var(--bord); text-decoration: none; } .ques strong { font: 800 clamp(22px, 2.7vw, 36px)/1.1 var(--titre); letter-spacing: -0.02em; } .ques a:hover strong { text-decoration: underline; text-decoration-thickness: 4px; }
+  .chemin { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); } .chemin li { margin: 0; padding: 40px 24px 0 0; border-top: 6px dotted var(--violet); position: relative; } .chemin li::before { content: ''; position: absolute; top: -20px; left: 0; width: 34px; height: 34px; border-radius: 50%; border: var(--bord); background: var(--violet); } .chemin li:last-child::before { background: var(--menthe); } .chemin h3 { margin-bottom: 8px; }
+  @media (max-width: 860px) { .chemin { grid-template-columns: minmax(0, 1fr); border-left: 6px dotted var(--violet); margin-left: 14px; } .chemin li { border: 0; padding: 0 0 28px 34px; } .chemin li::before { top: -2px; left: -20px; } }
+  .jauge { margin-bottom: 18px; } .jauge strong { font: 800 44px/1 var(--titre); letter-spacing: -0.04em; } .jauge div { height: 26px; border: var(--bord); border-radius: 99px; background: var(--papier); overflow: hidden; margin-top: 8px; } .jauge i { display: block; height: 100%; background: var(--encre); } .garde { margin: 22px 0; padding: 18px 20px; background: var(--papier); border: 2.5px dashed var(--encre); border-radius: 18px; }
+  .faits { list-style: none; padding: 0; } .faits li { margin: 0; display: grid; grid-template-columns: minmax(0, 4.4fr) minmax(0, 6fr) auto; gap: 8px 28px; align-items: center; padding: 18px 0; border-top: var(--bord); } .faits li > strong { font: 800 clamp(44px, 6.4vw, 88px)/0.95 var(--titre); letter-spacing: -0.055em; white-space: nowrap; } .faits p { margin-top: 5px; } .actes { display: flex; gap: 10px; align-items: center; } @media (max-width: 860px) { .faits li { grid-template-columns: minmax(0, 1fr); } }
+  .gros { font-size: clamp(26px, 3vw, 38px); margin-bottom: 18px; } .recue { margin-bottom: 22px; } .dit { font: 700 21px/1.25 var(--titre); margin-bottom: 4px; } .avant { background: var(--rose); border: var(--bord); border-radius: 6px 44px 44px 44px; padding: clamp(22px, 3vw, 40px); } .avant .gros { margin-top: 14px; }
+  .mots { margin: 0; columns: 2; column-gap: clamp(28px, 5vw, 80px); } .mots div { break-inside: avoid; margin-bottom: 20px; } .mots dt { font: 800 22px/1.2 var(--titre); } .mots dd { margin: 3px 0 0; } @media (max-width: 760px) { .mots { columns: 1; } }
+</style>

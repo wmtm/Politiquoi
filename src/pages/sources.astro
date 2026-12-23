@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { sources } from '../lib/contenu.ts';
+import { dateFr, TYPES_SOURCE } from '../lib/liens.ts';
+const parType = Object.entries(TYPES_SOURCE).map(([k, nom]) => ({ nom, s: sources.filter((x) => x.type === k) })).filter((g) => g.s.length);
+const lues = sources.filter((s) => s.lecture === 'original').length;
+---
+<Base titre="Toutes les sources" description="La liste complète des documents utilisés, avec ce que nous avons vraiment lu.">
+  <section class="bande f-lavande"><div class="large tete" style="margin:0 auto"><h1>Toutes les sources</h1><p class="intro">{sources.length} documents. {lues} vérifiés dans l'original, {sources.length - lues} encore repérés via un extrait. Tant qu'un original n'est pas relu, le contenu qui s'appuie dessus reste un brouillon.</p></div></section>
+  {parType.map((g) => <section class="groupe"><div class="large"><h2>{g.nom}</h2><ul>{g.s.map((s) => <li id={s.id}><a href={s.url} target="_blank" rel="noopener">{s.titre}</a><p class="petit">{s.editeur}. Publié : {dateFr(s.publie_le)}. Consulté : {dateFr(s.consulte_le)}.</p>{s.limites && <p class="petit doux">{s.limites}</p>}<span class:list={['lecture', { ok: s.lecture === 'original' }]}>{s.lecture === 'original' ? "Vérifié dans l'original" : 'Original à relire'}</span></li>)}</ul></div></section>)}
+</Base>
+<style>
+  .groupe { padding: 44px var(--cote); border-bottom: var(--bord); } .groupe .large { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 20px 40px; } h2 { font-size: 30px; } ul { list-style: none; padding: 0; } li { margin: 0 0 26px; display: grid; gap: 4px; justify-items: start; } li:target { background: var(--jaune); box-shadow: 0 0 0 14px var(--jaune); } li a { font: 700 21px/1.25 var(--titre); overflow-wrap: anywhere; } li p { margin: 0; } @media (max-width: 760px) { .groupe .large { grid-template-columns: minmax(0, 1fr); } }
+</style>

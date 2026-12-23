@@ -1,0 +1,16 @@
+---
+interface Props { nom: string; taille?: number }
+const { nom, taille = 48 } = Astro.props;
+// Trait unique, bouts ronds, grille 48.
+const d: Record<string, string> = {
+  eclair: 'M27 5 11 27h12l-3 16 17-23H25z', panier: 'M6 18h36l-4 22H10zM15 18l6-11M33 18 27 7M18 26v7M30 26v7', sablier: 'M12 6h24M12 42h24M15 6c0 12 18 24 18 36M33 6c0 12-18 24-18 36',
+  passage: 'M8 42V12L26 6v36zM26 12h12v30M20 24v2M31 27h12m-4-4 4 4-4 4', piece: 'M24 6a18 18 0 1 0 0 36 18 18 0 0 0 0-36M30 17a9 9 0 1 0 0 14M14 22h11M14 27h9', croix: 'M18 6h12v12h12v12H30v12H18V30H6V18h12z',
+  livre: 'M24 12c-5-4-11-5-18-4v29c7-1 13 0 18 4 5-4 11-5 18-4V8c-7-1-13 0-18 4zv29', maison: 'M6 23 24 7l18 16M11 19v22h26V19M20 41V29h8v12', balance: 'M24 6v36M14 42h20M8 13h32M8 13 3 27a6 6 0 0 0 11 0zM40 13l-6 14a6 6 0 0 0 11 0z',
+  etoile: 'm24 5 6 12 13 2-10 9 3 14-12-7-12 7 3-14-10-9 13-2z', globe: 'M24 5a19 19 0 1 0 0 38 19 19 0 0 0 0-38M5 24h38M24 5c-12 11-12 27 0 38M24 5c12 11 12 27 0 38', outil: 'M31 6a11 11 0 0 0-11 14L6 34l8 8 14-14A11 11 0 0 0 42 15l-7 6-7-7 6-7z',
+  feuille: 'M8 40C6 18 20 7 42 7c0 22-11 35-30 29M8 40c4-10 11-16 21-21', egal: 'M8 17h32M8 31h32', urne: 'M6 22h36v20H6zM15 22V7h18v15M18 22h12', puce: 'M13 13h22v22H13zM20 20h8v8h-8zM18 13V6M30 13V6M18 42v-7M30 42v-7M13 18H6M13 30H6M42 18h-7M42 30h-7',
+  loupe: 'M21 7a14 14 0 1 0 0 28 14 14 0 0 0 0-28M31 31l11 11', journal: 'M7 9h27v31H12a5 5 0 0 1-5-5zM34 17h7v18a5 5 0 0 1-5 5M13 16h15M13 24h15M13 32h9', des: 'M8 8h32v32H8zM16 16h.1M32 16h.1M24 24h.1M16 32h.1M32 32h.1', dossier: 'M5 12h14l4 6h20v23H5z',
+  bulles: 'M5 8h26v18H16l-7 7v-7H5zM35 17h8v17h-4v7l-7-7H20v-4', rouage: 'M24 16a8 8 0 1 0 0 16 8 8 0 0 0 0-16M24 4v7M24 37v7M4 24h7M37 24h7M10 10l5 5M33 33l5 5M38 10l-5 5M15 33l-5 5',
+  fait: 'm13 25 8 8 15-18', position: 'M13 42V7M13 9h23l-6 8 6 8H13', opinion: 'M7 9h34v23H24l-9 9v-9H7z', analyse: 'M21 9a12 12 0 1 0 0 24 12 12 0 0 0 0-24M30 30l11 11', hypothese: 'M24 42V27M24 27 10 11M24 27l14-16M10 20v-9h9M38 20v-9h-9', incertitude: 'M16 17c0-13 18-12 18-1 0 8-10 7-10 16M24 40h.1',
+};
+---
+<svg class={`icone i-${nom}`} viewBox="0 0 48 48" width={taille} height={taille} fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d={d[nom] ?? d.incertitude} /></svg>

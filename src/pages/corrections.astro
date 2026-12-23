@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import { corrections } from '../lib/contenu.ts';
+import { l, dateFr } from '../lib/liens.ts';
+const noms = { creation: 'Création', 'mise-a-jour': 'Mise à jour', correction: 'Correction' };
+---
+<Base titre="Journal des corrections" description="Toutes les modifications du site, datées."><section class="bande"><div class="large"><div class="tete"><h1>On s'est trompés, on le dit</h1><p class="intro">Chaque correction est datée et reste visible. L'ancienne position d'un parti n'est pas effacée : elle passe dans son historique.</p></div>
+  <ol>{[...corrections].reverse().map((c) => <li><time>{dateFr(c.date)}</time><strong>{noms[c.type]}</strong><p>{c.texte}</p></li>)}</ol><p style="margin-top:30px"><a href={l('a-propos/#erreur')}>Signaler une erreur</a></p></div></section></Base>
+<style>ol { list-style: none; padding: 0; margin: 0; } li { display: grid; grid-template-columns: 12em 9em minmax(0, 1fr); gap: 6px 20px; padding: 20px 0; border-top: var(--bord); } @media (max-width: 760px) { li { grid-template-columns: minmax(0, 1fr); } }</style>

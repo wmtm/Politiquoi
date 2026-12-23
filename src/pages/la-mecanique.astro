@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Points from '../components/Points.astro';
+import Quoi from '../components/Quoi.astro';
+import Mot from '../components/Mot.astro';
+import Src from '../components/Src.astro';
+import { SEUIL } from '../lib/comparer.ts';
+import { l } from '../lib/liens.ts';
+const etapes: [string, string, string[]?][] = [
+  ["Tu élis les députés.", "577, un par circonscription. Ils siègent à l'Assemblée nationale."],
+  ["Ils se regroupent.", "Par idées proches, en groupes d'au moins 15. C'est ce que montrent les couleurs.", ['an-fiche-groupes']],
+  ["Ils votent les lois.", "Avec le Sénat, dans une navette entre les deux chambres."],
+  ["Le Gouvernement prend aussi des décisions.", "Par décret, sans vote. C'est le cas de la feuille de route énergétique.", ['scidem-ppe']],
+  ["Des garde-fous vérifient.", "Le Conseil constitutionnel peut retirer d'une loi ce qui ne respecte pas la Constitution. Il l'a fait en mai 2026 pour la suppression des ZFE.", ['nosparl-zfe']],
+];
+---
+<Base titre="La mécanique" description="Comprendre l'Assemblée nationale, les majorités et qui décide quoi." univers="la-mecanique">
+  <section class="bande"><div class="large">
+    <div class="tete"><h1>Trouve une majorité</h1><p class="intro">Aucun groupe n'a la majorité à lui seul. Additionne-les et regarde ce qui se passe.</p></div>
+    <div class="hemi"><Points depart="hemicycle" /></div>
+  </div></section>
+  <section class="bande f-encre"><div class="large duo">
+    <div class="tete"><h2>{SEUIL} voix, vraiment obligatoire ?</h2><p class="intro">Pas toujours. Pour adopter une loi ordinaire, il suffit en général que les « pour » soient plus nombreux que les « contre » parmi les votants.</p></div>
+    <div class="tete"><p>La <Mot id="majorite">majorité absolue</Mot> devient indispensable pour renverser le Gouvernement avec une motion de censure. Dans ce cas, seules les voix favorables comptent. <Src ids={['an-votes', 'vp-censure']} claim="Règles de majorité et motion de censure" /></p><p>Elle serait de 289 avec 577 députés. Mais elle se calcule sur les sièges occupés, et trois sont vacants : elle tombe donc à {SEUIL}.</p><p>Les membres d'un même groupe peuvent aussi voter différemment. Un hémicycle en couleurs ne prédit jamais un vote.</p></div>
+  </div></section>
+  <section class="bande f-jaune"><div class="large debut"><div><Quoi taille={130} humeur="content" /></div><div><h2>Tu pars de zéro ? Parfait.</h2><ol>{etapes.map(([a, b, s = []]) => <li><strong>{a}</strong> {b} <Src ids={s} claim={b} /></li>)}</ol><p style="margin-top:26px"><a class="bouton" href={l('dico/')}>Ouvrir le dico</a></p></div></div></section>
+  <section class="bande"><div class="large tete" style="margin:0 auto"><h2>Bientôt ici</h2><p>Le parcours d'une loi, étape par étape, et « Mais qui paie ? », sur l'argent public. Ils ouvriront quand les chiffres et les règles auront été vérifiés dans les textes officiels.</p></div></section>
+</Base>
+<style>
+  .hemi { max-width: 940px; margin-inline: auto; } .hemi :global([data-bascule]) { display: none; }
+  .debut { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(28px, 6vw, 100px); align-items: start; } @media (max-width: 760px) { .debut { grid-template-columns: minmax(0, 1fr); } }
+  ol { padding: 0; margin: 28px 0 0; list-style: none; max-width: 780px; } ol li { margin: 0; padding: 15px 0; border-top: var(--bord); } ol strong { display: block; font: 800 24px/1.2 var(--titre); letter-spacing: -0.015em; }
+</style>

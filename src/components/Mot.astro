@@ -1,0 +1,5 @@
+---
+import { l } from '../lib/liens.ts';
+interface Props { id: string }
+---
+<a class="mot" href={l(`dico/#${Astro.props.id}`)} data-mot={Astro.props.id}><slot /></a>

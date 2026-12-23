@@ -1,0 +1,17 @@
+# pret: true uniquement quand le dossier complet existe.
+- { id: climat-energie, nom: Climat et énergie, icone: eclair, teinte: menthe, pret: true }
+- { id: pouvoir-achat, nom: Pouvoir d'achat, icone: panier, teinte: peche, pret: false, prochain: true }
+- { id: retraites, nom: Retraites, icone: sablier, teinte: jaune, pret: false, prochain: true }
+- { id: immigration, nom: Immigration et intégration, icone: passage, teinte: bleu, pret: false, prochain: true }
+- { id: impots-dette, nom: Impôts et dette, icone: piece, teinte: jaune, pret: false }
+- { id: sante, nom: Santé, icone: croix, teinte: rose, pret: false }
+- { id: education, nom: Éducation, icone: livre, teinte: bleu, pret: false }
+- { id: logement, nom: Logement, icone: maison, teinte: peche, pret: false }
+- { id: securite-justice, nom: Sécurité et justice, icone: balance, teinte: lavande, pret: false }
+- { id: europe, nom: Europe, icone: etoile, teinte: bleu, pret: false }
+- { id: defense, nom: Défense et relations internationales, icone: globe, teinte: lavande, pret: false }
+- { id: emploi, nom: Emploi et conditions de travail, icone: outil, teinte: peche, pret: false }
+- { id: agriculture, nom: Agriculture et alimentation, icone: feuille, teinte: menthe, pret: false }
+- { id: libertes, nom: Égalité et libertés individuelles, icone: egal, teinte: rose, pret: false }
+- { id: institutions, nom: Institutions et démocratie, icone: urne, teinte: lavande, pret: false }
+- { id: numerique, nom: Numérique et intelligence artificielle, icone: puce, teinte: bleu, pret: false }

@@ -1,0 +1,125 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import Garder from '../components/Garder.astro';
+import { partis, themes } from '../lib/contenu.ts';
+import { sieges } from '../lib/comparer.ts';
+import { INDICES, l, ORIGINES } from '../lib/liens.ts';
+const t = themes[0]!;
+const pos = (p: string, q: string) => t.positions.find((x) => x.parti === p && x.question === q)!;
+---
+<Base titre="Qui pense quoi ?" description="Compare deux à huit partis sur les mêmes questions, avec les sources." univers="les-idees">
+  <section class="f-lavande entete"><div class="large"><h1>Qui pense quoi ?</h1><p class="intro">Les mêmes questions, posées à tout le monde. Sujet du moment : <a href={l('les-idees/climat-energie/')}>climat et énergie</a>.</p></div></section>
+
+  <div id="outil" data-vue="express">
+    <div class="regie"><div class="large">
+      <fieldset><legend>La question</legend><div class="puces">{t.questions.map((q, i) => <button type="button" class="puce" data-q={q.id} aria-pressed={i === 0 ? 'true' : 'false'}>{q.court}</button>)}</div></fieldset>
+      <fieldset><legend>Le niveau de détail</legend><div class="puces"><button type="button" class="puce" data-vue-choix="express" aria-pressed="true">Express</button><button type="button" class="puce" data-vue-choix="comparative" aria-pressed="false">Toutes les questions</button><button type="button" class="puce" data-vue-choix="detaillee" aria-pressed="false">Détaillée</button></div></fieldset>
+      <details class="choix"><summary>Choisir et ranger les partis (<span id="nb">8</span>)</summary>
+        <p class="petit" id="consigne">Garde au moins deux partis. La couleur sert à les reconnaître, rien d'autre.</p>
+        <ul id="partis">{partis.map((p) => <li data-parti={p.id} data-nom={p.nom} data-sieges={sieges(p.groupe)}><button type="button" class="puce choisir" aria-pressed="true"><i style={`background:${p.couleur}`}></i>{p.nom}</button><button type="button" class="bouge" data-sens="-1" aria-label={`Avancer ${p.nom}`}>←</button><button type="button" class="bouge" data-sens="1" aria-label={`Reculer ${p.nom}`}>→</button></li>)}</ul>
+        <label>Ordre <select id="ordre"><option value="hasard">Tiré au sort</option><option value="alpha">Alphabétique</option><option value="sieges">Taille du groupe à l'Assemblée</option><option value="manuel">À ma façon</option></select></label>
+      </details>
+      <button type="button" class="garder" id="partager">Copier le lien de cette comparaison</button>
+    </div></div>
+
+    {t.questions.map((q, i) => (
+      <section class="bande question" data-question={q.id} hidden={i > 0}><div class="large">
+        <h2>{q.question}</h2>
+        <div class="reponses">
+          {partis.map((p) => { const x = pos(p.id, q.id); return (
+            <article data-parti={p.id} class:list={['rep', x.etat]}>
+              <header><i style={`background:${p.couleur}`}></i><strong>{p.nom}</strong></header>
+              {x.etat === 'aucune' ? <>
+                <p class="res">Rien trouvé pour l'instant</p>
+                <p class="plus">Recherche limitée au site du parti et à la presse, le 23 décembre 2026. Une position peut exister sans que nous l'ayons vue.</p>
+              </> : <>
+                <p class="res">{x.resume}</p>
+                <div class="plus">
+                  <p>{x.detail}</p>
+                  {x.variations && <p class="varie"><strong>Ça a bougé, ou ça varie.</strong> {x.variations}</p>}
+                  <ul class="pieces" aria-label="Ce que contient la proposition"><li class="oui">{x.etat === 'mesure' ? 'Mesure concrète' : 'Intention générale'}</li>{Object.entries(INDICES).map(([k, nom]) => { const oui = x.indices.includes(k as keyof typeof INDICES); return <li class:list={{ oui }}>{oui ? nom : `${nom} : pas trouvé`}</li>; })}</ul>
+                </div>
+                <footer><span class="petit doux">{ORIGINES[x.origine]}</span><span class="ligne"><Src ids={x.sources} claim={`${p.nom} : ${x.detail}`} /><Garder id={`p-${p.id}-${q.id}`} texte={`${p.nom}, « ${q.question} » : ${x.detail}`} sources={x.sources} /></span></footer>
+              </>}
+            </article>); })}
+        </div>
+      </div></section>))}
+  </div>
+  <section class="bande f-papier"><div class="large tete" style="margin:0 auto"><h2>Avant de conclure</h2><p>Résumer, c'est toujours perdre quelque chose. Ouvre les sources avant de te faire un avis définitif. Quand l'origine indique « campagne », c'est le projet d'un candidat, pas forcément un texte voté par son parti.</p><p><a href={l('partis/')}>Comment ces huit partis ont été choisis</a></p></div></section>
+</Base>
+<script>
+  const outil = document.getElementById('outil')!, liste = document.getElementById('partis')!, ordre = document.getElementById('ordre') as HTMLSelectElement;
+  const $ = (s: string) => [...outil.querySelectorAll<HTMLElement>(s)];
+  const lis = () => [...liste.children] as HTMLElement[], tous = lis().map((x) => x.dataset.parti!);
+  const url = new URLSearchParams(location.search);
+  // Le tirage au sort reste le même pendant toute la visite.
+  let hasard = [...tous];
+  try { const v = JSON.parse(sessionStorage.getItem('politiquoi.ordre') ?? 'null'); if (Array.isArray(v) && v.length === tous.length && tous.every((x) => v.includes(x))) hasard = v; else throw 0; }
+  catch { for (let i = hasard.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [hasard[i], hasard[j]] = [hasard[j]!, hasard[i]!]; } try { sessionStorage.setItem('politiquoi.ordre', JSON.stringify(hasard)); } catch { /* navigation privée */ } }
+
+  const etat = { q: $('[data-q]').map((b) => b.dataset.q!).find((q) => q === url.get('q')) ?? $('[data-q]')[0]!.dataset.q!, vue: ['express', 'comparative', 'detaillee'].find((v) => v === url.get('vue')) ?? 'express', ids: tous, tri: 'hasard', file: hasard };
+  const voulus = (url.get('partis') ?? '').split(',').filter((p, i, a) => tous.includes(p) && a.indexOf(p) === i);
+  if (voulus.length >= 2) { etat.ids = voulus; etat.tri = 'manuel'; etat.file = [...voulus, ...tous.filter((p) => !voulus.includes(p))]; }
+
+  function lien() {
+    const p = new URLSearchParams({ q: etat.q, vue: etat.vue });
+    p.set('partis', etat.file.filter((x) => etat.ids.includes(x)).join(','));
+    return `?${p.toString().replaceAll('%2C', ',')}`;
+  }
+  function rendre() {
+    outil.dataset.vue = etat.vue; ordre.value = etat.tri;
+    for (const b of $('[data-q]')) b.setAttribute('aria-pressed', String(b.dataset.q === etat.q && etat.vue !== 'comparative'));
+    for (const b of $('[data-vue-choix]')) b.setAttribute('aria-pressed', String(b.dataset.vueChoix === etat.vue));
+    for (const s of $('[data-question]')) s.hidden = etat.vue !== 'comparative' && s.dataset.question !== etat.q;
+    const li = new Map(lis().map((x) => [x.dataset.parti!, x]));
+    liste.append(...etat.file.map((p) => li.get(p)!));
+    for (const [p, x] of li) x.querySelector('.choisir')!.setAttribute('aria-pressed', String(etat.ids.includes(p)));
+    for (const r of $('.reponses')) {
+      const a = new Map([...r.children].map((x) => [(x as HTMLElement).dataset.parti!, x as HTMLElement]));
+      r.append(...etat.file.map((p) => a.get(p)!));
+      for (const [p, x] of a) x.hidden = !etat.ids.includes(p);
+    }
+    document.getElementById('nb')!.textContent = String(etat.ids.length);
+  }
+  outil.addEventListener('click', async (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+    if (!b) return;
+    if (b.dataset.q) { etat.q = b.dataset.q; if (etat.vue === 'comparative') etat.vue = 'express'; }
+    else if (b.dataset.vueChoix) etat.vue = b.dataset.vueChoix;
+    else if (b.classList.contains('choisir')) {
+      const p = b.parentElement!.dataset.parti!, sans = etat.ids.filter((x) => x !== p);
+      if (sans.length === etat.ids.length) etat.ids = [...etat.ids, p]; else if (sans.length >= 2) etat.ids = sans;
+      else { document.getElementById('consigne')!.textContent = 'Il faut au moins deux partis pour comparer.'; return; }
+    } else if (b.dataset.sens) {
+      const i = etat.file.indexOf(b.parentElement!.dataset.parti!), j = i + Number(b.dataset.sens);
+      if (j < 0 || j >= etat.file.length) return;
+      const f = [...etat.file]; [f[i], f[j]] = [f[j]!, f[i]!]; etat.file = f; etat.tri = 'manuel'; rendre(); b.focus(); return maj();
+    } else if (b.id === 'partager') {
+      try { await navigator.clipboard.writeText(new URL(lien(), location.href).href); b.textContent = 'Lien copié'; } catch { b.textContent = 'Copie refusée : utilise la barre d\'adresse'; }
+      return;
+    } else return;
+    rendre(); maj();
+  });
+  ordre.addEventListener('change', () => {
+    etat.tri = ordre.value; const x = lis();
+    if (etat.tri === 'hasard') etat.file = hasard;
+    if (etat.tri === 'alpha') etat.file = x.sort((a, b) => a.dataset.nom!.localeCompare(b.dataset.nom!, 'fr')).map((a) => a.dataset.parti!);
+    if (etat.tri === 'sieges') etat.file = x.sort((a, b) => Number(b.dataset.sieges) - Number(a.dataset.sieges)).map((a) => a.dataset.parti!);
+    rendre(); maj();
+  });
+  const maj = () => { document.getElementById('partager')!.textContent = 'Copier le lien de cette comparaison'; try { history.replaceState(null, '', lien()); } catch { /* cadre isolé */ } };
+  rendre();
+</script>
+<style>
+  .entete { padding: clamp(36px, 5vw, 72px) var(--cote); } .entete .intro { margin-top: 16px; }
+  .regie { padding: 26px var(--cote); background: var(--papier); border-block: var(--bord); } .regie .large { display: flex; flex-wrap: wrap; gap: 20px 44px; align-items: flex-end; } fieldset { border: 0; padding: 0; margin: 0; } legend { font: 700 17px/1.2 var(--titre); padding: 0 0 9px; }
+  .choix { flex-basis: 100%; } .choix summary { font: 700 18px/1.3 var(--titre); padding: 8px 0; } .choix ul { list-style: none; padding: 0; margin: 14px 0; display: flex; flex-wrap: wrap; gap: 10px 18px; } .choix li { margin: 0; display: flex; align-items: center; gap: 2px; } i { width: 14px; height: 14px; border-radius: 50%; flex: none; border: 1.5px solid var(--papier); } .bouge { width: 32px; height: 44px; border: 0; background: none; cursor: pointer; border-radius: 8px; } .bouge:hover { background: var(--jaune); } .choisir[aria-pressed='false'] { border-style: dashed; color: var(--doux); }
+  select { min-height: 46px; padding: 6px 12px; border: var(--bord); border-radius: 12px; background: var(--papier); margin-left: 8px; max-width: 100%; }
+  .question h2 { margin-bottom: 32px; } .question + .question { border-top: var(--bord); }
+  .reponses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 5vw, 80px); } .rep { border-top: var(--bord); padding: 18px 0 26px; display: flex; flex-direction: column; gap: 9px; } .rep header { display: flex; align-items: center; gap: 9px; } .rep header i { width: 18px; height: 18px; } .rep header strong { font-size: 18px; }
+  .res { font: 800 clamp(24px, 2.7vw, 36px)/1.08 var(--titre); letter-spacing: -0.025em; text-wrap: balance; } .rep.aucune .res { font-weight: 500; color: var(--doux); } .rep.aucune { border-top-style: dashed; } .rep footer { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; } .ligne { display: inline-flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  [data-vue='express'] .plus, [data-vue='comparative'] .plus { display: none; } [data-vue='comparative'] .reponses { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 28px; } [data-vue='comparative'] .res { font-size: 21px; line-height: 1.18; letter-spacing: -0.01em; } [data-vue='comparative'] .garder { display: none; }
+  .varie { margin-top: 12px; padding: 12px 16px; background: var(--jaune); border-radius: 4px 16px 16px 16px; } .pieces { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; } .pieces li { margin: 0; font-size: 15px; padding: 3px 11px; border: 2px dashed #8d8598; color: var(--doux); border-radius: 99px; } .pieces .oui { border: 2px solid var(--encre); color: var(--encre); background: var(--menthe); }
+  @media (max-width: 1000px) { [data-vue='comparative'] .reponses { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 700px) { .reponses { grid-template-columns: minmax(0, 1fr); } [data-vue='comparative'] .reponses { column-gap: 18px; } [data-vue='comparative'] .res { font-size: 18px; } [data-vue='comparative'] .rep footer .petit { display: none; } }
+</style>

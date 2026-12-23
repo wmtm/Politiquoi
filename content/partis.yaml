@@ -1,0 +1,9 @@
+# Même fiche, mêmes champs pour tout le monde. La couleur identifie, elle ne juge pas.
+- { id: rn, nom: Rassemblement national, sigle: RN, couleur: "#22408a", groupe: rn, lien: "Le parti et le groupe portent le même nom." }
+- { id: renaissance, nom: Renaissance, sigle: REN, couleur: "#c98a00", groupe: epr, lien: "Renaissance est le principal parti du groupe Ensemble pour la République." }
+- { id: lfi, nom: La France insoumise, sigle: LFI, couleur: "#b3261e", groupe: lfi, lien: "LFI est le principal mouvement du groupe LFI-NFP." }
+- { id: ps, nom: Parti socialiste, sigle: PS, couleur: "#d6336c", groupe: soc, lien: "Le PS est le principal parti du groupe Socialistes et apparentés." }
+- { id: lr, nom: Les Républicains, sigle: LR, couleur: "#1c74b8", groupe: dr, lien: "LR est le principal parti du groupe Droite républicaine." }
+- { id: ecologistes, nom: Les Écologistes, sigle: ECO, couleur: "#2b7a3d", groupe: ecos, lien: "Le groupe Écologiste et social réunit Les Écologistes et d'autres formations." }
+- { id: modem, nom: MoDem, sigle: MDM, couleur: "#c2570c", groupe: dem, lien: "Le MoDem est le principal parti du groupe Les Démocrates." }
+- { id: horizons, nom: Horizons, sigle: HOR, couleur: "#0b7285", groupe: hor, lien: "Horizons est le principal parti du groupe Horizons & Indépendants." }

@@ -1,0 +1,7 @@
+---
+// « Remonte à la source ». Sans JavaScript : un lien vers la fiche complète.
+import { l } from '../lib/liens.ts';
+interface Props { ids: string[]; claim?: string }
+const { ids, claim } = Astro.props;
+---
+{ids.length > 0 && <a class="src" href={l(`sources/#${ids[0]}`)} data-src={ids.join(',')} data-claim={claim}>{ids.length > 1 ? `${ids.length} sources` : 'Source'}</a>}

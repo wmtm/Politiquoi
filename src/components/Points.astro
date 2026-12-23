@@ -1,0 +1,82 @@
+---
+// Les 577 points de l'Assemblée. En « ? », c'est un dessin. En hémicycle, chaque point est un siège.
+import { hemicycle as places, interrogation, L, H } from '../lib/points.ts';
+import { hemicycle as an } from '../lib/contenu.ts';
+import { SEUIL } from '../lib/comparer.ts';
+import { dateFr } from '../lib/liens.ts';
+import Src from './Src.astro';
+interface Props { depart?: 'marque' | 'hemicycle' }
+const { depart = 'marque' } = Astro.props;
+const a = interrogation(), b = places();
+const deQui = an.groupes.flatMap((g) => Array(g.sieges).fill(g) as typeof an.groupes);
+const f = (n: number) => n.toFixed(1);
+---
+<div class="points" data-forme={depart} data-seuil={SEUIL}>
+  <svg viewBox={`0 0 ${L} ${H}`} role="img" aria-label={depart === 'marque' ? "577 points dessinent un point d'interrogation, un par siège de l'Assemblée nationale." : "L'Assemblée nationale : 577 sièges répartis par groupe. Les effectifs sont listés à côté."}>
+    {b.map((p, i) => {
+      const g = deQui[i]!, q = a[i]!;
+      return <circle r="7.6" data-g={g.id} style={`--ax:${f(q.x)}px;--ay:${f(q.y)}px;--bx:${f(p.x)}px;--by:${f(p.y)}px;--c:${g.couleur};--d:${(i * 37) % 577}`} />;
+    })}
+  </svg>
+  <div class="compte" aria-live="polite"><strong data-total>0</strong><span data-phrase>Choisis des groupes</span></div>
+  <div class="pilote">
+    <button type="button" class="bouton" data-bascule>{depart === 'marque' ? "Remets-moi en Assemblée" : 'Redeviens un « ? »'}</button>
+    <div class="groupes" role="group" aria-label="Groupes à additionner">
+      {an.groupes.map((g) => g.horsGroupe
+        ? <span class="jeton fixe" style={`--c:${g.couleur}`}><i></i>{g.court} <b>{g.sieges}</b></span>
+        : <button type="button" class="jeton" data-groupe={g.id} data-sieges={g.sieges} aria-pressed="false" style={`--c:${g.couleur}`} title={g.nom}><i></i>{g.court} <b>{g.sieges}</b></button>)}
+    </div>
+    <p class="petit note">Effectifs au {dateFr(an.date)}. {an.limites} Additionner des sièges, c'est de l'arithmétique : ça ne dit rien d'une alliance réelle. <Src ids={an.sources} claim="Effectifs des groupes de l'Assemblée nationale" /></p>
+  </div>
+</div>
+<script>
+  for (const z of document.querySelectorAll<HTMLElement>('.points')) {
+    const bascule = z.querySelector<HTMLButtonElement>('[data-bascule]')!, svg = z.querySelector('svg')!;
+    const total = z.querySelector('[data-total]')!, phrase = z.querySelector('[data-phrase]')!;
+    const jetons = [...z.querySelectorAll<HTMLButtonElement>('[data-groupe]')], SEUIL = Number(z.dataset.seuil);
+    const maj = () => {
+      const pris = jetons.filter((j) => j.ariaPressed === 'true'), n = pris.reduce((s, j) => s + Number(j.dataset.sieges), 0);
+      const ids = new Set(pris.map((j) => j.dataset.groupe));
+      z.classList.toggle('tri', pris.length > 0);
+      for (const c of svg.querySelectorAll<SVGCircleElement>('circle')) c.classList.toggle('pris', ids.has(c.dataset.g));
+      total.textContent = String(n);
+      phrase.textContent = !n ? `Choisis des groupes. Majorité absolue : ${SEUIL}` : n >= SEUIL ? `sièges. La majorité absolue est atteinte (${SEUIL})` : `sièges. Il en manque ${SEUIL - n} pour la majorité absolue`;
+    };
+    bascule.addEventListener('click', () => {
+      const versAN = z.dataset.forme === 'marque';
+      z.dataset.forme = versAN ? 'hemicycle' : 'marque';
+      bascule.textContent = versAN ? 'Redeviens un «\u00a0?\u00a0»' : 'Remets-moi en Assemblée';
+      svg.setAttribute('aria-label', versAN ? "L'Assemblée nationale : 577 sièges répartis par groupe. Les effectifs sont listés à côté." : "577 points dessinent un point d'interrogation.");
+    });
+    for (const j of jetons) j.addEventListener('click', () => { j.ariaPressed = String(j.ariaPressed !== 'true'); maj(); });
+    maj();
+    // Pas d'animation au chargement : seulement quand on agit.
+    requestAnimationFrame(() => requestAnimationFrame(() => z.classList.add('pret')));
+  }
+</script>
+<style is:global>
+  .points { --r: 1; position: relative; }
+  .points svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .points circle { fill: var(--violet); transform: translate(var(--ax), var(--ay)) scale(0.62); }
+  .pret.points circle { transition: transform 0.9s cubic-bezier(0.3, 0.9, 0.3, 1), fill 0.5s, opacity 0.25s; transition-delay: calc(var(--d) * 0.5ms), calc(var(--d) * 0.5ms), 0s; }
+  .points[data-forme='hemicycle'] circle { fill: var(--c); transform: translate(var(--bx), var(--by)); }
+  .points circle[data-g='vacant'], .points circle[data-g='ni'] { stroke: transparent; stroke-width: 1.6; }
+  .points[data-forme='hemicycle'] circle[data-g='vacant'], .points[data-forme='hemicycle'] circle[data-g='ni'] { stroke: var(--encre); }
+  .points[data-forme='hemicycle'].tri circle:not(.pris) { opacity: 0.16; }
+  .compte { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; transition: opacity 0.4s; pointer-events: none; font-size: clamp(12px, 1.3vw, 15px); line-height: 1.25; }
+  .points[data-forme='hemicycle'] .compte { opacity: 1; }
+  .compte { top: calc(100cqw * 0.42); }
+  .points { container-type: inline-size; }
+  .compte strong { display: block; font: 800 clamp(34px, 11cqw, 84px) / 0.95 var(--titre); }
+  .compte span { display: block; max-width: 28cqw; margin-inline: auto; }
+  .pilote { margin-top: 20px; }
+  .points .note { margin-top: 16px; }
+  .groupes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .points[data-forme='marque'] .groupes, .points[data-forme='marque'] .note { display: none; }
+  .jeton { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 6px 13px; border: 2px solid var(--encre); border-radius: 99px; background: var(--papier); color: var(--encre); font: 400 15px var(--texte); cursor: pointer; }
+  .jeton i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); border: 1.5px solid var(--encre); }
+  .jeton[aria-pressed='true'] { background: var(--encre); color: var(--creme); }
+  .jeton[aria-pressed='true'] i { border-color: var(--creme); }
+  .jeton.fixe { border-style: dashed; cursor: default; }
+  @container (max-width: 520px) { .compte span { max-width: 36cqw; font-size: 12px; } .compte { top: 37cqw; } .compte strong { font-size: 34px; } }
+</style>

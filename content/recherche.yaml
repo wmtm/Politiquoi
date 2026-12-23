@@ -1,0 +1,13 @@
+# Questions ordinaires -> pages. « mots » : synonymes, fautes courantes, langage de tous les jours.
+- { titre: Le dossier Climat et énergie, vers: les-idees/climat-energie/, mots: "climat energie ecologie environnement rechauffement planete co2 pollution fossile petrole gaz" }
+- { titre: "Qui veut construire des réacteurs nucléaires ?", vers: "qui-pense-quoi/?q=reacteurs", mots: "nucleaire reacteur epr epr2 centrale atome uranium qui veut pour contre" }
+- { titre: "Qui veut quoi sur l'éolien et le solaire ?", vers: "qui-pense-quoi/?q=renouvelables", mots: "eolien eolienne solaire panneau photovoltaique renouvelable vent soleil moratoire" }
+- { titre: "D'où vient notre électricité ?", vers: "les-idees/climat-energie/#mix", mots: "electricite courant facture prix chere cher cout edf production mix" }
+- { titre: "Qui décide de la politique énergétique ?", vers: "les-idees/climat-energie/#qui-decide", mots: "decide decret loi ppe parlement gouvernement europe commission" }
+- { titre: "ZFE : où en est-on ?", vers: "actu/#zfe", mots: "zfe voiture diesel crit'air critair circulation ville zone faible emission conseil constitutionnel" }
+- { titre: "Quatorze réacteurs annoncés, six décidés", vers: "actu/#huit-reacteurs", mots: "actu actualite edf penly bugey gravelines chinon decembre annonce" }
+- { titre: "L'Hémicycle : qui a combien de sièges ?", vers: la-mecanique/, mots: "assemblee depute deputes siege majorite 577 289 hemicycle groupe parlement coalition vote" }
+- { titre: "Parti, groupe, coalition : quelle différence ?", vers: "partis/#differences", mots: "parti groupe coalition alliance candidat gouvernement difference gauche droite" }
+- { titre: Les partis et comment on les a choisis, vers: partis/, mots: "parti rn lfi ps lr renaissance horizons modem ecologistes rassemblement national insoumis socialiste republicains macron" }
+- { titre: "Fait ou opinion ? Le jeu", vers: on-joue/fait-ou-opinion/, mots: "jeu jouer quiz fait opinion fake info intox verifier" }
+- { titre: Notre méthode, vers: methode/, mots: "methode neutre neutralite source fiable qui etes vous biais" }

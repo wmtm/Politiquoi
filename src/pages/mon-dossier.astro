@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import Quoi from '../components/Quoi.astro';
+import { l } from '../lib/liens.ts';
+---
+<Base titre="Mon dossier" description="Tes faits, tes arguments et tes notes, gardés dans ton navigateur." univers="mon-dossier">
+  <section class="bande"><div class="large">
+    <div class="tete"><h1>Mon dossier</h1><p class="intro">Ce que tu gardes reste dans ce navigateur. Personne d'autre ne le voit, nous non plus.</p></div>
+    <div id="vide" class="vide f-bleu"><Quoi taille={90} /><div><h2>Rien ici pour l'instant</h2><p>Touche « Garder » à côté d'un fait ou d'une position, et tu le retrouveras ici avec sa source.</p><p><a class="bouton" href={l('les-idees/climat-energie/#debattre')}>Trouver des faits à garder</a></p></div></div>
+    <div id="plein" hidden>
+      <div class="actions"><button class="bouton" type="button" id="copier">Copier en texte</button><button class="bouton clair" type="button" id="imprimer">Imprimer ou PDF</button><label><input type="checkbox" id="avec" /> Inclure mes notes</label><button class="garder" type="button" id="tout">Tout effacer</button></div>
+      <p class="petit" id="retour" role="status"></p>
+      <ul id="notes"></ul>
+    </div>
+  </div></section>
+</Base>
+<script>
+  import { ecrire, lire, type Note } from '../scripts/dossier.ts';
+  const src: Record<string, { t: string; e: string; u: string; p: string }> = JSON.parse(document.getElementById('donnees')!.textContent!).sources;
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const liste = $('notes'), avec = $<HTMLInputElement>('avec'), retour = $('retour'), tout = $('tout');
+  const refs = (n: Note) => n.sources.map((s) => src[s]).filter((s) => s !== undefined);
+  function rendre() {
+    const notes = lire();
+    $('vide').hidden = notes.length > 0; $('plein').hidden = !notes.length;
+    liste.replaceChildren(...notes.map((n, i) => {
+      const li = document.createElement('li'), p = document.createElement('p'), s = document.createElement('p'), lab = document.createElement('label'), z = document.createElement('textarea'), x = document.createElement('button');
+      p.textContent = n.texte; p.className = 'intro'; s.className = 'petit';
+      for (const r of refs(n)) { const a = document.createElement('a'); a.href = r.u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = `${r.e}, ${r.t}`; s.append(a, document.createElement('br')); }
+      z.id = `note-${i}`; z.rows = 2; z.value = n.note; lab.htmlFor = z.id; lab.textContent = 'Ma note'; lab.className = 'petit';
+      z.addEventListener('input', () => { ecrire(lire().map((y) => (y.id === n.id ? { ...y, note: z.value } : y))); });
+      x.type = 'button'; x.className = 'garder'; x.textContent = 'Retirer'; x.addEventListener('click', () => { ecrire(lire().filter((y) => y.id !== n.id)); rendre(); });
+      li.append(p, s, lab, z, x); return li;
+    }));
+  }
+  const etiquette = () => document.body.classList.toggle('sans-notes', !avec.checked);
+  avec.addEventListener('change', etiquette); etiquette();
+  $('copier').addEventListener('click', async () => {
+    const texte = lire().map((n) => [`• ${n.texte}`, ...refs(n).map((r) => `  Source : ${r.e}, ${r.t}, ${r.p}. ${r.u}`), ...(avec.checked && n.note ? [`  Ma note : ${n.note}`] : [])].join('\n')).join('\n\n');
+    try { await navigator.clipboard.writeText(`Mon dossier PolitiQuoi ?\n\n${texte}`); retour.textContent = avec.checked ? 'Copié, avec tes notes.' : 'Copié, sans tes notes.'; } catch { retour.textContent = 'Ton navigateur a refusé la copie.'; }
+  });
+  $('imprimer').addEventListener('click', () => print());
+  // Effacer demande un second clic : rien n'est récupérable ensuite.
+  tout.addEventListener('click', () => { if (tout.dataset.sur) { ecrire([]); rendre(); } else { tout.dataset.sur = '1'; tout.textContent = 'Vraiment tout effacer ?'; setTimeout(() => { delete tout.dataset.sur; tout.textContent = 'Tout effacer'; }, 4000); } });
+  rendre();
+</script>
+<style is:global>
+  .vide { display: flex; gap: 36px; align-items: center; padding: clamp(26px, 5vw, 64px); border: var(--bord); border-radius: 8px 60px 60px 60px; } .vide h2 { margin-bottom: 12px; } .vide .bouton { margin-top: 12px; } @media (max-width: 640px) { .vide { flex-direction: column; align-items: flex-start; } }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: center; } .actions input { width: 20px; height: 20px; accent-color: var(--violet); vertical-align: -3px; } #retour { min-height: 1.5em; margin: 14px 0; }
+  #notes { list-style: none; padding: 0; } #notes li { margin: 0; padding: 24px 0; border-top: var(--bord); display: grid; gap: 10px; justify-items: start; } #notes textarea { width: 100%; max-width: 720px; padding: 12px; border: var(--bord); border-radius: 12px; background: var(--papier); resize: vertical; }
+  @media print { .actions, #retour { display: none !important; } .sans-notes #notes label, .sans-notes #notes textarea { display: none; } #notes li { break-inside: avoid; } }
+</style>

@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import Type from '../components/Type.astro';
+import { actus } from '../lib/contenu.ts';
+import { l, dateFr } from '../lib/liens.ts';
+const teintes = ['f-bleu', 'f-peche'];
+---
+<Base titre="L'actu en clair" description="Ce qui s'est passé, pourquoi ça fait débat, et ce qu'on ne sait pas encore." univers="actu">
+  <section class="bande"><div class="large tete" style="margin:0 auto"><h1>L'actu en clair</h1><p class="intro">Ni direct, ni alerte. On attend de comprendre, puis on t'explique.</p></div></section>
+  {actus.map((a, i) => (
+    <article id={a.id} class={`bande ${teintes[i % 2]}`}><div class="large">
+      <div class="tete"><p>{dateFr(a.date)}</p><h2>{a.titre}</h2><p class="intro">{a.resume}</p><p><Src ids={a.sources} claim={a.resume} /></p></div>
+      <div class="qr">
+        <div><h3>Que s'est-il passé ?</h3><p>{a.passe}</p></div><div><h3>Pourquoi ?</h3><p>{a.pourquoi}</p></div>
+        <div><h3>Qui est concerné ?</h3><p>{a.concerne}</p></div><div><h3>Pourquoi ça fait débat ?</h3><p>{a.debat}</p></div>
+        <div><Type t="fait" texte="Confirmé" /><ul>{a.confirme.map((x) => <li>{x}</li>)}</ul></div><div><Type t="incertitude" texte="Encore incertain" /><ul>{a.incertain.map((x) => <li>{x}</li>)}</ul></div>
+      </div>
+      <p class="intro suite"><strong>Et maintenant ?</strong> {a.suite}</p>
+      <p><a href={l(`les-idees/${a.theme}/`)}>Lire le dossier complet</a></p>
+    </div></article>))}
+  <section class="bande"><div class="large tete" style="margin:0 auto"><h2>Comment on choisit</h2><p>Un événement entre ici s'il change une règle, engage de l'argent public ou bouscule un sujet déjà traité. Pas parce qu'il fait du bruit. « Même actu, plusieurs regards » et « La semaine en 5 minutes » viendront quand une relecture humaine régulière sera en place.</p></div></section>
+</Base>
+<style>
+  .bande h2 { font-size: clamp(36px, 6vw, 80px); max-width: 13em; } .qr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 5vw, 80px); } .qr > div { border-top: var(--bord); padding: 20px 0 28px; } .qr h3 { margin-bottom: 8px; } .qr ul { margin-top: 12px; } .suite { padding: 22px 0; border-top: var(--bord); max-width: none; } @media (max-width: 760px) { .qr { grid-template-columns: minmax(0, 1fr); } }
+</style>

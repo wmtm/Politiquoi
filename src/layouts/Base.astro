@@ -1,0 +1,64 @@
+---
+import '@fontsource-variable/bricolage-grotesque/wght.css';
+import '@fontsource/atkinson-hyperlegible/latin-400.css';
+import '@fontsource/atkinson-hyperlegible/latin-700.css';
+import '../styles/site.css';
+import Icone from '../components/Icone.astro';
+import { l, dateFr, TYPES_SOURCE } from '../lib/liens.ts';
+import { sources, dico, themes, corrections } from '../lib/contenu.ts';
+
+interface Props { titre: string; description: string; univers?: string }
+const { titre, description, univers } = Astro.props;
+const nav = [['actu', "L'actu"], ['les-idees', 'Les idées'], ['la-mecanique', 'La mécanique'], ['on-joue', 'On joue ?'], ['mon-dossier', 'Mon dossier']] as const;
+const aRelire = themes.some((t) => t.statut !== 'publie');
+const maj = corrections.map((c) => c.date).sort().at(-1)!;
+const donnees = {
+  sources: Object.fromEntries(sources.map((s) => [s.id, { t: s.titre, e: s.editeur, y: TYPES_SOURCE[s.type], u: s.url, p: dateFr(s.publie_le), c: dateFr(s.consulte_le), o: s.lecture === 'original', g: s.page, m: s.limites }])),
+  mots: Object.fromEntries(dico.map((d) => [d.id, { t: d.mot, d: d.def, x: d.exemple }])),
+};
+---
+<!doctype html>
+<html lang="fr" data-racine={l()}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre === 'PolitiQuoi ?' ? titre : `${titre} · PolitiQuoi ?`}</title>
+    <meta name="description" content={description} />
+    {aRelire && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#fff6e4" />
+    <link rel="icon" type="image/svg+xml" href={l('favicon.svg')} />
+  </head>
+  <body>
+    <a class="saut" href="#contenu">Aller au contenu</a>
+    {aRelire && <p class="essai" style="max-width:none">Prototype. Contenus sourcés, mais pas encore relus par un humain. <a href={l('methode/#relecture')}>Ce que ça change</a></p>}
+    <header class="haut">
+      <a class="logo" href={l()} aria-label="PolitiQuoi ? Accueil">politiquoi<svg viewBox="0 0 84 124" aria-hidden="true"><path d="M14 42C12 18 27 14 42 14c16 0 28 10 28 26 0 21-28 21-28 43" fill="none" stroke="#6a3df0" stroke-width="22" stroke-linecap="round" /><circle cx="42" cy="110" r="13" fill="#6a3df0" /></svg></a>
+      <nav id="nav" aria-label="Navigation principale">{nav.map(([id, nom]) => <a href={l(`${id}/`)} aria-current={univers === id ? 'page' : undefined}>{nom}</a>)}</nav>
+      <a class="rond" href={l('recherche/')} aria-label="Chercher"><Icone nom="loupe" taille={24} /></a>
+      <button class="rond menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 17h18" /></svg></button>
+    </header>
+    <main id="contenu"><slot /></main>
+    <footer class="pied-page">
+      <div class="large">
+        <div>
+          <p class="manifeste">Pas là pour te dire quoi penser. Là pour te donner de quoi penser.</p>
+          <p class="petit doux" style="margin-top:18px">Aucun compte, aucune publicité, aucun traceur. Tes réponses et ton dossier restent dans ton navigateur.</p>
+          <p class="petit doux">Dernière mise à jour du site : {dateFr(maj)}.</p>
+        </div>
+        <ul>
+          <li><a href={l('dico/')}>Le dico</a></li><li><a href={l('partis/')}>Les partis</a></li><li><a href={l('qui-pense-quoi/')}>Qui pense quoi ?</a></li><li><a href={l('sources/')}>Toutes les sources</a></li>
+        </ul>
+        <ul>
+          <li><a href={l('methode/')}>Notre méthode</a></li><li><a href={l('corrections/')}>Journal des corrections</a></li><li><a href={l('a-propos/')}>À propos</a></li><li><a href={l('a-propos/#erreur')}>Signaler une erreur</a></li>
+        </ul>
+      </div>
+    </footer>
+    <dialog class="panneau" id="panneau" aria-labelledby="panneau-titre">
+      <button class="rond" type="button" data-fermer aria-label="Fermer"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg></button>
+      <h2 id="panneau-titre"></h2>
+      <div data-corps></div>
+    </dialog>
+    <script type="application/json" id="donnees" is:inline set:html={JSON.stringify(donnees).replace(/</g, '\\u003c')} />
+    <script>import '../scripts/commun.ts';</script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { dico } from '../lib/contenu.ts';
+const mots = [...dico].sort((a, b) => a.mot.localeCompare(b.mot, 'fr'));
+---
+<Base titre="Le dico" description="Les mots de la politique et de l'énergie, en français normal.">
+  <section class="bande f-bleu"><div class="large tete" style="margin:0 auto"><h1>Le dico</h1><p class="intro">Les mots qui font hocher la tête sans comprendre. Ailleurs sur le site, touche un mot souligné en pointillés pour l'ouvrir.</p></div></section>
+  <section class="bande"><div class="large"><dl>{mots.map((d) => <div id={d.id}><dt>{d.mot}</dt><dd>{d.def}<p class="doux">{d.exemple}</p></dd></div>)}</dl></div></section>
+</Base>
+<style>
+  dl { margin: 0; } dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 6px 40px; padding: 24px 0; border-top: var(--bord); } dl div:target { background: var(--jaune); box-shadow: 0 0 0 18px var(--jaune); } dt { font: 800 clamp(26px, 3.4vw, 44px)/1.05 var(--titre); letter-spacing: -0.03em; overflow-wrap: break-word; } dd { margin: 0; font-size: 20px; } dd p { font-size: 18px; margin-top: 8px; } div:target .doux { color: var(--encre); } @media (max-width: 760px) { dl div { grid-template-columns: minmax(0, 1fr); } }
+</style>

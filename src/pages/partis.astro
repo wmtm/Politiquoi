@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import { hemicycle, partis } from '../lib/contenu.ts';
+import { sieges } from '../lib/comparer.ts';
+import { l, dateFr } from '../lib/liens.ts';
+const alpha = [...partis].sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+const autres = hemicycle.groupes.filter((g) => !g.horsGroupe && !partis.some((p) => p.groupe === g.id));
+const mots = [
+  ['Un parti', "Une association de gens qui partagent des idées, écrivent un programme et présentent des candidats."],
+  ['Un groupe parlementaire', "Des élus qui siègent ensemble. Au moins 15 députés à l'Assemblée. Il peut réunir plusieurs partis."],
+  ['Une coalition', "Plusieurs partis ou groupes qui s'entendent pour gouverner ensemble."],
+  ['Une alliance électorale', "Un accord pour une élection, souvent pour ne pas se faire concurrence. Il ne dit rien de l'après."],
+  ['Un candidat', "Une personne qui se présente. Son projet peut s'écarter du programme de son parti."],
+  ['Un gouvernement', "Le Premier ministre et les ministres. Ils sont nommés, pas élus à ces postes."],
+];
+---
+<Base titre="Les partis" description="Les huit partis comparés, la règle de sélection et ses limites." univers="les-idees">
+  <section class="bande f-peche"><div class="large tete" style="margin:0 auto"><h1>Les partis</h1><p class="intro">Une règle simple : le parti principal de chacun des huit plus grands groupes de l'Assemblée nationale. Pas ceux qu'on préfère, pas ceux qui font le plus de bruit.</p><p><Src ids={hemicycle.sources} claim="Taille des groupes parlementaires" /></p></div></section>
+  <section class="bande"><div class="large">
+    <ul class="liste">{alpha.map((p) => <li><i style={`background:${p.couleur}`}></i><h2>{p.nom}</h2><p>{p.lien}</p><p class="n"><strong>{sieges(p.groupe)}</strong> députés dans ce groupe</p><a href={l(`qui-pense-quoi/?vue=detaillee&partis=${p.id},${alpha.find((x) => x.id !== p.id)!.id}`)}>Voir ses positions</a></li>)}</ul>
+    <p class="petit doux" style="margin-top:26px">Ordre alphabétique. Effectifs au {dateFr(hemicycle.date)}, apparentés compris.</p>
+  </div></section>
+  <section class="bande f-papier"><div class="large duo">
+    <div class="tete"><h2>Les limites de cette règle</h2><p>Elle mesure le poids à l'Assemblée, pas le nombre d'adhérents, d'élus locaux ou de voix. Un parti bien représenté au Sénat ou au Parlement européen peut passer à côté. Et la liste changera si les groupes changent : le site refuse de se construire tant qu'elle n'est pas à jour.</p></div>
+    <div class="tete"><h2>Et les autres ?</h2><p>Trois groupes de l'Assemblée ne sont pas dans la comparaison : {autres.map((g) => `${g.nom} (${g.sieges})`).join(', ')}. D'autres partis n'ont pas de groupe du tout. Une fiche leur sera consacrée, avec les mêmes questions.</p></div>
+  </div></section>
+  <section class="bande f-bleu" id="differences"><div class="large"><div class="tete"><h2>Parti, groupe, coalition : on s'y perd</h2></div><dl>{mots.map(([m, d]) => <div><dt>{m}</dt><dd>{d}</dd></div>)}</dl></div></section>
+</Base>
+<style>
+  .liste { list-style: none; padding: 0; } .liste li { margin: 0; display: grid; grid-template-columns: 26px minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 0.9fr) auto; gap: 6px 22px; align-items: center; padding: 20px 0; border-top: var(--bord); } .liste i { width: 26px; height: 26px; border-radius: 50%; border: var(--bord); } .liste h2 { font-size: clamp(23px, 2.4vw, 32px); } .liste p { line-height: 1.35; margin: 0; } .n strong { font: 800 26px/1 var(--titre); }
+  @media (max-width: 860px) { .liste li { grid-template-columns: 26px minmax(0, 1fr); } .liste li > :nth-child(n + 3) { grid-column: 2; } }
+  dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 30px clamp(28px, 4vw, 60px); } dt { font: 800 27px/1.1 var(--titre); letter-spacing: -0.02em; margin-bottom: 6px; } dd { margin: 0; }
+</style>

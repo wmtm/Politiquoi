@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import * as contenu from '../src/lib/contenu.ts';
+import { verifier } from '../src/lib/regles.ts';
+import { chercher, termes } from '../src/scripts/chercher.ts';
+import { hemicycle, interrogation } from '../src/lib/points.ts';
+
+const copie = () => structuredClone({ ...contenu }) as typeof contenu;
+
+test('le contenu livré respecte les règles', () => assert.deepEqual(verifier(contenu), []));
+test('un brouillon ne peut pas partir en version publique', () => assert.ok(verifier(contenu, true).length > 0));
+test('« publie » exige un relecteur et des originaux lus', () => {
+  const c = copie(); c.themes[0]!.statut = 'publie';
+  const e = verifier(c).join('\n');
+  assert.match(e, /sans relecteur/); assert.match(e, /pas été lue dans l'original/);
+});
+test('une source inconnue est refusée', () => {
+  const c = copie(); c.themes[0]!.faits[0]!.sources = ['nexiste-pas'];
+  assert.match(verifier(c).join(), /source inconnue/);
+});
+test('aucun parti ne peut être oublié', () => {
+  const c = copie(); c.themes[0]!.positions.pop();
+  assert.match(verifier(c).join(), /horizons × argent/);
+});
+test('la sélection suit les huit plus grands groupes', () => {
+  const c = copie(); const g = (id: string) => c.hemicycle.groupes.find((x) => x.id === id)!;
+  g('hor').sieges -= 20; g('gdr').sieges += 20;
+  assert.match(verifier(c).join(), /huit plus grands/);
+});
+test('577 points dans chaque forme', () => {
+  assert.equal(hemicycle().length, 577); assert.equal(interrogation().length, 577);
+});
+test('la recherche comprend les questions ordinaires', () => {
+  const premier = (q: string) => chercher(q, contenu.recherche)[0]?.titre ?? '';
+  assert.match(premier('Pourquoi l’électricité coûte cher ?'), /électricité/);
+  assert.match(premier('eoliene'), /éolien/);
+  assert.match(premier("Quelles sont les différences entre la gauche et la droite ?"), /différence/);
+  assert.deepEqual(chercher('qui est ce que', contenu.recherche), []);
+  assert.deepEqual(termes("C'est quoi le 49.3 ?"), ['49', '3']);
+});
