@@ -247,30 +247,26 @@
   consulte_le: 2026-12-23
   lecture: extrait
 - id: eco-programme
-  titre: "Pour une prospérité écologique, le nouveau programme des Écologistes"
+  titre: Pour une prospérité écologique, le nouveau programme des Écologistes
   editeur: Les Écologistes
   type: parti
   url: https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf
   publie_le: null
   consulte_le: 2026-12-23
-  lecture: extrait
-- id: eco-projet
-  titre: Notre projet
-  editeur: Les Écologistes
-  type: parti
-  url: http://www.lesecologistes.fr/pages/358vv7W974UgosGhCBbIPT/notre-projet
-  publie_le: null
-  consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
+  page: pages 15 à 17 et 66 du PDF
+  citation: Créer un nouveau fonds d’investissement « France Verte 2040 ».
 - id: eco-accord
-  titre: "Élections de 2027 : projet de protocole d'accord"
-  editeur: Les Écologistes
+  titre: 'Les accords de coalition : accord entre Les Écologistes et La France insoumise'
+  editeur: Les Écologistes et La France insoumise
   type: parti
-  url: https://www.lesecologistes.fr/document/5aaH2VyUySaU3GsMOg2Yvl/accord-coalition-v2.pdf
-  publie_le: null
+  url: https://melenchon2027.fr/programme/les-accords-de-coalition/
+  publie_le: '2026-12-01'
   consulte_le: 2026-12-23
-  lecture: extrait
-  limites: Projet d'accord de coalition, donc un compromis en discussion et non le programme du parti.
+  lecture: original
+  limites: Un accord de coalition, approuvé par les adhérents écologistes le 13 décembre. Chaque parti garde aussi son propre programme.
+  page: bifurcation écologique et financement
+  citation: passage planifié au 100 % renouvelables en 2060
 - id: modem-transition
   titre: Vers une transition écologique solidaire
   editeur: Mouvement démocrate

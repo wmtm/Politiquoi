@@ -101,10 +101,10 @@ positions:
   - { parti: lr, question: fossiles, etat: aucune }
   - { parti: lr, question: argent, etat: aucune }
 
-  - { parti: ecologistes, question: reacteurs, etat: mesure, origine: parti, resume: "Non, arrêter EPR2 et petits réacteurs.", detail: "Étaler la fermeture des centrales vieillissantes sur une vingtaine d'années, en étudiant la prolongation de certaines sous condition stricte de sûreté.", indices: [chiffre, calendrier], sources: [eco-programme] }
-  - { parti: ecologistes, question: renouvelables, etat: mesure, origine: parti, resume: "44 % de l'électricité dès 2030, puis 100 % renouvelable.", detail: "Le programme fixe une étape en 2030. L'horizon du 100 % dépend du document.", indices: [chiffre, calendrier], variations: "100 % en 2050, voire 2040, sur la page « Notre projet ». 2060 dans un projet d'accord de coalition pour 2027.", sources: [eco-programme, eco-projet, eco-accord] }
-  - { parti: ecologistes, question: fossiles, etat: mesure, origine: travail, resume: "Sortie en 2050.", detail: "Le projet d'accord de coalition vise 2050 et la fin du financement de nouveaux projets pétroliers et gaziers.", indices: [calendrier], sources: [eco-accord] }
-  - { parti: ecologistes, question: argent, etat: mesure, origine: parti, resume: "Un fonds, une taxe et des règles de déficit revues.", detail: "Créer un fonds « France Verte 2040 », taxer les superprofits du pétrole et du gaz, et sortir les investissements de transition du calcul du déficit autorisé.", indices: [financement], sources: [eco-programme] }
+  - { parti: ecologistes, question: reacteurs, etat: mesure, origine: parti, resume: "Non, arrêter EPR2 et petits réacteurs.", detail: "L'accord avec La France insoumise planifie la sortie du nucléaire. Le programme du parti étale l'arrêt des centrales vieillissantes sur une vingtaine d'années et envisage d'en prolonger certaines.", indices: [chiffre, calendrier], sources: [eco-accord, eco-programme] }
+  - { parti: ecologistes, question: renouvelables, etat: mesure, origine: parti, resume: "100 % renouvelables en 2060.", detail: "C'est l'horizon de l'accord avec La France insoumise. Le programme du parti vise aussi 44 % d'électricité renouvelable en 2030.", indices: [chiffre, calendrier], sources: [eco-accord, eco-programme] }
+  - { parti: ecologistes, question: fossiles, etat: mesure, origine: parti, resume: "Sortie en 2050.", detail: "L'accord fixe cet objectif et prévoit la fin du financement de nouveaux projets pétroliers et gaziers.", indices: [calendrier], sources: [eco-accord] }
+  - { parti: ecologistes, question: argent, etat: mesure, origine: parti, resume: "Impôts plus progressifs et pôle bancaire public.", detail: "L'accord prévoit un ISF climatique et un pôle public bancaire. Le programme du parti propose aussi un fonds « France Verte 2040 » et une taxe sur les superprofits du pétrole et du gaz.", indices: [financement], sources: [eco-accord, eco-programme] }
 
   - { parti: modem, question: reacteurs, etat: intention, origine: parti, resume: "Soutien au nucléaire, sans nombre trouvé.", detail: "Le parti juge le soutien au nucléaire indispensable. Nous n'avons pas trouvé de nombre de réacteurs.", indices: [], sources: [modem-transition] }
   - { parti: modem, question: renouvelables, etat: intention, origine: parti, resume: "À développer, avec le nucléaire.", detail: "Le parti qualifie le développement des énergies vertes d'« indispensable ».", indices: [], sources: [modem-transition] }
@@ -132,7 +132,7 @@ debats:
       - { qui: "Christophe Grudler, eurodéputé MoDem", texte: "C'est selon lui « la seule énergie de masse, pilotable et décarbonée » : elle produit quand on le décide, pas quand il y a du vent.", sources: [modem-grudler] }
       - { qui: Renaissance, texte: "Ces réacteurs réduiraient la dépendance aux énergies fossiles et soutiendraient l'électrification.", sources: [attal-messmer] }
     contre:
-      - { qui: Les Écologistes, texte: "Le nouveau nucléaire serait trop cher, trop lent à construire et exposerait le pays à de graves dangers.", sources: [eco-projet] }
+      - { qui: Les Écologistes, texte: "Le nucléaire serait trop cher, trop lent, trop vulnérable et trop dangereux pour les générations futures.", sources: [eco-programme] }
       - { qui: La France insoumise, texte: "Une énergie entièrement renouvelable serait faisable. Le programme s'appuie sur des travaux de négaWatt et de RTE.", sources: [lfi-chap3] }
     etabli:
       - { texte: "À Flamanville, le coût final est estimé à 23,7 milliards d'euros de 2023, contre 3,3 milliards au devis initial.", sources: [cdc-epr, vp-epr] }
@@ -165,7 +165,7 @@ debats:
     titre: Viser 100 % d'énergies renouvelables
     objectif: "Se passer à la fois des énergies fossiles et du nucléaire."
     pour:
-      - { qui: Les Écologistes, texte: "Ce choix créerait des emplois et se construirait avec les citoyens et les collectivités.", sources: [eco-projet] }
+      - { qui: Les Écologistes, texte: "Selon le parti, les renouvelables sont peu coûteuses, rapides à déployer et bonnes pour l'emploi en France.", sources: [eco-programme] }
       - { qui: La France insoumise, texte: "Il respecterait la « règle verte » : ne pas prendre à la nature plus que ce qu'elle peut reconstituer.", sources: [lfi-chap3] }
     contre:
       - { qui: Les Républicains, texte: "Le parti met en avant le risque de coupures lié à une production qui dépend de la météo.", sources: [lr-plan] }
