@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>PolitiQuoi prototype</title>
+<meta name="claude:search" content="Clickable French prototype of a beginner-friendly political education site. Visitors read a left and right lesson, open a minimum wage debate with an iceberg and butterfly diagram, move inflation sliders, browse dates and share a conversation card. Soft illustrated design in cream, lavender and honey.">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="essai.css"></head><body>
+<a class="saut" href="#vue">Aller au contenu</a>
+<header class="haut"><a class="marque" id="marque" href="#accueil"></a><nav class="nav" id="nav" aria-label="Navigation principale"></nav>
+<a class="ic" href="#chercher" aria-label="Chercher"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></a>
+<button class="ic" type="button" id="bout" aria-label="Mes outils" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h10"/><circle cx="18" cy="16" r="2.4"/></svg></button></header>
+<main id="vue" tabindex="-1"></main>
+<dialog id="dlg" aria-labelledby="dt"><button class="ic" type="button" id="ferme" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h2 id="dt" tabindex="-1"></h2><div id="dc"></div></dialog>
+<div id="dit" role="status"></div>
+<script src="dessins.js"></script><script src="positions.js"></script><script src="contenu.js"></script><script src="essai.js"></script>
+</body></html>
