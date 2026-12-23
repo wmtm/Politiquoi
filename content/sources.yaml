@@ -983,3 +983,107 @@
   consulte_le: 2026-12-23
   lecture: original
   limites: La page d'accueil change à chaque publication. Les chiffres sont ceux affichés à la date de consultation.
+- id: ret-rn
+  titre: "Age de départ, part de capitalisation, possible référendum… Que propose le Rassemblement national pour réformer les retraites ?"
+  editeur: "franceinfo"
+  type: presse
+  url: https://www.franceinfo.fr/economie/retraite/reforme-des-retraites/age-de-depart-part-de-capitalisation-referendum-que-propose-le-rassemblement-national-pour-reformer-les-retraites_8286419.html
+  publie_le: '2026-11-17'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: ret-rn-budget
+  titre: "\"Ce n'est pas du tout crédible\" : le budget de Marine Le Pen et ses 140 milliards d'économies sous le feu des critiques"
+  editeur: "franceinfo"
+  type: presse
+  url: https://www.franceinfo.fr/politique/front-national/ce-n-est-pas-du-tout-credible-le-budget-de-marine-le-pen-et-ses-140-milliards-d-economies-sous-le-feu-des-critiques_8227204.html
+  publie_le: '2026-10-08'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: lcp-avenir
+  titre: "Présidentielle 2027: ce qui change dans le nouveau programme de Jean-Luc Mélenchon"
+  editeur: "LCP"
+  type: presse
+  url: https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841
+  publie_le: '2026-11-06'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: ret-candidats
+  titre: "Reculer ou avancer l’âge légal, avec ou sans capitalisation : ce que proposent les principaux candidats à l’élection présidentielle sur les retraites"
+  editeur: "Public Sénat"
+  type: presse
+  url: https://www.publicsenat.fr/actualites/politique/reculer-ou-avancer-lage-legal-avec-ou-sans-capitalisation-ce-que-proposent-les-principaux-candidats-a-lelection-presidentielle-sur-les-retraites
+  publie_le: '2026-09-30'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: ret-reportage
+  titre: "Avancer ou reculer l'âge légal, changer la durée de cotisation, capitalisation… Ce que proposent les candidats à la présidentielle pour les retraites"
+  editeur: "franceinfo"
+  type: presse
+  url: https://www.franceinfo.fr/economie/retraite/avancer-ou-reculer-l-age-legal-changer-la-duree-de-cotisation-capitalisation-ce-que-proposent-les-candidats-a-la-presidentielle-pour-les-retraites_8234524.html
+  publie_le: '2026-10-12'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: lcp-ps-projet
+  titre: "Smic, retraites, immigration… le PS présente un projet de 144 pages pour préparer 2027"
+  editeur: "LCP"
+  type: presse
+  url: https://lcp.fr/actualites/smic-retraites-immigration-le-ps-presente-un-projet-de-144-pages-pour-preparer-2027
+  publie_le: '2026-04-22'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: fi-ps-projet
+  titre: "Hausse des salaires, retraite à 62 ans… Le Parti socialiste présente son projet à moins d'un an de la présidentielle"
+  editeur: "franceinfo"
+  type: presse
+  url: https://www.franceinfo.fr/politique/ps/hausse-des-salaires-retraite-a-62-ans-le-parti-socialiste-presente-son-projet-a-moins-d-un-an-de-la-presidentielle_7956644.html
+  publie_le: '2026-04-22'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: lcp-lr-retraites
+  titre: "Retraites: Bruno Retailleau veut un âge minimal de départ à 63 ans et un taux plein à 65 ans"
+  editeur: "LCP"
+  type: presse
+  url: https://lcp.fr/actualites/retraites-bruno-retailleau-veut-un-age-minimal-de-depart-a-63-ans-et-un-taux-plein-a-65
+  publie_le: '2026-09-23'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: ps-lr-economies
+  titre: "Présidentielle 2027 : Bruno Retailleau s’engage sur un plan d’économies de près de 200 milliards d’euros, s’il est élu"
+  editeur: "Public Sénat"
+  type: presse
+  url: https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu
+  publie_le: '2026-10-12'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: lcp-heritage
+  titre: "Héritages et droits de succession: que proposent les candidats à l'élection présidentielle?"
+  editeur: "LCP"
+  type: presse
+  url: https://lcp.fr/actualites/heritages-et-droits-de-succession-que-proposent-les-candidats-a-l-election
+  publie_le: '2026-08-27'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: ps-debat-medef
+  titre: "Dette, retraites, fiscalité… que retenir du premier débat des candidats à l’élection présidentielle ?"
+  editeur: "Public Sénat"
+  type: presse
+  url: https://www.publicsenat.fr/actualites/politique/dette-retraites-fiscalite-que-retenir-du-premier-debat-des-candidats-a-lelection-presidentielle
+  publie_le: '2026-08-27'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: lcp-hor-retraites
+  titre: "Retraites: Édouard Philippe veut porter l'âge de départ à 65 ans et la durée de cotisation à 45 ans"
+  editeur: "LCP"
+  type: presse
+  url: https://lcp.fr/actualites/retraites-edouard-philippe-veut-porter-l-age-de-depart-a-65-ans-et-la-duree-de
+  publie_le: '2026-09-29'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: modem-fiscalite
+  titre: "Marc Fesneau : « Nous proposons un impôt sur la fortune improductive »"
+  editeur: "Mouvement démocrate (entretien de Marc Fesneau)"
+  type: parti
+  url: https://www.mouvementdemocrate.fr/actualites/marc-fesneau-nous-proposons-un-impot-sur-la-fortune-improductive-image-7951-image
+  publie_le: '2025-09-23'
+  consulte_le: 2026-12-23
+  lecture: original

@@ -17,6 +17,7 @@ export const hemicycle = lire('groupes.yaml', S.Groupes);
 export const fiches = lire('fiches.yaml', S.Fiches);
 export const personnes = lire('personnes.yaml', S.Personnes);
 export const chiffres = lire('chiffres.yaml', S.Chiffres);
+export const annonces = lire('positions.yaml', S.Positions);
 export const sujets = lire('sujets.yaml', z.array(S.Sujet));
 export const dico = lire('dico.yaml', z.array(S.Terme));
 export const actus = lire('actu.yaml', z.array(S.Actu));

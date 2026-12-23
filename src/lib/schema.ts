@@ -30,6 +30,12 @@ export const Fiches = z.object({ ...editorial, verifie_le: jour, fiches: z.array
 export const Personnes = z.object({ ...editorial, verifie_le: jour, personnes: z.array(z.object({ id: z.string(), nom: z.string(), parti: z.string(), roles: z.array(z.string()).min(1), sources: refs }).strict()) }).strict();
 export const Chiffres = z.object({ ...editorial, verifie_le: jour, chiffres: z.array(z.object({ id: z.string(), valeur: z.string(), nom: z.string(), periode: z.string(), mesure: z.string(), compte: z.string(), limite: z.string(), sources: refs }).strict()) }).strict();
 
+const base = { parti: z.string(), sujet: z.string() };
+export const Positions = z.object({ ...editorial, verifie_le: jour, sujets: z.array(z.object({ id: z.string(), court: z.string(), question: z.string() }).strict()), positions: z.array(z.discriminatedUnion('etat', [
+  z.object({ ...base, etat: z.literal('aucune'), detail: z.string() }).strict(),
+  z.object({ ...base, etat: z.literal('position'), origine: z.enum(['parti', 'groupe', 'campagne', 'travail', 'elu', 'presse']), date: z.string(), resume: z.string(), detail: z.string(), objectif: z.string().optional(), calendrier: z.string().optional(), financement: z.string().optional(), sources: refs }).strict(),
+])) }).strict();
+
 export const Sujet = z.object({ id: z.string(), nom: z.string(), icone: z.string(), teinte: z.string(), pret: z.boolean(), prochain: z.boolean().default(false) }).strict();
 
 export const Position = z.discriminatedUnion('etat', [
