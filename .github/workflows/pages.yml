@@ -1,6 +1,8 @@
 name: Mettre en ligne (GitHub Pages)
-# Brouillon public. Mise en ligne à la main (Actions > Run workflow) pendant la refonte de l'accueil.
+# Brouillon public : les pages non relues gardent leur bandeau et « noindex ».
 on:
+  push:
+    branches: [claude/optimistic-franklin-9nxdn1]
   workflow_dispatch:
 permissions:
   contents: read

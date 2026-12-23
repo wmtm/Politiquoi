@@ -1,6 +1,6 @@
-# Homepage redesign: proposal awaiting approval (23 December 2026)
+# Homepage redesign: approved (23 December 2026)
 
-Nothing here is on the public site: GitHub Pages is deployed by hand.
+Approved and deployed on 23 December 2026. Each push to the branch now updates the public site.
 
 ## Reused
 Three news entries, the 577-seat hemicycle, party positions (climate, SMIC), the SMIC and three energy debates, the SMIC iceberg, déclics, calendar, true/false quiz, left/right lesson.
