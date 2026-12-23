@@ -1,0 +1,10 @@
+# Indicateurs nationaux. « periode » : ce que mesure le chiffre. « verifie_le » : quand nous l'avons relu.
+statut: brouillon
+relecteur: null
+verifie_le: 2026-12-23
+chiffres:
+- { id: population, valeur: "69,08 M", nom: "habitants", periode: "au 1er janvier 2026", mesure: "Le nombre de personnes qui vivent en France.", compte: "Il pèse sur les retraites, les écoles, les logements et les soins.", limite: "Il ne dit rien de l'âge ni de la répartition sur le territoire.", sources: [insee-accueil] }
+- { id: inflation, valeur: "2,8 %", nom: "d'inflation sur un an", periode: "novembre 2026", mesure: "La hausse générale des prix comparée au même mois un an plus tôt.", compte: "Si les revenus montent moins vite, on achète moins.", limite: "Une moyenne : ton panier à toi peut monter plus ou moins.", sources: [insee-accueil] }
+- { id: chomage, valeur: "8,2 %", nom: "de chômage", periode: "3e trimestre 2026", mesure: "La part des personnes sans emploi, qui en cherchent un, parmi les actifs.", compte: "Il touche les revenus, les comptes publics et les parcours de vie.", limite: "Il ne compte ni le temps partiel subi ni les personnes découragées.", sources: [insee-accueil] }
+- { id: dette, valeur: "119,6 %", nom: "du PIB : la dette publique", periode: "fin du 3e trimestre 2026", mesure: "Tout ce que doivent l'État, les collectivités et la Sécurité sociale, comparé à une année de richesse produite.", compte: "Ses intérêts pèsent sur les budgets suivants.", limite: "Il ne dit ni à quel taux, ni à qui, ni à quoi l'argent a servi.", sources: [insee-accueil] }
+- { id: croissance, valeur: "−0,2 %", nom: "de croissance", periode: "3e trimestre 2026", mesure: "L'évolution de la richesse produite (le PIB) d'un trimestre à l'autre.", compte: "Elle joue sur l'emploi et les recettes publiques.", limite: "Elle ne mesure ni le bien-être ni les inégalités, et peut être révisée.", sources: [insee-accueil] }

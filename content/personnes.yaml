@@ -1,0 +1,23 @@
+# Figures publiques. Seulement des rôles publics, sourcés. Rien de privé.
+statut: brouillon
+relecteur: null
+verifie_le: 2026-12-23
+personnes:
+- { id: jordan-bardella, nom: "Jordan Bardella", parti: rn, roles: ["Président du Rassemblement national depuis novembre 2022", "Député européen"], sources: [fi-parti-rn, rn-congres] }
+- { id: sebastien-chenu, nom: "Sébastien Chenu", parti: rn, roles: ["Président du groupe RN à l'Assemblée depuis octobre 2026"], sources: [fi-parti-rn] }
+- { id: marine-le-pen, nom: "Marine Le Pen", parti: rn, roles: ["Candidate déclarée à la présidentielle 2027. Sa participation dépend d'un arrêt de la Cour de cassation attendu d'ici avril 2027, après une condamnation en appel dans l'affaire des assistants parlementaires européens", "Présidait le groupe RN à l'Assemblée jusqu'en octobre 2026"], sources: [fi-parti-rn] }
+- { id: gabriel-attal, nom: "Gabriel Attal", parti: renaissance, roles: ["Secrétaire général de Renaissance depuis décembre 2024", "Préside le groupe Ensemble pour la République", "Ancien Premier ministre", "Candidat déclaré à la présidentielle 2027 depuis le 22 mai 2026"], sources: [fi-parti-renaissance, ren-parti] }
+- { id: manuel-bompard, nom: "Manuel Bompard", parti: lfi, roles: ["Coordinateur national de La France insoumise depuis décembre 2022", "Député des Bouches-du-Rhône"], sources: [fi-parti-lfi] }
+- { id: mathilde-panot, nom: "Mathilde Panot", parti: lfi, roles: ["Préside le groupe LFI à l'Assemblée depuis 2021", "Députée du Val-de-Marne"], sources: [fi-parti-lfi] }
+- { id: jean-luc-melenchon, nom: "Jean-Luc Mélenchon", parti: lfi, roles: ["Fondateur de La France insoumise", "Candidat à la présidentielle 2027, après 2012, 2017 et 2022"], sources: [fi-parti-lfi] }
+- { id: olivier-faure, nom: "Olivier Faure", parti: ps, roles: ["Premier secrétaire du Parti socialiste depuis 2018"], sources: [fi-parti-ps, ps-faure] }
+- { id: boris-vallaud, nom: "Boris Vallaud", parti: ps, roles: ["Préside le groupe socialiste à l'Assemblée"], sources: [fi-parti-ps] }
+- { id: bruno-retailleau, nom: "Bruno Retailleau", parti: lr, roles: ["Président des Républicains depuis mai 2025", "Sénateur de Vendée", "Ancien ministre de l'Intérieur", "Candidat à la présidentielle 2027, investi en avril 2026"], sources: [fi-parti-lr, lr-qui] }
+- { id: laurent-wauquiez, nom: "Laurent Wauquiez", parti: lr, roles: ["Préside le groupe Droite républicaine à l'Assemblée", "A apporté son soutien à Édouard Philippe pour 2027"], sources: [fi-parti-lr] }
+- { id: marine-tondelier, nom: "Marine Tondelier", parti: ecologistes, roles: ["Secrétaire nationale des Écologistes depuis décembre 2022", "A retiré sa candidature au profit de Jean-Luc Mélenchon, après un vote des adhérents"], sources: [fi-parti-ecologistes, eco-accord] }
+- { id: cyrielle-chatelain, nom: "Cyrielle Chatelain", parti: ecologistes, roles: ["Préside le groupe écologiste à l'Assemblée"], sources: [fi-parti-ecologistes] }
+- { id: francois-bayrou, nom: "François Bayrou", parti: modem, roles: ["Président du MoDem", "Ancien Premier ministre"], sources: [fi-parti-modem, modem-trombi] }
+- { id: marc-fesneau, nom: "Marc Fesneau", parti: modem, roles: ["Premier vice-président du MoDem", "Préside le groupe Les Démocrates à l'Assemblée"], sources: [modem-trombi] }
+- { id: christophe-bechu, nom: "Christophe Béchu", parti: horizons, roles: ["Secrétaire général d'Horizons, à la tête du parti depuis le 1er octobre 2026", "Maire d'Angers"], sources: [fi-parti-horizons] }
+- { id: laurent-marcangeli, nom: "Laurent Marcangeli", parti: horizons, roles: ["Préside le groupe Horizons et Indépendants à l'Assemblée"], sources: [fi-parti-horizons] }
+- { id: edouard-philippe, nom: "Édouard Philippe", parti: horizons, roles: ["Fondateur d'Horizons", "Premier ministre de 2017 à 2020", "Maire du Havre", "Candidat à la présidentielle 2027"], sources: [fi-parti-horizons, fi-horizons-creation] }

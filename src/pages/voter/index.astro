@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import Src from '../../components/Src.astro';
+import { calendrier, partis, fiches } from '../../lib/contenu.ts';
+import { l, dateFr } from '../../lib/liens.ts';
+const tours = calendrier.dates.filter((d) => d.titre.startsWith('Présidentielle'));
+const alpha = [...partis].sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+---
+<Base titre="Avant de voter, je veux comprendre." description="Les repères pour préparer ton choix à la présidentielle de 2027. Aucun test, aucun conseil de vote." univers="voter">
+  <div class="page"><div class="lire pile etire">
+    <h1>🗳️ Avant de voter, je veux comprendre.</h1>
+    <p class="gros-texte">Six étapes, dans l'ordre que tu veux. Aucun test, aucun score, aucun conseil de vote.</p>
+    <p class="petit doux">Cet espace est en construction : on te dit à chaque étape ce qui est prêt et ce qui manque.</p>
+    <section><h2>1. Comprendre l'élection</h2><p>On élit le président ou la présidente de la République, en deux tours.</p>
+      <ul>{tours.map((d) => <li><b>{dateFr(d.date)}</b> : {d.titre.replace('Présidentielle, ', '')} ({d.confirmee ? 'confirmée' : 'à confirmer'}). {d.passe} <Src ids={d.sources} claim={d.passe} /></li>)}</ul>
+      <p><em>À venir : pouvoirs, durée du mandat, inscription sur les listes et façons de voter, d'après les textes officiels.</em></p></section>
+    <section><h2>2. Comprendre les enjeux</h2><p><a href={l('debats/')}>Les débats déjà traités</a> et <a href={l('chiffres/')}>quelques chiffres repères</a>. Tu choisis ce qui compte pour toi.</p></section>
+    <section><h2>3. Découvrir les candidats et les partis</h2><p>La liste officielle n'existe pas encore. Voici ce que nous avons trouvé pour les huit partis suivis : des candidatures déclarées ou des soutiens, pas une liste officielle. D'autres candidats existent.</p>
+      <ul>{alpha.map((p) => { const f = fiches.fiches.find((x) => x.parti === p.id)!; return <li><a href={l(`partis/${p.id}/`)}><b>{p.nom}</b></a> : {f.candidat ?? "Nous n'avons pas trouvé de candidature."} <Src ids={f.figures_sources} claim={`${p.nom} : ${f.candidat ?? 'aucune candidature trouvée'}`} /></li>; })}</ul></section>
+    <section><h2>4. Comparer les programmes</h2><p><a class="bouton" href={l('comparer/')}>Comparer, sujet par sujet</a></p></section>
+    <section><h2>5. Examiner les conséquences</h2><p><a href={l('questionne/smic/#face-cachee')}>La face cachée du SMIC</a>. <em>Les analyses de financement et de faisabilité sont à venir.</em></p></section>
+    <section><h2>6. Préparer sa propre réflexion</h2><p><a href={l('mon-dossier/')}>Ton carnet de déclics</a> reste sur ton appareil. <em>Le carnet complet, avec tes questions et les points à vérifier, est à venir.</em></p></section>
+    <p class="gros-texte">Tu as les informations. Le choix t'appartient.</p>
+  </div></div>
+</Base>
+<style>h1 { font-size: clamp(30px, 5vw, 54px); } h2 { font-size: 26px; margin-bottom: 8px; }</style>

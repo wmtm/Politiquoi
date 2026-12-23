@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import { chiffres } from '../lib/contenu.ts';
+import { dateFr } from '../lib/liens.ts';
+---
+<Base titre="La France en quelques chiffres" description="Cinq repères nationaux, ce qu'ils mesurent et ce qu'ils ne disent pas." univers="comprendre">
+  <div class="page"><div class="lire pile etire">
+    <h1>📊 La France en quelques chiffres</h1>
+    <p class="petit doux">Relevés le {dateFr(chiffres.verifie_le)}. Ce n'est pas un affichage en direct.</p>
+    {chiffres.chiffres.map((c) => <section id={c.id} class="carte f-papier"><p class="grand">{c.valeur}</p><h2>{c.nom}</h2><p class="petit doux">Période : {c.periode}</p>
+      <p><b>Ce que ça mesure.</b> {c.mesure}</p><p><b>Pourquoi ça compte.</b> {c.compte}</p><p><b>Ce que ça ne dit pas.</b> {c.limite}</p><p><Src ids={c.sources} claim={`${c.valeur} ${c.nom}, ${c.periode}`} /></p></section>)}
+    <p class="doux">L'évolution dans le temps et les comparaisons avec d'autres pays restent à ajouter.</p>
+  </div></div>
+</Base>
+<style>.grand { font: 800 clamp(40px, 8vw, 68px)/1 var(--titre); margin: 0; } h2 { font-size: 24px; }</style>

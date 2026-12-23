@@ -4,6 +4,15 @@ relecteur: null
 verifie_le: 2026-12-23
 fiches:
 - parti: rn
+  fondation: "Octobre 1972"
+  fondateur: "Jean-Marie Le Pen"
+  anciens_noms: "Front national (1972-2018)"
+  site: "https://rassemblementnational.fr/"
+  chronologie:
+    - { date: "Octobre 1972", texte: "Fondation sous le nom de Front national.", sources: [fi-parti-rn] }
+    - { date: "Juin 2018", texte: "Le parti devient Rassemblement national.", sources: [fi-parti-rn] }
+    - { date: "Novembre 2022", texte: "Jordan Bardella prend la présidence.", sources: [fi-parti-rn] }
+    - { date: "Octobre 2026", texte: "Congrès d'Orléans : Jordan Bardella est réélu.", sources: [rn-congres] }
   positionnement: "franceinfo le classe à l'extrême droite."
   idees: "Patriotisme et souverainisme."
   origine: "Fondé en octobre 1972 par Jean-Marie Le Pen sous le nom de Front national. Devenu Rassemblement national en juin 2018, à l'initiative de Marine Le Pen."
@@ -15,6 +24,16 @@ fiches:
   vote_simplification: { pour: 118, contre: 0, abstention: 1 }
   vote_sources: [an-scrutin-6184]
 - parti: renaissance
+  fondation: "2016"
+  fondateur: "Emmanuel Macron"
+  anciens_noms: "En marche (2016), La République en marche (2017)"
+  site: "https://parti-renaissance.fr/"
+  chronologie:
+    - { date: "2016", texte: "Fondation d'En marche.", sources: [fi-parti-renaissance] }
+    - { date: "2017", texte: "Le mouvement devient La République en marche.", sources: [fi-parti-renaissance] }
+    - { date: "Septembre 2022", texte: "Il devient Renaissance après fusion avec Agir et Territoires de progrès.", sources: [fi-parti-renaissance] }
+    - { date: "Décembre 2024", texte: "Gabriel Attal devient secrétaire général.", sources: [fi-parti-renaissance] }
+    - { date: "Mai 2026", texte: "Élisabeth Borne quitte la direction, en désaccord sur la ligne.", sources: [fi-parti-renaissance] }
   positionnement: "franceinfo le situe au centre, dans ce qu'il appelle le « bloc central »."
   idees: "Un centrisme réformiste et social-libéral."
   origine: "Fondé en 2016 par Emmanuel Macron sous le nom d'En marche, devenu La République en marche en 2017 puis Renaissance en septembre 2022, après sa fusion avec Agir et Territoires de progrès."
@@ -26,6 +45,17 @@ fiches:
   vote_simplification: { pour: 25, contre: 30, abstention: 19 }
   vote_sources: [an-scrutin-6184]
 - parti: lfi
+  suivi:
+    - { sujet: SMIC, etape: propose, texte: "Proposition de loi pour un SMIC à 1 700 € net.", sources: [an-smic-vote] }
+    - { sujet: SMIC, etape: vote, texte: "Adoptée en commission des affaires sociales le 19 octobre 2026. Aucun vote en séance trouvé.", sources: [an-smic-vote] }
+  fondation: "2016"
+  fondateur: "Jean-Luc Mélenchon"
+  anciens_noms: null
+  site: null
+  chronologie:
+    - { date: "2016", texte: "Fondation du mouvement.", sources: [fi-parti-lfi] }
+    - { date: "Décembre 2022", texte: "Manuel Bompard devient coordinateur national.", sources: [fi-parti-lfi] }
+    - { date: "Septembre 2026", texte: "Premier siège au Sénat.", sources: [fi-parti-lfi] }
   positionnement: "franceinfo le décrit comme un mouvement de gauche radicale."
   idees: "La constitution d'un « bloc populaire » face aux politiques libérales."
   origine: "Fondée en 2016 par Jean-Luc Mélenchon. Elle s'organise en groupes d'action locaux et une plateforme numérique plutôt qu'en parti classique."
@@ -37,6 +67,16 @@ fiches:
   vote_simplification: { pour: 0, contre: 68, abstention: 0 }
   vote_sources: [an-scrutin-6184]
 - parti: ps
+  fondation: "1969"
+  fondateur: null
+  anciens_noms: null
+  site: "https://parti-socialiste.fr/"
+  chronologie:
+    - { date: "1969", texte: "Fondation, à la suite de la SFIO.", sources: [fi-parti-ps] }
+    - { date: "1971", texte: "Congrès d'Épinay, avec François Mitterrand.", sources: [fi-parti-ps] }
+    - { date: "2018", texte: "Olivier Faure devient premier secrétaire.", sources: [ps-faure] }
+    - { date: "Juin 2025", texte: "Il est réélu au congrès de Nancy.", sources: [fi-parti-ps] }
+    - { date: "Octobre 2026", texte: "Primaire de la gauche sociale-démocrate : Raphaël Glucksmann est désigné.", sources: [fi-parti-ps] }
   positionnement: "franceinfo le situe du centre gauche à la gauche."
   idees: "La social-démocratie et la social-écologie."
   origine: "Fondé en 1969 pour succéder à la SFIO, puis structuré par François Mitterrand au congrès d'Épinay en 1971."
@@ -48,6 +88,14 @@ fiches:
   vote_simplification: { pour: 0, contre: 67, abstention: 1 }
   vote_sources: [an-scrutin-6184]
 - parti: lr
+  fondation: "2015"
+  fondateur: "Nicolas Sarkozy"
+  anciens_noms: null
+  site: "https://republicains.fr/"
+  chronologie:
+    - { date: "2015", texte: "Les Républicains succèdent à l'UMP.", sources: [fi-parti-lr] }
+    - { date: "Mai 2025", texte: "Bruno Retailleau est élu président.", sources: [fi-parti-lr] }
+    - { date: "Avril 2026", texte: "Les adhérents l'investissent pour la présidentielle.", sources: [fi-parti-lr] }
   positionnement: "franceinfo le présente comme la principale formation de la droite traditionnelle."
   idees: "Un héritage revendiqué du gaullisme, du libéralisme et de la démocratie chrétienne."
   origine: "Fondés en 2015 par Nicolas Sarkozy pour succéder à l'UMP."
@@ -59,6 +107,16 @@ fiches:
   vote_simplification: { pour: 43, contre: 0, abstention: 3 }
   vote_sources: [an-scrutin-6184]
 - parti: ecologistes
+  fondation: "1984 (Les Verts)"
+  fondateur: null
+  anciens_noms: "Les Verts (1984), Europe Écologie-Les Verts (2010)"
+  site: "https://lesecologistes.fr/"
+  chronologie:
+    - { date: "1984", texte: "Fondation des Verts.", sources: [fi-parti-ecologistes] }
+    - { date: "2010", texte: "Le parti devient Europe Écologie-Les Verts.", sources: [fi-parti-ecologistes] }
+    - { date: "Décembre 2022", texte: "Marine Tondelier devient secrétaire nationale.", sources: [fi-parti-ecologistes] }
+    - { date: "Octobre 2023", texte: "Il prend le nom Les Écologistes.", sources: [fi-parti-ecologistes] }
+    - { date: "Décembre 2026", texte: "Les adhérents approuvent un accord de coalition avec La France insoumise.", sources: [eco-accord] }
   positionnement: "franceinfo les situe à gauche."
   idees: "L'écologie politique."
   origine: "Issus du mouvement des Verts fondé en 1984, devenu Europe Écologie-Les Verts en 2010, puis Les Écologistes en octobre 2023."
@@ -70,6 +128,15 @@ fiches:
   vote_simplification: { pour: 0, contre: 38, abstention: 0 }
   vote_sources: [an-scrutin-6184]
 - parti: modem
+  fondation: "2007"
+  fondateur: null
+  anciens_noms: null
+  site: "https://www.mouvementdemocrate.fr/"
+  chronologie:
+    - { date: "2007", texte: "Naissance du MoDem, dans les traces de l'UDF.", sources: [fi-parti-modem] }
+    - { date: "2007", texte: "Trois députés élus aux législatives.", sources: [fi-parti-modem] }
+    - { date: "2012", texte: "François Bayrou obtient 9,13 % à la présidentielle.", sources: [fi-parti-modem] }
+    - { date: "2017", texte: "Pas de candidat : soutien à Emmanuel Macron.", sources: [fi-parti-modem] }
   positionnement: "franceinfo le décrit comme un parti centriste."
   idees: "Le centrisme."
   origine: "Né en 2007, dans les traces de l'UDF."
@@ -81,6 +148,14 @@ fiches:
   vote_simplification: { pour: 25, contre: 2, abstention: 2 }
   vote_sources: [an-scrutin-6184]
 - parti: horizons
+  fondation: "9 octobre 2021"
+  fondateur: "Édouard Philippe"
+  anciens_noms: null
+  site: "https://horizonsleparti.fr/"
+  chronologie:
+    - { date: "9 octobre 2021", texte: "Édouard Philippe lance le parti au Havre.", sources: [fi-horizons-creation] }
+    - { date: "Septembre 2024", texte: "Il devient le candidat du parti pour 2027.", sources: [fi-parti-horizons] }
+    - { date: "1er octobre 2026", texte: "Christophe Béchu prend la tête du parti.", sources: [fi-parti-horizons] }
   positionnement: "franceinfo le situe au centre droit."
   idees: "Un pôle modéré, libéral et réformiste, appuyé sur des élus locaux."
   origine: "Créé par Édouard Philippe après son passage à Matignon (2017-2020)."

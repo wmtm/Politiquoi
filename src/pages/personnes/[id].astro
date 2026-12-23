@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import Src from '../../components/Src.astro';
+import { partis, personnes } from '../../lib/contenu.ts';
+import { l, dateFr } from '../../lib/liens.ts';
+export const getStaticPaths = () => personnes.personnes.map((p) => ({ params: { id: p.id } }));
+const g = personnes.personnes.find((x) => x.id === Astro.params.id)!;
+const p = partis.find((x) => x.id === g.parti)!;
+---
+<Base titre={g.nom} description={`${g.nom} : rôles publics documentés et sources.`} univers="partis">
+  <article class="page"><div class="lire pile etire">
+    <p><a class="retour" href={l(`partis/${p.id}/`)}>{p.nom}</a></p>
+    <h1>{g.nom}</h1>
+    <p class="petit doux">Fiche vérifiée le {dateFr(personnes.verifie_le)}. Seulement des rôles publics, rien de privé.</p>
+    <section><h2>Ses rôles</h2><ul>{g.roles.map((r) => <li>{r}.</li>)}</ul><p><Src ids={g.sources} claim={`Rôles de ${g.nom}`} /></p></section>
+    <section><h2>Parcours, actions et déclarations</h2><p><em>Information non documentée à ce jour : formation, métier, responsabilités passées, votes individuels et prises de position.</em></p></section>
+    <section><h2>Controverses</h2><p><em>Pas encore rédigé. Aucune absence de texte ici ne vaut jugement, dans un sens ou dans l'autre.</em></p></section>
+  </div></article>
+</Base>
+<style>h1 { overflow-wrap: anywhere; font-size: clamp(30px, 6vw, 60px); } h2 { font-size: 26px; margin-bottom: 8px; }</style>

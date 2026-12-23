@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Src from '../../components/Src.astro';
+import Points from '../../components/Points.astro';
 import { hemicycle, partis } from '../../lib/contenu.ts';
 import { sieges } from '../../lib/comparer.ts';
 import { l, dateFr } from '../../lib/liens.ts';
@@ -15,12 +16,13 @@ const mots = [
   ['Un gouvernement', "Le Premier ministre et les ministres. Ils sont nommés, pas élus à ces postes."],
 ];
 ---
-<Base titre="Les partis" description="Les huit partis comparés, la règle de sélection et ses limites." univers="compare">
+<Base titre="Les partis" description="Les huit partis comparés, la règle de sélection et ses limites." univers="partis">
   <section class="bande f-peche"><div class="large tete" style="margin:0 auto"><h1>Les partis</h1><p class="intro">Une règle simple : le parti principal de chacun des huit plus grands groupes de l'Assemblée nationale. Pas ceux qu'on préfère, pas ceux qui font le plus de bruit.</p><p><Src ids={hemicycle.sources} claim="Taille des groupes parlementaires" /></p></div></section>
   <section class="bande"><div class="large">
     <ul class="liste">{alpha.map((p) => <li><i style={`background:${p.couleur}`}></i><h2><a href={l(`partis/${p.id}/`)}>{p.nom}</a></h2><p>{p.lien}</p><p class="n"><strong>{sieges(p.groupe)}</strong> députés dans ce groupe</p><a href={l(`qui-pense-quoi/?vue=detaillee&partis=${p.id},${alpha.find((x) => x.id !== p.id)!.id}`)}>Voir ses positions</a></li>)}</ul>
     <p class="petit doux" style="margin-top:26px">Ordre alphabétique. Effectifs au {dateFr(hemicycle.date)}, apparentés compris.</p>
   </div></section>
+  <section class="bande" id="assemblee"><div class="large"><div class="tete"><h2>L'Assemblée en 577 sièges</h2><p>Chaque point est un siège. Choisis des groupes pour voir ce qu'ils pèsent. Additionner n'est pas s'allier.</p></div><Points depart="hemicycle" /></div></section>
   <section class="bande f-papier"><div class="large duo">
     <div class="tete"><h2>Les limites de cette règle</h2><p>Elle mesure le poids à l'Assemblée, pas le nombre d'adhérents, d'élus locaux ou de voix. Un parti bien représenté au Sénat ou au Parlement européen peut passer à côté. Et la liste changera si les groupes changent : le site refuse de se construire tant qu'elle n'est pas à jour.</p></div>
     <div class="tete"><h2>Et les autres ?</h2><p>Trois groupes de l'Assemblée ne sont pas dans la comparaison : {autres.map((g) => `${g.nom} (${g.sieges})`).join(', ')}. D'autres partis n'ont pas de groupe du tout. Une fiche leur sera consacrée, avec les mêmes questions.</p></div>

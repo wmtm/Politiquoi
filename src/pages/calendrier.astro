@@ -9,9 +9,9 @@ const dates = [...calendrier.dates].sort((a, b) => a.date.localeCompare(b.date))
 const mois = [...new Set(dates.map((d) => d.date.slice(0, 7)))];
 const titre = (m: string) => { const t = dateFr(m); return t[0]!.toUpperCase() + t.slice(1); };
 ---
-<Base titre="Les dates qui comptent" description="Les rendez-vous politiques et économiques à venir, avec ce qui est sûr et ce qui peut bouger." univers="informe">
+<Base titre="Les dates qui comptent" description="Les rendez-vous politiques et économiques à venir, avec ce qui est sûr et ce qui peut bouger." univers="actu">
   <div class="page"><div class="large">
-    <a class="retour" href="../informe/">‹ Je m'informe</a>
+    <a class="retour" href="../actu/">‹ L'actu</a>
     <div class="lire">
       <h1>Les dates qui comptent</h1>
       <p class="gros-texte" style="margin:14px 0 22px">Certaines sont sûres. D'autres peuvent encore bouger. On te le dit à chaque fois.</p>

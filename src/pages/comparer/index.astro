@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import Src from '../../components/Src.astro';
+import { debat, partis, themes, sources } from '../../lib/contenu.ts';
+import { l, dateFr } from '../../lib/liens.ts';
+const theme = themes.find((t) => t.id === 'climat-energie')!;
+const alpha = [...partis].sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+const debatDe: Record<string, string[]> = { reacteurs: ['d-reacteurs'], renouvelables: ['d-financement', 'd-cent'] };
+const sujets = [...theme.questions.map((q) => ({ id: q.id, question: q.question })), { id: 'smic', question: debat.titre }].map((s) => ({ ...s, lignes: alpha.map((p) => {
+  const x = s.id === 'smic' ? debat.positions.find((y) => y.parti === p.id)! : theme.positions.find((y) => y.parti === p.id && y.question === s.id)!;
+  const args = theme.debats.filter((d) => debatDe[s.id]?.includes(d.id)).flatMap((d) => [...d.pour, ...d.contre]).filter((a) => a.qui === p.nom);
+  const doc = x.etat === 'aucune' ? null : x;
+  return { p, doc, args, verifie: doc ? dateFr(doc.sources.map((id) => sources.find((q) => q.id === id)!.consulte_le).sort().at(-1)!) : null };
+}) }));
+const AUTRES = ['Objectif visé', 'Mécanisme', 'Objectifs chiffrés', 'Coût estimé', 'Financement', 'Calendrier', 'Conditions juridiques', 'Critiques documentées', 'Effets indirects possibles'];
+---
+<Base titre="Même sujet, différentes solutions" description="Comparer les propositions documentées de huit partis, sujet par sujet. Sans note ni classement." univers="partis">
+  <div class="page"><div class="large pile etire" id="cmp" data-niveau="1">
+    <h1>👀 Même sujet, différentes solutions.</h1>
+    <p class="gros-texte">Choisis un sujet et au moins deux partis. Pas de gagnant, pas de note. Une fiche plus longue ne veut pas dire une meilleure idée.</p>
+    <p class="rang"><label>Le sujet <select data-sujet>{sujets.map((s) => <option value={s.id}>{s.question}</option>)}</select></label></p>
+    <fieldset><legend>Les partis affichés</legend>{alpha.map((p) => <label class="coche"><input type="checkbox" value={p.id} checked /> {p.nom}</label>)}</fieldset>
+    <div class="puces" role="group" aria-label="Niveau de lecture">{[['1', '⚡ Express'], ['2', '💡 Comprendre'], ['3', '🔍 En détail']].map(([n, t]) => <button type="button" class="puce" data-n={n} aria-pressed={n === '1' ? 'true' : 'false'}>{t}</button>)}</div>
+    <p><button type="button" class="puce" data-masque aria-pressed="false">🙈 Masquer les noms</button></p>
+    <p data-avis hidden class="petit">Noms masqués et ordre mélangé. Seule l'idée en une phrase reste visible, pour ne rien dévoiler. Un exercice pour réfléchir, pas un test d'affinité.</p>
+    {sujets.map((s, i) => (
+      <section data-s={s.id} hidden={i > 0}><h2>{s.question}</h2>
+        <ul class="cartes">{s.lignes.map(({ p, doc, args, verifie }) => (
+          <li data-parti={p.id} style={`--c:${p.couleur}`}>
+            <h3><a href={l(`partis/${p.id}/`)}>{p.nom}</a><span class="anonyme"></span></h3>
+            <p class="idee">{doc ? doc.resume : <em>Position non documentée à ce jour.</em>}</p>
+            {doc && <div class="n2"><p>{doc.detail}</p>{args.map((a) => <p><b>Argument avancé :</b> {a.texte}</p>)}</div>}
+            {doc && <div class="n3"><dl>{AUTRES.map((a) => <div><dt>{a}</dt><dd>Non documenté ici.</dd></div>)}</dl></div>}
+            {doc && <p class="petit source"><Src ids={[...doc.sources, ...args.flatMap((a) => a.sources)]} claim={`${p.nom} : ${doc.resume}`} /> Vérifié le {verifie}.</p>}
+          </li>))}
+        </ul>
+      </section>))}
+    <p><a href={l('qui-pense-quoi/')}>La grille complète, sur le climat et l'énergie</a></p>
+  </div></div>
+</Base>
+<script>
+  const z = document.getElementById('cmp')!, sel = z.querySelector<HTMLSelectElement>('[data-sujet]')!;
+  const cases = [...z.querySelectorAll<HTMLInputElement>('fieldset input')], masque = z.querySelector<HTMLButtonElement>('[data-masque]')!;
+  const voulus = new URLSearchParams(location.search).get('partis')?.split(',');
+  if (voulus) for (const c of cases) c.checked = voulus.includes(c.value);
+  const maj = () => {
+    for (const s of z.querySelectorAll<HTMLElement>('[data-s]')) s.hidden = s.dataset.s !== sel.value;
+    const oui = new Set(cases.filter((c) => c.checked).map((c) => c.value));
+    for (const li of z.querySelectorAll<HTMLElement>('[data-parti]')) li.hidden = !oui.has(li.dataset.parti!);
+  };
+  sel.addEventListener('change', maj);
+  for (const c of cases) c.addEventListener('change', maj);
+  for (const b of z.querySelectorAll<HTMLButtonElement>('[data-n]')) b.addEventListener('click', () => {
+    z.dataset.niveau = b.dataset.n;
+    for (const x of z.querySelectorAll<HTMLButtonElement>('[data-n]')) x.ariaPressed = String(x === b);
+  });
+  const ordre = [...z.querySelectorAll('ul.cartes')].map((ul) => [ul, [...ul.children]] as const);
+  masque.addEventListener('click', () => {
+    const cache = masque.ariaPressed !== 'true';
+    masque.ariaPressed = String(cache); masque.textContent = cache ? '👀 Révéler les partis' : '🙈 Masquer les noms';
+    z.classList.toggle('masque', cache); z.querySelector<HTMLElement>('[data-avis]')!.hidden = !cache;
+    for (const [ul, lis] of ordre) {
+      const l = [...lis];
+      if (cache) for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j]!, l[i]!]; }
+      ul.append(...l);
+      let n = 0;
+      for (const li of l as HTMLElement[]) li.querySelector('.anonyme')!.textContent = li.hidden ? '' : `Proposition ${String.fromCharCode(65 + n++)}`;
+    }
+  });
+  maj();
+</script>
+<style>
+  h1 { font-size: clamp(30px, 5vw, 54px); } h2 { font-size: clamp(22px, 3vw, 32px); margin-bottom: 12px; }
+  select { max-width: 100%; min-height: 46px; border: var(--bord); border-radius: 12px; background: var(--papier); padding: 6px 10px; }
+  fieldset { border: var(--bord); border-radius: 14px; display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 10px 14px; } .coche { display: inline-flex; gap: 6px; align-items: center; min-height: 40px; }
+  .cartes { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 12px; align-items: start; }
+  .cartes li { margin: 0; background: var(--papier); border: var(--bord); border-top: 7px solid var(--c); border-radius: 14px; padding: 14px 16px; } .cartes h3 { font-size: 20px; } .idee { font-weight: 700; margin: 8px 0; }
+  dl div { border-top: var(--bord); padding: 5px 0; } dt { font-weight: 700; font-size: 15px; } dd { margin: 0; font-size: 15px; color: var(--doux); }
+  .n2, .n3, .anonyme { display: none; }
+  #cmp:is([data-niveau='2'], [data-niveau='3']) .n2, #cmp[data-niveau='3'] .n3 { display: block; }
+  #cmp.masque li { border-top-color: var(--doux); } #cmp.masque h3 a, #cmp.masque .n2, #cmp.masque .n3, #cmp.masque .source, #cmp.masque fieldset { display: none; } #cmp.masque .anonyme { display: inline; }
+</style>

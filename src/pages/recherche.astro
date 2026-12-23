@@ -5,7 +5,7 @@ import { dico, recherche, sujets } from '../lib/contenu.ts';
 const index = [
   ...recherche,
   ...dico.map((d) => ({ titre: `Le dico : ${d.mot}`, vers: `dico/#${d.id}`, mots: d.def })),
-  ...sujets.filter((s) => !s.pret).map((s) => ({ titre: `${s.nom} : dossier en préparation`, vers: 'questionne/', mots: ({ retraites: 'retraite age depart 62 64 pension', 'impots-dette': 'dette deficit impot taxe budget argent 100 euros', 'pouvoir-achat': 'pouvoir achat salaire smic inflation prix courses', immigration: 'immigration immigre etranger asile frontiere integration' } as Record<string, string>)[s.id] ?? s.nom })),
+  ...sujets.filter((s) => !s.pret).map((s) => ({ titre: `${s.nom} : dossier en préparation`, vers: 'debats/', mots: ({ retraites: 'retraite age depart 62 64 pension', 'impots-dette': 'dette deficit impot taxe budget argent 100 euros', 'pouvoir-achat': 'pouvoir achat salaire smic inflation prix courses', immigration: 'immigration immigre etranger asile frontiere integration' } as Record<string, string>)[s.id] ?? s.nom })),
 ];
 const exemples = ["Pourquoi l'électricité coûte cher ?", 'Qui veut arrêter les éoliennes ?', "C'est quoi un décret ?", 'Qui a la majorité ?'];
 ---

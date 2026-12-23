@@ -1,6 +1,6 @@
-# "The informed citizen's toolkit": proposal awaiting approval (23 December 2026)
+# "The informed citizen's toolkit": approved; phase 1 built (23 December 2026)
 
-Mockups: a homepage and one party profile (Horizons, first alphabetically). Nothing below is built yet.
+Built in phase 1: menu, homepage, profile template with timelines, people pages, comparator, commitment tracker, figures, a first « Avant de voter » page. Not built: party inclusion rule (still eight), photos and logos, supporters-and-critics research, controversies, 22 of the 25 topics.
 
 ## Proposed sitemap
 

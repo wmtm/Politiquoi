@@ -2,6 +2,8 @@
 
 Approved and deployed on 23 December 2026. Each push to the branch now updates the public site.
 
+Phase 1 of the toolkit (see refonte-boite-a-outils.md) was built the same day.
+
 ## Reused
 Three news entries, the 577-seat hemicycle, party positions (climate, SMIC), the SMIC and three energy debates, the SMIC iceberg, déclics, calendar, true/false quiz, left/right lesson.
 

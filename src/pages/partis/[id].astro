@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Src from '../../components/Src.astro';
-import { debat, fiches, partis, themes } from '../../lib/contenu.ts';
+import { debat, fiches, partis, personnes, themes } from '../../lib/contenu.ts';
 import { sieges } from '../../lib/comparer.ts';
 import { l, dateFr } from '../../lib/liens.ts';
 
@@ -10,52 +10,100 @@ const p = partis.find((x) => x.id === Astro.params.id)!;
 const f = fiches.fiches.find((x) => x.parti === p.id)!;
 const theme = themes.find((t) => t.id === 'climat-energie')!;
 const positions = [
-  ...theme.questions.map((q) => ({ question: q.question, x: theme.positions.find((y) => y.parti === p.id && y.question === q.id) })),
-  { question: debat.titre, x: debat.positions.find((y) => y.parti === p.id) },
-].map(({ question, x }) => ({ question, resume: x && x.etat !== 'aucune' ? x.resume : null, detail: x && x.etat !== 'aucune' ? x.detail : '', sources: x && x.etat !== 'aucune' ? x.sources : [] }));
-const toutes = [...new Set([...f.identite_sources, ...f.figures_sources, ...f.vote_sources, ...positions.flatMap((x) => x.sources)])];
-const autres = [...partis].filter((x) => x.id !== p.id).sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+  ...theme.questions.map((q) => ({ court: q.court, x: theme.positions.find((y) => y.parti === p.id && y.question === q.id)! })),
+  { court: 'SMIC', x: debat.positions.find((y) => y.parti === p.id)! },
+].map(({ court, x }) => (x.etat === 'aucune' ? null : { court, resume: x.resume, detail: x.detail, origine: x.origine, sources: x.sources })).filter((x) => x !== null);
+// Une case n'est pleine que si nous avons de quoi la remplir.
+const sujets: [string, string[]][] = [['Économie', []], ['Fiscalité', []], ['Dépenses publiques', []], ['Dette publique', []], ["Pouvoir d'achat", []], ['Emploi', []], ['Salaire minimum', ['SMIC']], ['Protection sociale', []], ['Retraites', []], ['Éducation', []], ['Santé', []], ['Logement', []], ['Immigration', []], ['Intégration', []], ['Sécurité', []], ['Justice', []], ['Climat', ['Sortie des fossiles', 'Financement']], ['Énergie', ['Nouveaux réacteurs', 'Éolien et solaire']], ['Agriculture', []], ['Union européenne', []], ['Relations internationales', []], ['Défense', []], ['Libertés individuelles', []], ['Institutions démocratiques', []], ['Numérique et IA', []]];
+const couverts = sujets.map(([nom, cles]) => ({ nom, items: positions.filter((x) => cles.includes(x.court)) }));
+const gens = personnes.personnes.filter((x) => x.parti === p.id);
+const arguments_ = theme.debats.flatMap((d) => [...d.pour.map((a) => ({ ...a, cote: `Pour : ${d.titre.toLowerCase()}` })), ...d.contre.map((a) => ({ ...a, cote: `Contre : ${d.titre.toLowerCase()}` }))]).filter((a) => a.qui === p.nom);
+const toutes = [...new Set([...f.identite_sources, ...f.figures_sources, ...f.vote_sources, ...f.chronologie.flatMap((x) => x.sources), ...positions.flatMap((x) => x.sources)])];
+const autres = partis.filter((x) => x.id !== p.id).sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
 const v = f.vote_simplification;
-const rubriques = [['resume', 'En 30 secondes'], ['origine', "D'où vient ce parti ?"], ['idees', 'Ses grandes idées'], ['figures', 'Ses figures politiques'], ['propose', "Ce qu'il propose"], ['vote', "Ce qu'il a voté"], ['soutiens', 'Ce que ses soutiens mettent en avant'], ['critiques', 'Les principales critiques documentées'], ['evolutions', 'Les évolutions de ses positions'], ['sources', 'Les sources'], ['comparer', 'Comparer avec un autre parti']];
+const nd = 'Information non documentée à ce jour.';
+const identite: [string, string | null][] = [['Nom officiel', `${p.nom} (${p.sigle})`], ['Logo', null], ['Fondation', f.fondation], ['Fondateur', f.fondateur], ['Noms précédents', f.anciens_noms], ['Direction', `${f.direction.nom}, ${f.direction.role}`], ["À l'Assemblée", `${sieges(p.groupe)} députés dans le groupe auquel il appartient. ${p.lien}`], ['Alliances électorales', null], ['Affiliation européenne', null]];
+const origine: Record<string, string> = { parti: 'document du parti', groupe: 'groupe parlementaire', campagne: 'campagne présidentielle', travail: 'document de travail', elu: 'un élu, pas le parti', presse: 'annonce rapportée par la presse' };
+const ETAPES = [['annonce', 'Annoncé'], ['programme', 'Au programme'], ['propose', 'Proposé'], ['vote', 'Voté'], ['adopte', 'Adopté'], ['applique', 'Appliqué']] as const;
+const atteinte = (x: (typeof positions)[number], e: string) => e === 'annonce' || (e === 'programme' && (x.origine === 'parti' || x.origine === 'campagne')) || f.suivi.some((s) => s.sujet === x.court && s.etape === e);
+const rubriques = [['resume', '⚡ En 30 secondes'], ['identite', "🪪 Carte d'identité"], ['histoire', '🕰️ Son histoire'], ['visages', '👥 Les visages'], ['idees', '🧭 Ses grandes idées'], ['programme', '📋 Son programme'], ['vote', "🗳️ Ce qu'il a voté"], ['suivi', '🔄 Dit / Proposé / Voté / Fait'], ['arguments', '⚖️ Soutiens et critiques'], ['controverses', '🔍 Controverses'], ['consequences', '🧊 Conséquences'], ['sources', '📚 Sources']];
 const titre = (id: string) => rubriques.find((r) => r[0] === id)![1];
-const vide = "Pas encore documenté. Nous préférons le dire plutôt que de le remplir de mémoire.";
 ---
-<Base titre={p.nom} description={`${p.nom} : origine, idées, figures, propositions et votes, avec les sources.`} univers="compare">
+<Base titre={p.nom} description={`${p.nom} : histoire, visages, idées, propositions et votes, avec les sources.`} univers="partis">
   <article class="page"><div class="lire pile etire">
     <p><a class="retour" href={l('partis/')}>Tous les partis</a></p>
     <h1 style={`border-left:12px solid ${p.couleur};padding-left:16px`}>{p.nom}</h1>
     <p class="petit doux">Fiche vérifiée le {dateFr(fiches.verifie_le)}. Les mêmes rubriques pour les huit partis.</p>
     <nav aria-label="Dans cette fiche"><details><summary>Dans cette fiche : {rubriques.length} rubriques</summary><p class="puces">{rubriques.map(([id, n]) => <a class="puce" href={`#${id}`}>{n}</a>)}</p></details></nav>
 
-    <section id="resume" class="carte f-papier"><h2>{titre('resume')}</h2>
+    <section id="resume" class="carte f-encre"><h2>{titre('resume')}</h2>
+      <p>{f.origine} {f.idees}</p>
       <p>{f.positionnement} C'est le classement d'un média, pas forcément celui du parti. <Src ids={f.identite_sources} claim={f.positionnement} /></p>
-      <p>À sa tête : <b>{f.direction.nom}</b>, {f.direction.role}. {sieges(p.groupe)} députés dans le groupe auquel il appartient. {p.lien}</p>
+      <p>À sa tête : <b>{f.direction.nom}</b>. {sieges(p.groupe)} députés dans son groupe à l'Assemblée.</p>
     </section>
-    <section id="origine"><h2>{titre('origine')}</h2><p>{f.origine} <Src ids={f.identite_sources} claim={f.origine} /></p></section>
-    <section id="idees"><h2>{titre('idees')}</h2><p>{f.idees} <Src ids={f.identite_sources} claim={f.idees} /></p><p class="doux">Ses priorités pour 2027, dans ses propres mots, restent à documenter.</p></section>
-    <section id="figures"><h2>{titre('figures')}</h2>
-      <ul><li><b>{f.direction.nom}</b> : {f.direction.role}.</li><li><b>{f.president_groupe}</b> : préside le groupe à l'Assemblée.</li><li><b>Présidentielle 2027 :</b> {f.candidat ?? "Nous n'avons pas trouvé de candidature."}</li></ul>
-      <p><Src ids={f.figures_sources} claim={`Figures : ${p.nom}`} /></p>
+
+    <section id="identite"><h2>{titre('identite')}</h2>
+      <table>{identite.map(([a, b]) => <tr><th scope="row">{a}</th><td>{b ?? <em>{a === 'Logo' ? "Pas affiché : droits d'usage à vérifier." : nd}</em>}</td></tr>)}
+        <tr><th scope="row">Site officiel</th><td>{f.site ? <a href={f.site} rel="noopener">{new URL(f.site).hostname}</a> : <em>{nd}</em>}</td></tr></table>
+      <p><Src ids={[...f.identite_sources, ...f.figures_sources.filter((x) => !f.identite_sources.includes(x))]} claim={`Carte d'identité : ${p.nom}`} /></p>
     </section>
-    <section id="propose"><h2>{titre('propose')}</h2>
-      <p class="doux">Positions documentées sur les sujets déjà traités ici. Ce que dit un élu seul est signalé comme tel.</p>
-      {positions.map((x) => <details><summary>{x.question}</summary>{x.resume ? <p><b>{x.resume}</b> {x.detail} <Src ids={x.sources} claim={x.resume} /></p> : <p><em>Rien trouvé à ce jour.</em></p>}</details>)}
+
+    <section id="histoire"><h2>{titre('histoire')}</h2>
+      <ol class="frise">{f.chronologie.map((e) => <li><b>{e.date}</b><p>{e.texte} <Src ids={e.sources} claim={e.texte} /></p></li>)}</ol>
+      <p class="petit doux">Une histoire partielle : résultats électoraux, passages au gouvernement, grandes réformes et divisions restent à documenter. Les membres d'aujourd'hui ne défendent pas forcément les positions d'hier.</p>
     </section>
+
+    <section id="visages"><h2>{titre('visages')}</h2>
+      <ul class="visages">{gens.map((g) => <li><a href={l(`personnes/${g.id}/`)}><span class="av" aria-hidden="true">{g.nom.split(/[ -]/).map((m) => m[0]).join('').slice(0, 2)}</span><b>{g.nom}</b><span>{g.roles[0]}</span></a></li>)}</ul>
+    </section>
+
+    <section id="idees"><h2>{titre('idees')}</h2>
+      <p>{couverts.length} sujets, les mêmes pour tous. {couverts.filter((c) => c.items.length).length} sont documentés ici pour ce parti.</p>
+      {couverts.filter((c) => c.items.length).map((c) => <details><summary>{c.nom}</summary>{c.items.map((x) => <p><b>{x.court} :</b> {x.resume} {x.detail} <span class="petit doux">({origine[x.origine]})</span> <Src ids={x.sources} claim={x.resume} /></p>)}</details>)}
+      <details><summary>Les sujets sans position documentée</summary><p>Position non documentée à ce jour. Cela ne veut dire ni opposition ni indifférence.</p><p class="puces">{couverts.filter((c) => !c.items.length).map((c) => <span class="vide">{c.nom}</span>)}</p></details>
+    </section>
+
+    <section id="programme"><h2>{titre('programme')}</h2>
+      {positions.map((x) => <details><summary>{x.court} : {x.resume}</summary>
+        <table>
+          <tr><th scope="row">La proposition</th><td>{x.detail}</td></tr>
+          <tr><th scope="row">D'où elle vient</th><td>{origine[x.origine]} <Src ids={x.sources} claim={x.resume} /></td></tr>
+          {['Le problème visé', 'Qui serait concerné', 'Comment ça marcherait', 'Calendrier', 'Financement', 'Objectif chiffré', 'Changement de loi ou de Constitution'].map((a) => <tr><th scope="row">{a}</th><td><em>Non détaillé ici à ce jour.</em></td></tr>)}
+        </table></details>)}
+      {!positions.length && <p><em>{nd}</em></p>}
+    </section>
+
     <section id="vote"><h2>{titre('vote')}</h2>
-      <p>Projet de loi de simplification de la vie économique, vote du 14 avril 2026 sur tout le texte (il supprimait entre autres les zones à faibles émissions). Vote des députés du <b>groupe</b> auquel le parti appartient :</p>
+      <h3>Simplification de la vie économique, 14 avril 2026</h3>
+      <p>Vote sur tout le texte, qui supprimait entre autres les zones à faibles émissions. Vote des députés du <b>groupe</b> auquel le parti appartient :</p>
       <p class="voix"><span><b>{v.pour}</b> pour</span><span><b>{v.contre}</b> contre</span><span><b>{v.abstention}</b> abstention</span></p>
-      <p class="petit">Un groupe n'est pas un parti, et un vote sur une loi entière ne dit pas ce que chacun pense de chaque mesure. Les autres votes restent à documenter. <Src ids={f.vote_sources} claim={`Vote du groupe : ${v.pour} pour, ${v.contre} contre, ${v.abstention} abstentions`} /></p>
+      <p><b>Résultat : adopté</b> (275 pour, 225 contre). Le Conseil constitutionnel a ensuite retiré la suppression des ZFE. <Src ids={f.vote_sources} claim={`Vote du groupe : ${v.pour} pour, ${v.contre} contre, ${v.abstention} abstentions`} /></p>
+      <p class="petit">Voter contre un texte entier ne veut pas dire s'opposer à chacune de ses mesures. Les autres votes restent à documenter.</p>
     </section>
-    <section id="soutiens"><h2>{titre('soutiens')}</h2><p><em>{vide}</em></p></section>
-    <section id="critiques"><h2>{titre('critiques')}</h2><p><em>{vide}</em></p></section>
-    <section id="evolutions"><h2>{titre('evolutions')}</h2><p><em>{vide}</em></p></section>
+
+    <section id="suivi"><h2>{titre('suivi')}</h2>
+      {positions.map((x) => <div class="suivi"><p><b>{x.resume}</b> <span class="petit doux">{x.court}</span></p><ol>{ETAPES.map(([e, n]) => <li class={atteinte(x, e) ? 'ok' : ''}>{atteinte(x, e) ? '✓ ' : ''}{n}<span class="sr">{atteinte(x, e) ? ' : établi' : ' : non établi'}</span></li>)}</ol>{f.suivi.filter((s) => s.sujet === x.court).map((s) => <p class="petit">{s.texte} <Src ids={s.sources} claim={s.texte} /></p>)}</div>)}
+      <p class="petit doux">En pointillé : non établi à ce jour. Une promesse non tenue peut avoir bien des raisons : pas de majorité, négociations, droit, budget, circonstances. Une case vide n'accuse personne.</p>
+    </section>
+
+    <section id="arguments"><h2>{titre('arguments')}</h2>
+      {arguments_.length ? <Fragment><h3>Ce que le parti met en avant</h3>{arguments_.map((a) => <p><b>{a.cote}.</b> {a.texte} <Src ids={a.sources} claim={a.texte} /></p>)}</Fragment> : <p><em>Arguments du parti : à documenter.</em></p>}
+      <p><em>Les arguments de ses critiques, avec leurs preuves, sont à documenter.</em></p>
+    </section>
+    <section id="controverses"><h2>{titre('controverses')}</h2><p><em>Pas encore rédigé. Toute controverse sera présentée avec son statut exact (allégation, enquête, jugement, appel, relaxe), la réponse des personnes concernées et la présomption d'innocence, avec les mêmes critères pour tous.</em></p></section>
+    <section id="consequences"><h2>{titre('consequences')}</h2><p>Pas encore d'analyse propre à ce parti. <a href={l('debats/')}>Voir la face cachée des débats</a></p></section>
     <section id="sources"><h2>{titre('sources')}</h2><p><Src ids={toutes} claim={`Toutes les sources de la fiche ${p.nom}`} /></p></section>
-    <section id="comparer"><h2>{titre('comparer')}</h2><p class="puces">{autres.map((a) => <a class="puce" href={l(`qui-pense-quoi/?vue=detaillee&partis=${p.id},${a.id}`)}>{a.nom}</a>)}</p></section>
+    <section><h2>Comparer avec un autre parti</h2><p class="puces">{autres.map((a) => <a class="puce" href={l(`comparer/?partis=${p.id},${a.id}`)}>{a.nom}</a>)}</p></section>
   </div></article>
 </Base>
 <style>
   h1 { font-size: clamp(30px, 6vw, 64px); overflow-wrap: anywhere; hyphens: auto; }
-  section h2 { font-size: clamp(24px, 3vw, 32px); margin-bottom: 10px; }
+  section h2 { font-size: clamp(24px, 3vw, 32px); margin-bottom: 10px; } summary { padding: 8px 0; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; } th, td { text-align: left; vertical-align: top; padding: 8px 6px; border-bottom: var(--bord); overflow-wrap: anywhere; } th { width: 36%; }
+  .frise { list-style: none; padding: 0; margin: 0 0 12px; border-left: 4px solid var(--violet); } .frise li { padding: 0 0 12px 18px; margin: 0; } .frise b { font: 800 19px var(--titre); }
+  .visages { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 10px; } .visages li { margin: 0; } .visages a { display: grid; gap: 4px; height: 100%; align-content: start; background: var(--papier); border: var(--bord); border-radius: 16px; padding: 14px; text-decoration: none; }
+  .av { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--lin); font: 800 18px var(--titre); }
+  .vide { border: 1.5px dashed var(--doux); color: var(--doux); border-radius: 99px; padding: 4px 11px; font-size: 15px; }
   .voix { display: flex; flex-wrap: wrap; gap: 10px; } .voix span { border: var(--bord); border-radius: 14px; padding: 8px 16px; background: var(--papier); } .voix b { font: 800 28px var(--titre); }
-  summary { padding: 8px 0; font-weight: 700; }
+  .suivi { margin-bottom: 16px; } .suivi ol { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; } .suivi li { margin: 0; border: 2px dashed var(--doux); color: var(--doux); border-radius: 10px; padding: 4px 10px; font-size: 14px; } .suivi li.ok { border: 2px solid var(--encre); color: var(--encre); background: var(--papier); font-weight: 700; }
 </style>

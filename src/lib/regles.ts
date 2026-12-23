@@ -1,7 +1,7 @@
 // Les règles éditoriales que la machine peut vérifier. Elles bloquent la construction du site.
 import type * as C from './contenu.ts';
 
-type Contenu = Pick<typeof C, 'sources' | 'partis' | 'fiches' | 'hemicycle' | 'sujets' | 'dico' | 'actus' | 'manches' | 'themes' | 'lecon' | 'debat' | 'profils' | 'calendrier' | 'declics' | 'vraiFaux'>;
+type Contenu = Pick<typeof C, 'sources' | 'partis' | 'fiches' | 'personnes' | 'chiffres' | 'hemicycle' | 'sujets' | 'dico' | 'actus' | 'manches' | 'themes' | 'lecon' | 'debat' | 'profils' | 'calendrier' | 'declics' | 'vraiFaux'>;
 
 function refsDans(v: unknown, chemin = ''): { chemin: string; id: string }[] {
   if (Array.isArray(v)) return v.flatMap((x, i) => refsDans(x, `${chemin}[${i}]`));
@@ -26,7 +26,7 @@ export function verifier(c: Contenu, pub = false): string[] {
   const parId = new Map(c.sources.map((s) => [s.id, s]));
   if (parId.size !== c.sources.length) e.push('sources : identifiant en double');
 
-  const zones = { groupes: c.hemicycle, actu: c.actus, jeu: c.manches, themes: c.themes, fiches: c.fiches, lecon: c.lecon, debat: c.debat, profils: c.profils, dates: c.calendrier, declics: c.declics, vraiFaux: c.vraiFaux };
+  const zones = { groupes: c.hemicycle, actu: c.actus, jeu: c.manches, themes: c.themes, fiches: c.fiches, personnes: c.personnes, chiffres: c.chiffres, lecon: c.lecon, debat: c.debat, profils: c.profils, dates: c.calendrier, declics: c.declics, vraiFaux: c.vraiFaux };
   for (const [nom, zone] of Object.entries(zones))
     for (const r of refsDans(zone, nom)) if (!parId.has(r.id)) e.push(`${r.chemin} : source inconnue « ${r.id} »`);
 

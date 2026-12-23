@@ -6,7 +6,7 @@ import { actus } from '../lib/contenu.ts';
 import { l, dateFr } from '../lib/liens.ts';
 const teintes = ['f-bleu', 'f-peche', 'f-lavande'];
 ---
-<Base titre="L'actu en clair" description="Ce qui s'est passé, pourquoi ça fait débat, et ce qu'on ne sait pas encore." univers="informe">
+<Base titre="L'actu en clair" description="Ce qui s'est passé, pourquoi ça fait débat, et ce qu'on ne sait pas encore." univers="actu">
   <section class="bande"><div class="large tete" style="margin:0 auto"><h1>L'actu en clair</h1><p class="intro">Ni direct, ni alerte. On attend de comprendre, puis on t'explique.</p></div></section>
   {[...actus].sort((a, b) => b.date.localeCompare(a.date)).map((a, i) => (
     <article id={a.id} class={`bande ${teintes[i % 3]}`}><div class="large">

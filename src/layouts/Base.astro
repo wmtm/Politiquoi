@@ -50,7 +50,7 @@ const donnees = {
           <p class="petit doux">Dernière mise à jour du site : {dateFr(maj)}.</p>
         </div>
         <ul>
-          <li><a href={l('calendrier/')}>Les dates qui comptent</a></li><li><a href={l('dico/')}>Le dico</a></li><li><a href={l('partis/')}>Les partis</a></li><li><a href={l('qui-pense-quoi/')}>Qui pense quoi ?</a></li><li><a href={l('sources/')}>Toutes les sources</a></li>
+          <li><a href={l('calendrier/')}>Les dates qui comptent</a></li><li><a href={l('dico/')}>Le dico</a></li><li><a href={l('comparer/')}>Même sujet, différentes solutions</a></li><li><a href={l('chiffres/')}>La France en chiffres</a></li><li><a href={l('joue/')}>Les jeux</a></li><li><a href={l('sources/')}>Toutes les sources</a></li>
         </ul>
         <ul>
           <li><a href={l('methode/')}>Notre méthode</a></li><li><a href={l('corrections/')}>Journal des corrections</a></li><li><a href={l('a-propos/')}>À propos</a></li><li><a href={l('a-propos/#erreur')}>Signaler une erreur</a></li>
@@ -65,7 +65,7 @@ const donnees = {
     <p id="dit" role="status"></p>
     <template id="outils">
       <ul class="outils">
-        <li><a href={l('calendrier/')}>Les dates qui comptent</a></li><li><a href={l('dico/')}>Le dico</a></li><li><a href={l('mon-dossier/')}>Mes déclics</a></li><li><a href={l('methode/')}>Sources et méthode</a></li><li><a href={l('commencer/')}>M'aider à choisir par où commencer</a></li>
+        <li><a href={l('calendrier/')}>Les dates qui comptent</a></li><li><a href={l('dico/')}>Le dico</a></li><li><a href={l('mon-dossier/')}>Mes déclics</a></li><li><a href={l('joue/')}>Les jeux</a></li><li><a href={l('methode/')}>Sources et méthode</a></li><li><a href={l('commencer/')}>M'aider à choisir par où commencer</a></li>
       </ul>
       <h3 style="margin:24px 0 10px">Lisibilité</h3>
       <div class="rang" role="group" aria-label="Taille du texte">{([[1, 'Normale'], [1.15, 'Grande'], [1.3, 'Très grande']] as const).map(([v, n]) => <button type="button" class="puce" data-taille={v} aria-pressed="false">{n}</button>)}</div>

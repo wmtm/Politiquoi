@@ -14,7 +14,7 @@ const pos = (q: string) => t.positions.filter((p) => p.question === q);
 const compte = (f: (p: (typeof t.positions)[number]) => boolean) => new Set(t.positions.filter(f).map((p) => p.parti)).size;
 const chiffres = compte((p) => p.etat !== 'aucune' && p.indices.includes('chiffre'));
 ---
-<Base titre={t.titre} description="Climat et énergie : les chiffres, les désaccords, les partis et les sources, sans jargon." univers="questionne">
+<Base titre={t.titre} description="Climat et énergie : les chiffres, les désaccords, les partis et les sources, sans jargon." univers="debats">
   <div data-niveau="2" id="dossier">
     <section class="f-menthe ouverture">
       <div class="large">

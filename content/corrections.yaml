@@ -9,3 +9,4 @@
 - { date: 2026-12-23, type: mise-a-jour, texte: "Calendrier : les dates de la présidentielle sont de nouveau discutées, et le débat sur les réseaux sociaux est annoncé à partir de la semaine du 18 janvier." }
 - { date: 2026-12-23, type: mise-a-jour, texte: "Nouvelle page d'accueil : l'actu, les partis et les débats y sont lisibles directement. Les titres de l'actu sont devenus des questions." }
 - { date: 2026-12-23, type: creation, texte: "Une fiche pour chacun des huit partis, avec les mêmes rubriques. Ce qui n'est pas encore documenté est signalé." }
+- { date: 2026-12-23, type: mise-a-jour, texte: "Nouvelle navigation en cinq rubriques, fiches de partis enrichies, pages des figures publiques, comparateur sujet par sujet, chiffres repères et début de « Avant de voter »." }

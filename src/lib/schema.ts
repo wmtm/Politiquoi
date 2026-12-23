@@ -20,10 +20,15 @@ export const Groupes = z.object({
 });
 
 export const Fiches = z.object({ ...editorial, verifie_le: jour, fiches: z.array(z.object({
-  parti: z.string(), positionnement: z.string(), idees: z.string(), origine: z.string(), identite_sources: refs,
+  parti: z.string(), fondation: z.string(), fondateur: z.string().nullable(), anciens_noms: z.string().nullable(), site: z.url().nullable(),
+  chronologie: z.array(z.object({ date: z.string(), texte: z.string(), sources: refs }).strict()).min(1), positionnement: z.string(), idees: z.string(), origine: z.string(), identite_sources: refs,
   direction: z.object({ nom: z.string(), role: z.string() }).strict(), president_groupe: z.string(), candidat: z.string().nullable(), figures_sources: refs,
+  suivi: z.array(z.object({ sujet: z.string(), etape: z.enum(['propose', 'vote', 'adopte', 'applique']), texte: z.string(), sources: refs }).strict()).default([]),
   vote_simplification: z.object({ pour: z.number().int(), contre: z.number().int(), abstention: z.number().int() }).strict(), vote_sources: refs,
 }).strict()) }).strict();
+
+export const Personnes = z.object({ ...editorial, verifie_le: jour, personnes: z.array(z.object({ id: z.string(), nom: z.string(), parti: z.string(), roles: z.array(z.string()).min(1), sources: refs }).strict()) }).strict();
+export const Chiffres = z.object({ ...editorial, verifie_le: jour, chiffres: z.array(z.object({ id: z.string(), valeur: z.string(), nom: z.string(), periode: z.string(), mesure: z.string(), compte: z.string(), limite: z.string(), sources: refs }).strict()) }).strict();
 
 export const Sujet = z.object({ id: z.string(), nom: z.string(), icone: z.string(), teinte: z.string(), pret: z.boolean(), prochain: z.boolean().default(false) }).strict();
 

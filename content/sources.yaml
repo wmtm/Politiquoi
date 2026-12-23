@@ -966,3 +966,20 @@
   publie_le: null
   consulte_le: 2026-12-23
   lecture: original
+- id: fi-horizons-creation
+  titre: "Édouard Philippe : il lance Horizons, son nouveau parti"
+  editeur: franceinfo
+  type: presse
+  url: https://www.franceinfo.fr/elections/presidentielle/edouard-philippe-il-lance-horizons-son-nouveau-parti_4801345.html
+  publie_le: '2021-10-09'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: insee-accueil
+  titre: Indicateurs clés affichés sur la page d'accueil de l'INSEE
+  editeur: INSEE
+  type: statistique
+  url: https://www.insee.fr/fr/accueil
+  publie_le: null
+  consulte_le: 2026-12-23
+  lecture: original
+  limites: La page d'accueil change à chaque publication. Les chiffres sont ceux affichés à la date de consultation.
