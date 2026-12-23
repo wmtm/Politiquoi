@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import Src from '../../components/Src.astro';
+import { debat, fiches, partis, themes } from '../../lib/contenu.ts';
+import { sieges } from '../../lib/comparer.ts';
+import { l, dateFr } from '../../lib/liens.ts';
+
+export const getStaticPaths = () => partis.map((p) => ({ params: { id: p.id } }));
+const p = partis.find((x) => x.id === Astro.params.id)!;
+const f = fiches.fiches.find((x) => x.parti === p.id)!;
+const theme = themes.find((t) => t.id === 'climat-energie')!;
+const positions = [
+  ...theme.questions.map((q) => ({ question: q.question, x: theme.positions.find((y) => y.parti === p.id && y.question === q.id) })),
+  { question: debat.titre, x: debat.positions.find((y) => y.parti === p.id) },
+].map(({ question, x }) => ({ question, resume: x && x.etat !== 'aucune' ? x.resume : null, detail: x && x.etat !== 'aucune' ? x.detail : '', sources: x && x.etat !== 'aucune' ? x.sources : [] }));
+const toutes = [...new Set([...f.identite_sources, ...f.figures_sources, ...f.vote_sources, ...positions.flatMap((x) => x.sources)])];
+const autres = [...partis].filter((x) => x.id !== p.id).sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+const v = f.vote_simplification;
+const rubriques = [['resume', 'En 30 secondes'], ['origine', "D'où vient ce parti ?"], ['idees', 'Ses grandes idées'], ['figures', 'Ses figures politiques'], ['propose', "Ce qu'il propose"], ['vote', "Ce qu'il a voté"], ['soutiens', 'Ce que ses soutiens mettent en avant'], ['critiques', 'Les principales critiques documentées'], ['evolutions', 'Les évolutions de ses positions'], ['sources', 'Les sources'], ['comparer', 'Comparer avec un autre parti']];
+const titre = (id: string) => rubriques.find((r) => r[0] === id)![1];
+const vide = "Pas encore documenté. Nous préférons le dire plutôt que de le remplir de mémoire.";
+---
+<Base titre={p.nom} description={`${p.nom} : origine, idées, figures, propositions et votes, avec les sources.`} univers="compare">
+  <article class="page"><div class="lire pile etire">
+    <p><a class="retour" href={l('partis/')}>Tous les partis</a></p>
+    <h1 style={`border-left:12px solid ${p.couleur};padding-left:16px`}>{p.nom}</h1>
+    <p class="petit doux">Fiche vérifiée le {dateFr(fiches.verifie_le)}. Les mêmes rubriques pour les huit partis.</p>
+    <nav aria-label="Dans cette fiche" class="puces">{rubriques.map(([id, n]) => <a class="puce" href={`#${id}`}>{n}</a>)}</nav>
+
+    <section id="resume" class="carte f-papier"><h2>{titre('resume')}</h2>
+      <p>{f.positionnement} C'est le classement d'un média, pas forcément celui du parti. <Src ids={f.identite_sources} claim={f.positionnement} /></p>
+      <p>À sa tête : <b>{f.direction.nom}</b>, {f.direction.role}. {sieges(p.groupe)} députés dans le groupe auquel il appartient. {p.lien}</p>
+    </section>
+    <section id="origine"><h2>{titre('origine')}</h2><p>{f.origine} <Src ids={f.identite_sources} claim={f.origine} /></p></section>
+    <section id="idees"><h2>{titre('idees')}</h2><p>{f.idees} <Src ids={f.identite_sources} claim={f.idees} /></p><p class="doux">Ses priorités pour 2027, dans ses propres mots, restent à documenter.</p></section>
+    <section id="figures"><h2>{titre('figures')}</h2>
+      <ul><li><b>{f.direction.nom}</b> : {f.direction.role}.</li><li><b>{f.president_groupe}</b> : préside le groupe à l'Assemblée.</li><li><b>Présidentielle 2027 :</b> {f.candidat ?? "Nous n'avons pas trouvé de candidature."}</li></ul>
+      <p><Src ids={f.figures_sources} claim={`Figures : ${p.nom}`} /></p>
+    </section>
+    <section id="propose"><h2>{titre('propose')}</h2>
+      <p class="doux">Positions documentées sur les sujets déjà traités ici. Ce que dit un élu seul est signalé comme tel.</p>
+      {positions.map((x) => <details><summary>{x.question}</summary>{x.resume ? <p><b>{x.resume}</b> {x.detail} <Src ids={x.sources} claim={x.resume} /></p> : <p><em>Rien trouvé à ce jour.</em></p>}</details>)}
+    </section>
+    <section id="vote"><h2>{titre('vote')}</h2>
+      <p>Projet de loi de simplification de la vie économique, vote du 14 avril 2026 sur tout le texte (il supprimait entre autres les zones à faibles émissions). Vote des députés du <b>groupe</b> auquel le parti appartient :</p>
+      <p class="voix"><span><b>{v.pour}</b> pour</span><span><b>{v.contre}</b> contre</span><span><b>{v.abstention}</b> abstention</span></p>
+      <p class="petit">Un groupe n'est pas un parti, et un vote sur une loi entière ne dit pas ce que chacun pense de chaque mesure. Les autres votes restent à documenter. <Src ids={f.vote_sources} claim={`Vote du groupe : ${v.pour} pour, ${v.contre} contre, ${v.abstention} abstentions`} /></p>
+    </section>
+    <section id="soutiens"><h2>{titre('soutiens')}</h2><p><em>{vide}</em></p></section>
+    <section id="critiques"><h2>{titre('critiques')}</h2><p><em>{vide}</em></p></section>
+    <section id="evolutions"><h2>{titre('evolutions')}</h2><p><em>{vide}</em></p></section>
+    <section id="sources"><h2>{titre('sources')}</h2><p><Src ids={toutes} claim={`Toutes les sources de la fiche ${p.nom}`} /></p></section>
+    <section id="comparer"><h2>{titre('comparer')}</h2><p class="puces">{autres.map((a) => <a class="puce" href={l(`qui-pense-quoi/?vue=detaillee&partis=${p.id},${a.id}`)}>{a.nom}</a>)}</p></section>
+  </div></article>
+</Base>
+<style>
+  section h2 { font-size: clamp(24px, 3vw, 32px); margin-bottom: 10px; }
+  .voix { display: flex; flex-wrap: wrap; gap: 10px; } .voix span { border: var(--bord); border-radius: 14px; padding: 8px 16px; background: var(--papier); } .voix b { font: 800 28px var(--titre); }
+  summary { padding: 8px 0; font-weight: 700; }
+</style>

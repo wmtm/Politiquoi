@@ -14,6 +14,7 @@ function lire<T extends z.ZodType>(fichier: string, schema: T): z.infer<T> {
 export const sources = lire('sources.yaml', z.array(S.Source));
 export const partis = lire('partis.yaml', z.array(S.Parti));
 export const hemicycle = lire('groupes.yaml', S.Groupes);
+export const fiches = lire('fiches.yaml', S.Fiches);
 export const sujets = lire('sujets.yaml', z.array(S.Sujet));
 export const dico = lire('dico.yaml', z.array(S.Terme));
 export const actus = lire('actu.yaml', z.array(S.Actu));

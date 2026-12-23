@@ -8,7 +8,7 @@ Three news entries, the 577-seat hemicycle, party positions (climate, SMIC), the
 ## Not built yet
 - News: only three stories, all already in the repository. Needs research and a weekly editorial pass. No "why it matters" text (the card says who is affected) and no separate publication date.
 - Debates: four, three of them on energy. The other suggested questions need research.
-- Parties: monograms instead of logos (usage rights not checked); no ideological positioning, priorities or leaders; no profile pages.
+- Parties: monograms instead of logos (usage rights not checked). Profile pages exist, but priorities, supporters' arguments, documented criticisms and changes of position are still empty. Identity, positioning and leaders rely mostly on franceinfo's party pages.
 - Spectrum: six axes from the lesson; individual liberties and sovereignty are not yet separate.
 - Iceberg types differ from the six requested labels. No causal diagram.
 - Beginner entries: "how a law is made" does not exist yet.

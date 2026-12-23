@@ -1,0 +1,93 @@
+# Fiches des partis. Mêmes champs pour tous. « null » veut dire : rien trouvé.
+statut: brouillon
+relecteur: null
+verifie_le: 2026-12-23
+fiches:
+- parti: rn
+  positionnement: "franceinfo le classe à l'extrême droite."
+  idees: "Patriotisme et souverainisme."
+  origine: "Fondé en octobre 1972 par Jean-Marie Le Pen sous le nom de Front national. Devenu Rassemblement national en juin 2018, à l'initiative de Marine Le Pen."
+  identite_sources: [fi-parti-rn]
+  direction: { nom: "Jordan Bardella", role: "président, depuis novembre 2022" }
+  president_groupe: "Sébastien Chenu"
+  candidat: "Marine Le Pen s'est déclarée candidate. Sa participation dépend d'un arrêt de la Cour de cassation attendu d'ici avril 2027, après une condamnation en appel dans l'affaire des assistants parlementaires européens."
+  figures_sources: [fi-parti-rn, rn-congres]
+  vote_simplification: { pour: 118, contre: 0, abstention: 1 }
+  vote_sources: [an-scrutin-6184]
+- parti: renaissance
+  positionnement: "franceinfo le situe au centre, dans ce qu'il appelle le « bloc central »."
+  idees: "Un centrisme réformiste et social-libéral."
+  origine: "Fondé en 2016 par Emmanuel Macron sous le nom d'En marche, devenu La République en marche en 2017 puis Renaissance en septembre 2022, après sa fusion avec Agir et Territoires de progrès."
+  identite_sources: [fi-parti-renaissance]
+  direction: { nom: "Gabriel Attal", role: "secrétaire général, depuis décembre 2024" }
+  president_groupe: "Gabriel Attal"
+  candidat: "Gabriel Attal, déclaré le 22 mai 2026."
+  figures_sources: [fi-parti-renaissance]
+  vote_simplification: { pour: 25, contre: 30, abstention: 19 }
+  vote_sources: [an-scrutin-6184]
+- parti: lfi
+  positionnement: "franceinfo le décrit comme un mouvement de gauche radicale."
+  idees: "La constitution d'un « bloc populaire » face aux politiques libérales."
+  origine: "Fondée en 2016 par Jean-Luc Mélenchon. Elle s'organise en groupes d'action locaux et une plateforme numérique plutôt qu'en parti classique."
+  identite_sources: [fi-parti-lfi]
+  direction: { nom: "Manuel Bompard", role: "coordinateur national, depuis décembre 2022" }
+  president_groupe: "Mathilde Panot"
+  candidat: "Jean-Luc Mélenchon."
+  figures_sources: [fi-parti-lfi]
+  vote_simplification: { pour: 0, contre: 68, abstention: 0 }
+  vote_sources: [an-scrutin-6184]
+- parti: ps
+  positionnement: "franceinfo le situe du centre gauche à la gauche."
+  idees: "La social-démocratie et la social-écologie."
+  origine: "Fondé en 1969 pour succéder à la SFIO, puis structuré par François Mitterrand au congrès d'Épinay en 1971."
+  identite_sources: [fi-parti-ps]
+  direction: { nom: "Olivier Faure", role: "premier secrétaire, depuis 2018" }
+  president_groupe: "Boris Vallaud"
+  candidat: "Le PS ne présente pas de candidat issu de ses rangs. La primaire du 11 octobre 2026 a désigné Raphaël Glucksmann (Place publique)."
+  figures_sources: [fi-parti-ps, ps-faure]
+  vote_simplification: { pour: 0, contre: 67, abstention: 1 }
+  vote_sources: [an-scrutin-6184]
+- parti: lr
+  positionnement: "franceinfo le présente comme la principale formation de la droite traditionnelle."
+  idees: "Un héritage revendiqué du gaullisme, du libéralisme et de la démocratie chrétienne."
+  origine: "Fondés en 2015 par Nicolas Sarkozy pour succéder à l'UMP."
+  identite_sources: [fi-parti-lr]
+  direction: { nom: "Bruno Retailleau", role: "président, depuis mai 2025" }
+  president_groupe: "Laurent Wauquiez"
+  candidat: "Bruno Retailleau, investi par les adhérents en avril 2026."
+  figures_sources: [fi-parti-lr, lr-qui]
+  vote_simplification: { pour: 43, contre: 0, abstention: 3 }
+  vote_sources: [an-scrutin-6184]
+- parti: ecologistes
+  positionnement: "franceinfo les situe à gauche."
+  idees: "L'écologie politique."
+  origine: "Issus du mouvement des Verts fondé en 1984, devenu Europe Écologie-Les Verts en 2010, puis Les Écologistes en octobre 2023."
+  identite_sources: [fi-parti-ecologistes]
+  direction: { nom: "Marine Tondelier", role: "secrétaire nationale, depuis décembre 2022" }
+  president_groupe: "Cyrielle Chatelain"
+  candidat: "Pas de candidature propre : le parti soutient Jean-Luc Mélenchon, au terme d'un accord approuvé par les adhérents en décembre 2026."
+  figures_sources: [fi-parti-ecologistes, eco-accord]
+  vote_simplification: { pour: 0, contre: 38, abstention: 0 }
+  vote_sources: [an-scrutin-6184]
+- parti: modem
+  positionnement: "franceinfo le décrit comme un parti centriste."
+  idees: "Le centrisme."
+  origine: "Né en 2007, dans les traces de l'UDF."
+  identite_sources: [fi-parti-modem]
+  direction: { nom: "François Bayrou", role: "président" }
+  president_groupe: "Marc Fesneau"
+  candidat: null
+  figures_sources: [fi-parti-modem, modem-trombi]
+  vote_simplification: { pour: 25, contre: 2, abstention: 2 }
+  vote_sources: [an-scrutin-6184]
+- parti: horizons
+  positionnement: "franceinfo le situe au centre droit."
+  idees: "Un pôle modéré, libéral et réformiste, appuyé sur des élus locaux."
+  origine: "Créé par Édouard Philippe après son passage à Matignon (2017-2020)."
+  identite_sources: [fi-parti-horizons]
+  direction: { nom: "Christophe Béchu", role: "secrétaire général, à la tête du parti depuis le 1er octobre 2026" }
+  president_groupe: "Laurent Marcangeli"
+  candidat: "Édouard Philippe, depuis septembre 2024."
+  figures_sources: [fi-parti-horizons]
+  vote_simplification: { pour: 32, contre: 2, abstention: 0 }
+  vote_sources: [an-scrutin-6184]

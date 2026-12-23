@@ -854,3 +854,107 @@
   lecture: original
   limites: Une décision est attendue. À revérifier.
   citation: sera prise dans les jours qui viennent
+- id: fi-parti-rn
+  titre: "Présentation du parti sur la page de franceinfo consacrée à le Rassemblement national"
+  editeur: franceinfo
+  type: presse
+  url: https://www.franceinfo.fr/politique/front-national/
+  publie_le: null
+  consulte_le: 2026-12-23
+  lecture: original
+  limites: Page d'actualité non datée, mise à jour au fil du temps. Le classement politique est celui du média.
+- id: fi-parti-renaissance
+  titre: "Présentation du parti sur la page de franceinfo consacrée à Renaissance"
+  editeur: franceinfo
+  type: presse
+  url: https://www.franceinfo.fr/politique/la-republique-en-marche/
+  publie_le: null
+  consulte_le: 2026-12-23
+  lecture: original
+  limites: Page d'actualité non datée, mise à jour au fil du temps. Le classement politique est celui du média.
+- id: fi-parti-lfi
+  titre: "Présentation du parti sur la page de franceinfo consacrée à La France insoumise"
+  editeur: franceinfo
+  type: presse
+  url: https://www.franceinfo.fr/politique/la-france-insoumise/
+  publie_le: null
+  consulte_le: 2026-12-23
+  lecture: original
+  limites: Page d'actualité non datée, mise à jour au fil du temps. Le classement politique est celui du média.
+- id: fi-parti-ps
+  titre: "Présentation du parti sur la page de franceinfo consacrée à le Parti socialiste"
+  editeur: franceinfo
+  type: presse
+  url: https://www.franceinfo.fr/politique/ps/
+  publie_le: null
+  consulte_le: 2026-12-23
+  lecture: original
+  limites: Page d'actualité non datée, mise à jour au fil du temps. Le classement politique est celui du média.
+- id: fi-parti-lr
+  titre: "Présentation du parti sur la page de franceinfo consacrée à Les Républicains"
+  editeur: franceinfo
+  type: presse
+  url: https://www.franceinfo.fr/politique/les-republicains/
+  publie_le: null
+  consulte_le: 2026-12-23
+  lecture: original
+  limites: Page d'actualité non datée, mise à jour au fil du temps. Le classement politique est celui du média.
+- id: fi-parti-ecologistes
+  titre: "Présentation du parti sur la page de franceinfo consacrée à Les Écologistes"
+  editeur: franceinfo
+  type: presse
+  url: https://www.franceinfo.fr/politique/eelv/
+  publie_le: null
+  consulte_le: 2026-12-23
+  lecture: original
+  limites: Page d'actualité non datée, mise à jour au fil du temps. Le classement politique est celui du média.
+- id: fi-parti-modem
+  titre: "Présentation du parti sur la page de franceinfo consacrée à le MoDem"
+  editeur: franceinfo
+  type: presse
+  url: https://www.franceinfo.fr/politique/modem/
+  publie_le: null
+  consulte_le: 2026-12-23
+  lecture: original
+  limites: Page d'actualité non datée, mise à jour au fil du temps. Le classement politique est celui du média.
+- id: fi-parti-horizons
+  titre: "Présentation du parti sur la page de franceinfo consacrée à Horizons"
+  editeur: franceinfo
+  type: presse
+  url: https://www.franceinfo.fr/politique/horizons/
+  publie_le: null
+  consulte_le: 2026-12-23
+  lecture: original
+  limites: Page d'actualité non datée, mise à jour au fil du temps. Le classement politique est celui du média.
+- id: lr-qui
+  titre: Qui sommes-nous ?
+  editeur: Les Républicains
+  type: parti
+  url: https://republicains.fr/qui-sommes-nous/
+  publie_le: null
+  consulte_le: 2026-12-23
+  lecture: original
+- id: ps-faure
+  titre: Le premier secrétaire
+  editeur: Parti socialiste
+  type: parti
+  url: https://parti-socialiste.fr/le-premier-secretaire/
+  publie_le: null
+  consulte_le: 2026-12-23
+  lecture: original
+- id: rn-congres
+  titre: XIXe congrès du Rassemblement national, Orléans, 24 et 25 octobre 2026
+  editeur: Rassemblement national
+  type: parti
+  url: https://rassemblementnational.fr/congres2026
+  publie_le: null
+  consulte_le: 2026-12-23
+  lecture: original
+- id: modem-trombi
+  titre: Trombinoscope, décembre 2026
+  editeur: MoDem
+  type: parti
+  url: https://www.mouvementdemocrate.fr/system/files/documents/Trombi-De%CC%81pute%CC%81s_Dec26.pdf
+  publie_le: null
+  consulte_le: 2026-12-23
+  lecture: original

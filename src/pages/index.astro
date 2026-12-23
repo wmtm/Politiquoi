@@ -4,7 +4,7 @@ import Dessin from '../components/Dessin.astro';
 import Src from '../components/Src.astro';
 import Points from '../components/Points.astro';
 import { D } from '../lib/dessins.js';
-import { actus, calendrier, debat, declics, hemicycle, lecon, partis, sources, themes, vraiFaux } from '../lib/contenu.ts';
+import { actus, calendrier, debat, declics, fiches, hemicycle, lecon, partis, sources, themes, vraiFaux } from '../lib/contenu.ts';
 import { sieges } from '../lib/comparer.ts';
 import { l, dateFr } from '../lib/liens.ts';
 import { MARQUE } from '../lib/marque.ts';
@@ -103,10 +103,15 @@ const svg = (nom: 'berg') => `<svg class="dessin" viewBox="0 14 300 190" aria-hi
               <span class="mono" aria-hidden="true">{p.sigle}</span>
               <h3>{p.nom}</h3>
               <p class="petit">{p.lien} <b>{sieges(p.groupe)} députés.</b></p>
+              {[fiches.fiches.find((f) => f.parti === p.id)!].map((f) => <Fragment>
+                <p>{f.idees} <span class="petit doux">{f.positionnement}</span> <Src ids={f.identite_sources} claim={f.positionnement} /></p>
+                <p class="petit">À sa tête : <b>{f.direction.nom}</b> (vérifié le {dateFr(fiches.verifie_le)}). <Src ids={f.figures_sources} claim={`${f.direction.nom}, ${f.direction.role}`} /></p>
+              </Fragment>)}
               <details>
                 <summary>Ses idées sur 5 sujets</summary>
                 <dl>{idees(p.id).map((x) => <div><dt>{x.sujet}</dt><dd>{x.texte ?? <em>Rien trouvé à ce jour.</em>} <Src ids={x.sources} claim={`${p.nom} : ${x.texte}`} /></dd></div>)}</dl>
               </details>
+              <a href={l(`partis/${p.id}/`)}><b>La fiche complète</b></a>
               <a class="petit" href={l(`qui-pense-quoi/?vue=detaillee&partis=${p.id},${alpha.find((x) => x.id !== p.id)!.id}`)}>Comparer</a>
             </li>
           ))}

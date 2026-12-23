@@ -19,6 +19,12 @@ export const Groupes = z.object({
   groupes: z.array(z.object({ id: z.string(), nom: z.string(), court: z.string(), sieges: z.number().int().positive(), couleur: z.string(), horsGroupe: z.boolean().default(false) }).strict()),
 });
 
+export const Fiches = z.object({ ...editorial, verifie_le: jour, fiches: z.array(z.object({
+  parti: z.string(), positionnement: z.string(), idees: z.string(), origine: z.string(), identite_sources: refs,
+  direction: z.object({ nom: z.string(), role: z.string() }).strict(), president_groupe: z.string(), candidat: z.string().nullable(), figures_sources: refs,
+  vote_simplification: z.object({ pour: z.number().int(), contre: z.number().int(), abstention: z.number().int() }).strict(), vote_sources: refs,
+}).strict()) }).strict();
+
 export const Sujet = z.object({ id: z.string(), nom: z.string(), icone: z.string(), teinte: z.string(), pret: z.boolean(), prochain: z.boolean().default(false) }).strict();
 
 export const Position = z.discriminatedUnion('etat', [

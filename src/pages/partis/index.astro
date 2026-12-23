@@ -1,9 +1,9 @@
 ---
-import Base from '../layouts/Base.astro';
-import Src from '../components/Src.astro';
-import { hemicycle, partis } from '../lib/contenu.ts';
-import { sieges } from '../lib/comparer.ts';
-import { l, dateFr } from '../lib/liens.ts';
+import Base from '../../layouts/Base.astro';
+import Src from '../../components/Src.astro';
+import { hemicycle, partis } from '../../lib/contenu.ts';
+import { sieges } from '../../lib/comparer.ts';
+import { l, dateFr } from '../../lib/liens.ts';
 const alpha = [...partis].sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
 const autres = hemicycle.groupes.filter((g) => !g.horsGroupe && !partis.some((p) => p.groupe === g.id));
 const mots = [
@@ -18,7 +18,7 @@ const mots = [
 <Base titre="Les partis" description="Les huit partis comparés, la règle de sélection et ses limites." univers="compare">
   <section class="bande f-peche"><div class="large tete" style="margin:0 auto"><h1>Les partis</h1><p class="intro">Une règle simple : le parti principal de chacun des huit plus grands groupes de l'Assemblée nationale. Pas ceux qu'on préfère, pas ceux qui font le plus de bruit.</p><p><Src ids={hemicycle.sources} claim="Taille des groupes parlementaires" /></p></div></section>
   <section class="bande"><div class="large">
-    <ul class="liste">{alpha.map((p) => <li><i style={`background:${p.couleur}`}></i><h2>{p.nom}</h2><p>{p.lien}</p><p class="n"><strong>{sieges(p.groupe)}</strong> députés dans ce groupe</p><a href={l(`qui-pense-quoi/?vue=detaillee&partis=${p.id},${alpha.find((x) => x.id !== p.id)!.id}`)}>Voir ses positions</a></li>)}</ul>
+    <ul class="liste">{alpha.map((p) => <li><i style={`background:${p.couleur}`}></i><h2><a href={l(`partis/${p.id}/`)}>{p.nom}</a></h2><p>{p.lien}</p><p class="n"><strong>{sieges(p.groupe)}</strong> députés dans ce groupe</p><a href={l(`qui-pense-quoi/?vue=detaillee&partis=${p.id},${alpha.find((x) => x.id !== p.id)!.id}`)}>Voir ses positions</a></li>)}</ul>
     <p class="petit doux" style="margin-top:26px">Ordre alphabétique. Effectifs au {dateFr(hemicycle.date)}, apparentés compris.</p>
   </div></section>
   <section class="bande f-papier"><div class="large duo">
