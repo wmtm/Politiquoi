@@ -26,11 +26,12 @@ dates:
   - date: 2027-04-18
     titre: Présidentielle, premier tour
     confirmee: false
-    passe: "Date annoncée, mais discutée. Le Gouvernement étudie une avance d'une semaine, au 11 avril, avec une décision attendue fin janvier ou début février."
+    passe: "Date annoncée, mais discutée. Le 20 décembre, le ministre de l'Intérieur a annoncé qu'une majorité de partis veut avancer au 11 avril et qu'une décision sera prise sous peu."
     enjeu: Les électeurs départagent les candidats. Deux restent, sauf si l'un obtient tout de suite la majorité.
     sources:
       - lcp-dates
       - lcp-dates-avance
+      - fi-dates-nunez
   - date: 2027-05-02
     titre: Présidentielle, second tour
     confirmee: false
@@ -39,3 +40,4 @@ dates:
     sources:
       - lcp-dates
       - lcp-dates-avance
+      - fi-dates-nunez

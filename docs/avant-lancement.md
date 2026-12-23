@@ -3,7 +3,7 @@
 ## Editorial
 
 - Every source was opened and checked on 23 December 2026 (by Claude, not yet by a person): spot-check the figures and positions.
-- Presidential election dates are under discussion (decision expected late January or early February 2027): update the calendar.
+- Presidential election dates are under discussion (the Interior Minister said on 20 December that a decision would come within days): update the calendar.
 - The nuclear-society article is the only source for EDF's 10 December decision: add EDF's own press release.
 - Nothing readable dates the decision on the eight further reactors, or gives the number of closures the previous energy plan foresaw.
 - Find dated, official documents for positions that rely on undated pages (RN, MoDem) or on press reports (Horizons, Renaissance on renewables).
