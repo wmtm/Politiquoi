@@ -2,3 +2,4 @@
   type: creation
   texte: "Mise en ligne du prototype : dossier « Climat et énergie », comparateur, jeu « Fait ou opinion ? »."
 - { date: 2026-12-23, type: mise-a-jour, texte: "Nouvelle présentation du site en cinq entrées. Ajout, en brouillon : la leçon gauche et droite, le débat sur le SMIC, le calendrier et les petits déclics." }
+- { date: 2026-12-23, type: mise-a-jour, texte: "Débat sur le SMIC et profils : chaque affirmation renvoie à une source. Plusieurs phrases ont été précisées, dont celle sur les retraites (le minimum de pension suit le SMIC)." }

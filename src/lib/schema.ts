@@ -74,18 +74,18 @@ const teinte = z.enum(['lavande', 'menthe', 'peche', 'jaune', 'rose', 'bleu']).o
 const look = z.object({ peau: z.string(), haut: z.string(), tif: z.string(), coupe: z.enum(['court', 'long', 'chignon', 'boucles', 'voile', 'chauve']).default('court'), rire: z.number().optional() }).strict();
 
 export const Lecon = z.object({
-  id: z.string(), ...editorial, essentiel: z.string(), comprendre: z.string(), comprendre_sources: refs, creuser: z.string(), autrement: z.array(z.string()).min(1),
+  id: z.string(), ...editorial, essentiel: z.string(), comprendre: z.string(), comprendre_sources: refs, creuser: z.string(), creuser_sources: refs, autrement: z.array(z.string()).min(1),
   axes: z.array(z.object({ nom: z.string(), choix: z.tuple([z.string(), z.string()]) }).strict()),
   personnages: z.array(z.object({ nom: z.string(), positions: z.array(z.number()), look, phrase: z.string() }).strict()),
   questions: z.array(z.object({ question: z.string(), reponses: z.array(z.string()), bonne: z.number(), explication: z.string() }).strict()),
 }).strict();
 export const Debat = z.object({
   id: z.string(), titre: z.string(), ...editorial, maj: jour,
-  iceberg: z.array(z.object({ titre: z.string(), type: z.string(), texte: z.string(), sources: refsLibres }).strict()),
-  chemins: z.array(z.object({ nom: z.string(), teinte, etapes: z.array(z.object({ titre: z.string(), pourquoi: z.string(), change: z.string(), sources: refsLibres }).strict()) }).strict()).length(4),
+  iceberg: z.array(z.object({ titre: z.string(), type: z.string(), texte: z.string(), appui: z.string().optional(), sources: refsLibres }).strict()),
+  chemins: z.array(z.object({ nom: z.string(), teinte, etapes: z.array(z.object({ titre: z.string(), nature: z.enum(['calcul', 'observe', 'etude', 'avis', 'hypothese']), pourquoi: z.string(), change: z.string(), appui: z.string(), sources: refsLibres }).strict()) }).strict()).length(4),
   arguments: z.array(z.object({ titre: z.string(), teinte, idee: z.string(), appui: z.string(), reponse: z.string(), sources: refsLibres }).strict()),
 }).strict();
-export const Profils = z.object({ ...editorial, profils: z.array(z.object({ role: z.string(), nom: z.string(), look, direct: z.string(), ensuite: z.string(), depend: z.string(), sources: refsLibres }).strict()) }).strict();
+export const Profils = z.object({ ...editorial, profils: z.array(z.object({ role: z.string(), nom: z.string(), look, direct: z.string(), ensuite: z.string(), depend: z.string(), appui: z.string(), sources: refsLibres }).strict()) }).strict();
 export const Dates = z.object({ ...editorial, dates: z.array(z.object({ date: jour, titre: z.string(), confirmee: z.boolean(), passe: z.string(), enjeu: z.string(), sources: refs }).strict()) }).strict();
 export const Declics = z.object({ ...editorial, declics: z.array(z.object({ id: z.string(), etiquette: z.string(), titre: z.string(), texte: z.string(), nuance: z.string(), sources: refsLibres, dessin: z.string(), teinte, calcul: z.boolean() }).strict()) }).strict();
 export const VraiFaux = z.object({ ...editorial, manches: z.array(z.object({ phrase: z.string(), reponse: z.enum(['Vrai', 'Faux', 'Ça dépend']), explication: z.string(), sources: refs }).strict()) }).strict();

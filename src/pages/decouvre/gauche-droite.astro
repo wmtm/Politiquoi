@@ -22,8 +22,8 @@ const noms = ["⚡ L'essentiel", '💡 Je comprends', '🔍 Je creuse'];
     <div class="lire pile etire">
       <div class="niveaux" role="group" aria-label="Profondeur de lecture">{noms.map((n, i) => <button type="button" data-niveau={i} aria-pressed={i === 0 ? 'true' : 'false'}>{n}<small>{duree(niveaux.slice(0, i + 1).join(' '))}</small></button>)}</div>
       <div class="couche" data-couche="0"><p class="gros-texte" set:html={t.essentiel} /></div>
-      <div class="couche pile" data-couche="1"><div set:html={avecMots(t.comprendre)} /><p><Src ids={t.comprendre_sources} claim="La gauche et la droite sont nées en 1789 d'un débat sur le veto du roi." /> Les récits varient, et celui-ci doit encore être confirmé par un historien.</p></div>
-      <div class="couche pile" data-couche="2"><div set:html={t.creuser} /><p class="exemple">Texte d'exemple, source à trouver</p></div>
+      <div class="couche pile" data-couche="1"><div set:html={avecMots(t.comprendre)} /><p><Src ids={t.comprendre_sources} claim="En 1789, sur le veto royal, les adversaires s'assoient à gauche et les défenseurs d'un veto absolu à droite." /> Tous n'étaient pas d'accord dans chaque camp : certains, à gauche, acceptaient un veto provisoire.</p></div>
+      <div class="couche pile" data-couche="2"><div set:html={t.creuser} /><p><Src ids={t.creuser_sources} claim="La gauche et la droite sont plurielles dès 1789. Un centre existe aussi depuis la Révolution." /></p></div>
       <p class="rang"><button type="button" class="bouton clair" id="autre">✋ Attends, explique-moi autrement</button><button type="button" class="lien" id="oral" hidden>🎧 J'ai la flemme de lire</button></p>
       <div id="autrement" class="carte f-jaune" role="status" hidden></div>
       <template id="variantes">{t.autrement.map((x) => <p set:html={x} />)}</template>

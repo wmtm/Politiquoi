@@ -39,8 +39,10 @@ test('la recherche comprend les questions ordinaires', () => {
   assert.deepEqual(termes("C'est quoi le 49.3 ?"), ['49', '3']);
 });
 test('les textes d’exemple sont signalés et bloquent la version publique', () => {
-  assert.ok(sansSource(contenu).length > 0);
-  assert.match(verifier(contenu, true).join('\n'), /texte\(s\) d'exemple sans source/);
+  assert.deepEqual(sansSource(contenu), []);
+  const c = copie(); c.profils.profils[0]!.sources = [];
+  assert.equal(sansSource(c).length, 1);
+  assert.match(verifier(c, true).join('\n'), /texte\(s\) d'exemple sans source/);
 });
 test('les nouveaux contenus sont soumis aux mêmes règles', () => {
   const c = copie(); c.lecon.statut = 'publie';

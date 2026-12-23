@@ -9,6 +9,7 @@ import { D } from '../../lib/dessins.js';
 import { debat as t, dico } from '../../lib/contenu.ts';
 import { duree } from '../../lib/texte.ts';
 import { l, dateFr } from '../../lib/liens.ts';
+const natures = { calcul: '🧮 Calcul direct', observe: '📊 Effet observé', etude: '🔬 Étudié par des experts', avis: '📣 Argument défendu', hypothese: '🔗 Seulement possible' };
 const haut = t.iceberg.slice(0, 3), bas = t.iceberg.slice(3);
 const mot = (id: string) => dico.find((d) => d.id === id)!.mot;
 const teinte: Record<string, string> = { brume: 'f-bleu', miel: 'f-jaune', abri: 'f-peche', sauge: 'f-menthe', lav: 'f-lavande' };
@@ -74,17 +75,17 @@ const entete = (p: [string, string, string, string]) => ({ titre: p[1], sous: `$
             <div class="immerge"><h4>Ce qu'on voit moins</h4>{bas.map((x, i) => <button type="button" class="puce" data-glace={i + haut.length} aria-pressed={i === 1 ? 'true' : 'false'}>{x.titre}</button>)}</div>
           </div>
           <div class="colle"><div class="carte f-papier cadre" id="ici" role="status">
-            {t.iceberg.map((x, i) => <div data-fiche={i} hidden={i !== 4}><p class="etiq">{x.type}</p><h3>{x.titre}</h3><p>{x.texte}</p>{x.sources.length ? <p><Src ids={x.sources} claim={x.texte} /></p> : x.type.includes('Calcul direct') ? <p class="petit doux">Un calcul simple, à heures égales.</p> : <p class="exemple">Texte d'exemple, source à trouver</p>}</div>)}
+            {t.iceberg.map((x, i) => <div data-fiche={i} hidden={i !== 4}><p class="etiq">{x.type}</p><h3>{x.titre}</h3><p>{x.texte}</p>{x.appui && <p class="petit"><strong>Ce que dit la source :</strong> {x.appui}</p>}{x.sources.length ? <p><Src ids={x.sources} claim={x.appui ?? x.texte} /></p> : <p class="exemple">Texte d'exemple, source à trouver</p>}</div>)}
           </div></div>
         </div>
 
         <h3 id="papillon">🦋 L'effet papillon</h3>
-        <p>Une seule décision, quatre chemins possibles. Touche une aile, puis « pourquoi ? ». Un trait plein : l'effet a été documenté. Un trait en pointillé : c'est une hypothèse.</p>
+        <p>Une seule décision, quatre chemins possibles. Touche une aile, puis « pourquoi ? ». Un trait plein : l'effet se calcule ou a été observé. En pointillé : il est simulé, défendu par quelqu'un, ou seulement possible.</p>
         <div class="deux">
           <div id="ailes">{t.chemins.map((_, i) => <div data-ailes={i} hidden={i !== 2}><Fragment set:html={D.papillon(i)} /></div>)}</div>
           <div>{t.chemins.map((c, i) => <div data-chemin={i} hidden={i !== 2}>
-            <div class="chaine"><div class="depart">Hausse du SMIC</div>{c.etapes.map((e, j) => <><button type="button" class:list={{ doc: e.sources.length }} data-lien={j} aria-pressed={j === 0 ? 'true' : 'false'}><span>pourquoi ?</span></button><div class={`n ${teinte[c.teinte]}`}>{e.titre}</div></>)}</div>
-            <div class="carte f-lin" role="status">{c.etapes.map((e, j) => <div data-raison={j} hidden={j > 0}><p class="etiq">{e.sources.length ? '📊 Effet observé' : '🔗 Mécanisme possible'}</p><p><strong>{e.titre}.</strong> {e.pourquoi}</p><p><strong>Ce qui peut tout changer :</strong> {e.change}</p>{e.sources.length ? <p><Src ids={e.sources} claim={`${e.titre}.`} /></p> : <p class="exemple">Texte d'exemple, source à trouver</p>}</div>)}</div>
+            <div class="chaine"><div class="depart">Hausse du SMIC</div>{c.etapes.map((e, j) => <><button type="button" class:list={{ doc: e.nature === 'calcul' || e.nature === 'observe' }} data-lien={j} aria-pressed={j === 0 ? 'true' : 'false'}><span>pourquoi ?</span></button><div class={`n ${teinte[c.teinte]}`}>{e.titre}</div></>)}</div>
+            <div class="carte f-lin" role="status">{c.etapes.map((e, j) => <div data-raison={j} hidden={j > 0}><p class="etiq">{natures[e.nature]}</p><p><strong>{e.titre}.</strong> {e.pourquoi}</p><p><strong>Ce qui peut tout changer :</strong> {e.change}</p><p class="petit"><strong>Ce que dit la source :</strong> {e.appui}</p>{e.sources.length ? <p><Src ids={e.sources} claim={e.appui} /></p> : <p class="exemple">Texte d'exemple, source à trouver</p>}</div>)}</div>
           </div>)}</div>
         </div>
 
@@ -95,8 +96,8 @@ const entete = (p: [string, string, string, string]) => ({ titre: p[1], sous: `$
       <details id={autres![0]}><summary><b>{entete(autres!).titre}</b><span>{entete(autres!).sous}</span></summary><div class="corps">
         <ul><li><strong>Étaler</strong> la hausse sur plusieurs années.</li><li><strong>Compléter</strong> le revenu avec une aide, payée par tous plutôt que par l'employeur.</li><li><strong>Négocier</strong> les salaires métier par métier.</li><li><strong>Ne rien changer</strong> de plus, et garder la hausse automatique. C'est aussi un choix, avec ses effets.</li></ul>
         <p>Un compromis n'est pas forcément la meilleure réponse. C'est une option de plus.</p>
-        <p><strong>C'est faisable ?</strong> Le gouvernement peut relever le SMIC par <Mot id="decret">décret</Mot>. Changer la règle automatique demanderait un vote du Parlement.</p>
-        <p class="exemple">Texte d'exemple, source à trouver</p>
+        <p><strong>C'est faisable ?</strong> Le gouvernement peut relever le SMIC à tout moment. La hausse automatique, elle, est prévue par la loi : la changer passerait par le Parlement.</p>
+        <p><Src ids={['experts-formule']} claim="Le gouvernement peut augmenter le SMIC à tout moment. La revalorisation automatique est prévue par la loi." /></p>
       </div></details>
 
       <details id={qui![0]}><summary><b>{entete(qui!).titre}</b><span>{entete(qui!).sous}</span></summary><div class="corps">

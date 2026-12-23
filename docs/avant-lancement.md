@@ -7,8 +7,9 @@
 - Read the Parti socialiste project adopted in July 2026. The site currently cites an April working draft.
 - Have at least two people with different political sensibilities review each dossier.
 
-- Replace every « Texte d'exemple » with a sourced text (`npm run build:public` lists them).
-- Ask a historian for a source on the 1789 origin of left and right.
+- Have the reviewer check each sentence of the SMIC debate and the profiles against its source. Several sources show that a mechanism exists, not how large it is.
+- Find a sourced definition of « extrême gauche » and « extrême droite » for the left/right lesson.
+- The two unions' and the employers' positions on the SMIC come from annexes of the experts' report: check each on the organisation's own site.
 - Research the eight parties' positions on the SMIC.
 - Update `content/dates.yaml` and `content/actu.yaml` every week; check the 49.3 budget page once the Conseil constitutionnel has ruled.
 - Test with five or six beginners.

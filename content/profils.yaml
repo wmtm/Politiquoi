@@ -1,105 +1,130 @@
-# Personnes inventées. Aucune n’est sourcée pour l’instant.
+# Personnes inventées. Chaque fiche renvoie à la source du mécanisme, pas à leur histoire.
 statut: brouillon
 relecteur: null
 profils:
-  - role: Étudiante
-    nom: Inès
-    look:
-      haut: "#5a3fb0"
-      coupe: long
-      peau: "#e6b391"
-      tif: "#3a2622"
-    direct: "Elle travaille dix heures par semaine au SMIC : sa paie monte un peu."
-    ensuite: Certains petits emplois pourraient devenir plus rares, ou plus stables.
-    depend: Son nombre d'heures et ses aides.
-    sources: []
-  - role: Salarié
-    nom: Karim
-    look:
-      haut: "#6f9fc6"
-      coupe: court
-      peau: "#c98b66"
-      tif: "#231c28"
-      rire: 1
-    direct: "Il est au SMIC à temps plein : son salaire brut augmente."
-    ensuite: Sa prime d'activité peut baisser un peu.
-    depend: Son foyer, et le reste de ses revenus.
-    sources: []
-  - role: Artisan
-    nom: Marc
-    look:
-      haut: "#cf7d5c"
-      coupe: chauve
-      peau: "#efc3a4"
-      tif: "#8b7466"
-    direct: "Il emploie deux personnes au SMIC : il paie plus."
-    ensuite: Il peut augmenter ses prix, gagner moins, ou garder ses salariés plus longtemps.
-    depend: Ses marges et les allègements.
-    sources: []
-  - role: Parent
-    nom: Fatou
-    look:
-      haut: "#e2a93f"
-      coupe: chignon
-      peau: "#7a4a36"
-      tif: "#1f1826"
-    direct: "Elle gagne plus que le SMIC : rien ne change tout de suite."
-    ensuite: Les prix de certains services peuvent bouger. Son salaire peut être renégocié.
-    depend: Les accords dans son métier.
-    sources: []
-  - role: Retraitée
-    nom: Monique
-    look:
-      haut: "#a65f7d"
-      coupe: boucles
-      peau: "#f0c7a8"
-      tif: "#c9c4cf"
-    direct: Sa pension ne dépend pas directement du SMIC.
-    ensuite: Son aide à domicile peut coûter plus cher, ou être plus facile à garder.
-    depend: Les règles de sa pension, à vérifier.
-    sources: []
-  - role: Locataire
-    nom: Tom
-    look:
-      haut: "#6f9f82"
-      coupe: court
-      peau: "#e2ab86"
-      tif: "#b06a35"
-    direct: Aucun effet direct sur son loyer.
-    ensuite: S'il est au SMIC, son budget respire un peu. Si les loyers montent aussi, moins.
-    depend: Sa ville et son bail.
-    sources: []
-  - role: Entrepreneure
-    nom: Lina
-    look:
-      haut: "#4b3399"
-      coupe: voile
-      peau: "#d9a17d"
-      tif: "#c98a75"
-    direct: "Aucun salarié pour l'instant : pas d'effet direct."
-    ensuite: Sa première embauche peut coûter plus cher.
-    depend: Le poste et les aides à l'embauche.
-    sources: []
-  - role: Agriculteur
-    nom: Yann
-    look:
-      haut: "#7e9a55"
-      coupe: court
-      peau: "#dba47f"
-      tif: "#6b4a35"
-      rire: 1
-    direct: "Il emploie des saisonniers : ces heures peuvent coûter plus."
-    ensuite: Il ne choisit pas toujours ses prix de vente.
-    depend: Sa production et ses contrats.
-    sources: []
-  - role: En recherche d'emploi
-    nom: Sofia
-    look:
-      haut: "#6f9fc6"
-      coupe: long
-      peau: "#efc3a4"
-      tif: "#241d2c"
-    direct: Pas de salaire, donc pas de gain direct.
-    ensuite: Les offres peuvent être mieux payées, ou moins nombreuses.
-    depend: Son métier et sa région.
-    sources: []
+- role: Étudiante
+  nom: Inès
+  look:
+    haut: '#5a3fb0'
+    coupe: long
+    peau: '#e6b391'
+    tif: '#3a2622'
+  direct: 'Elle travaille dix heures par semaine au SMIC : sa paie brute monte un peu.'
+  ensuite: 'Les emplois proches du SMIC sont sensibles à leur coût : certains pourraient devenir plus rares.'
+  depend: Son nombre d'heures et ses aides.
+  sources:
+  - experts-formule
+  - experts-emplois
+  appui: Les experts jugent les emplois au niveau du SMIC très sensibles au coût du travail.
+- role: Salarié
+  nom: Karim
+  look:
+    haut: '#6f9fc6'
+    coupe: court
+    peau: '#c98b66'
+    tif: '#231c28'
+    rire: 1
+  direct: 'Il est au SMIC à temps plein : son salaire brut augmente.'
+  ensuite: Sa prime d'activité peut baisser un peu.
+  depend: Son foyer et ses autres revenus.
+  sources:
+  - experts-formule
+  - smic-experts-2026
+  appui: Pour une personne seule au SMIC, environ 15 centimes de prime d'activité en moins par euro net gagné en plus, selon un cas type.
+- role: Artisan
+  nom: Marc
+  look:
+    haut: '#cf7d5c'
+    coupe: chauve
+    peau: '#efc3a4'
+    tif: '#8b7466'
+  direct: 'Il emploie deux personnes au SMIC : chaque heure lui coûte plus cher.'
+  ensuite: Il peut augmenter ses prix, gagner moins, revoir les heures ou les embauches.
+  depend: Ses marges, ses clients et les allègements de cotisations.
+  sources:
+  - experts-petites
+  - experts-ajustements
+  appui: 'Les petites entreprises sont les plus concernées : environ un salarié sur cinq dans celles de 1 à 9 salariés.'
+- role: Parent
+  nom: Fatou
+  look:
+    haut: '#e2a93f'
+    coupe: chignon
+    peau: '#7a4a36'
+    tif: '#1f1826'
+  direct: 'Elle gagne plus que le SMIC : sa paie ne change pas automatiquement.'
+  ensuite: Son salaire minimum de métier peut se retrouver sous le SMIC, ou être renégocié.
+  depend: Les accords signés dans son métier.
+  sources:
+  - experts-branches
+  appui: 'Les minimums négociés par métier ne suivent pas toujours : beaucoup se retrouvent sous le SMIC.'
+- role: Retraitée
+  nom: Monique
+  look:
+    haut: '#a65f7d'
+    coupe: boucles
+    peau: '#f0c7a8'
+    tif: '#c9c4cf'
+  direct: 'La pension de base suit les prix, pas le SMIC. Exception : le minimum de pension suit le SMIC depuis la réforme de 2023.'
+  ensuite: Son aide à domicile peut coûter plus cher. Le coût peut être partagé avec la Sécurité sociale ou le département.
+  depend: Sa pension et les aides qu'elle reçoit.
+  sources:
+  - drees-mico
+  - experts-prix
+  appui: Les pensions de base sont revalorisées selon les prix. Le minimum contributif évolue, lui, selon le SMIC.
+- role: Locataire
+  nom: Tom
+  look:
+    haut: '#6f9f82'
+    coupe: court
+    peau: '#e2ab86'
+    tif: '#b06a35'
+  direct: 'En cours de bail, son loyer ne suit pas le SMIC : la révision se réfère à un indice calculé sur les prix.'
+  ensuite: S'il est au SMIC, sa paie monte, et le loyer prend une part un peu plus petite de son budget.
+  depend: Sa ville, son bail et ses autres dépenses.
+  sources:
+  - insee-irl
+  - experts-formule
+  appui: La révision d'un loyer en cours de bail dans le privé se réfère à l'indice de référence des loyers.
+- role: Entrepreneure
+  nom: Lina
+  look:
+    haut: '#4b3399'
+    coupe: voile
+    peau: '#d9a17d'
+    tif: '#c98a75'
+  direct: 'Aucun salarié pour l''instant : pas d''effet sur sa masse salariale.'
+  ensuite: Une première embauche au SMIC lui coûterait plus cher.
+  depend: Le poste, les heures et les allègements de cotisations.
+  sources:
+  - experts-cout
+  appui: En 2026, le coût d'un salarié au SMIC dans une petite entreprise a monté plus vite que son salaire.
+- role: Agriculteur
+  nom: Yann
+  look:
+    haut: '#7e9a55'
+    coupe: court
+    peau: '#dba47f'
+    tif: '#6b4a35'
+    rire: 1
+  direct: Ses saisonniers payés au SMIC lui coûtent plus cher à l'heure.
+  ensuite: S'il a des prix fixés par contrat à long terme, répercuter ce coût est plus difficile.
+  depend: Sa production, ses contrats et ses concurrents.
+  sources:
+  - experts-formule
+  - experts-prix
+  appui: Avec des concurrents étrangers ou des prix fixés par contrat, une hausse des coûts passe moins facilement dans les prix.
+- role: En recherche d'emploi
+  nom: Sofia
+  look:
+    haut: '#6f9fc6'
+    coupe: long
+    peau: '#efc3a4'
+    tif: '#241d2c'
+  direct: Sans salaire pour l'instant, pas de gain direct.
+  ensuite: Les offres au SMIC seront mieux payées. Les entreprises peuvent aussi recruter moins.
+  depend: Son métier et sa région.
+  sources:
+  - experts-ajustements
+  - experts-emplois
+  appui: 'Une hausse peut se traduire par des recrutements ralentis : c''est l''un des chemins possibles.'
