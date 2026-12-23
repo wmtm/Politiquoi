@@ -11,6 +11,7 @@ test('le contenu livré respecte les règles', () => assert.deepEqual(verifier(c
 test('un brouillon ne peut pas partir en version publique', () => assert.ok(verifier(contenu, true).length > 0));
 test('« publie » exige un relecteur et des originaux lus', () => {
   const c = copie(); c.themes[0]!.statut = 'publie';
+  c.sources.find((s) => s.id === c.themes[0]!.faits[0]!.sources[0])!.lecture = 'extrait';
   const e = verifier(c).join('\n');
   assert.match(e, /sans relecteur/); assert.match(e, /pas été lue dans l'original/);
 });

@@ -42,20 +42,20 @@ mix:
       - { nom: Chaleur en réseau, part: 3, couleur: "#f2b51d" }
 
 faits:
-  - { id: f-emissions, chiffre: "359 Mt", titre: "de gaz à effet de serre émis en 2025", texte: "C'est 2,1 % de moins qu'en 2024 et 34,3 % de moins qu'en 1990. Donnée provisoire, hors émissions des produits importés.", sources: [citepa-2026] }
+  - { id: f-emissions, chiffre: "359 Mt", titre: "de gaz à effet de serre émis en 2025", texte: "C'est 2,1 % de moins qu'en 2024 et 34,3 % de moins qu'en 1990. Donnée provisoire, pour les émissions produites en France.", sources: [citepa-2026, secten-fiche] }
   - { id: f-transports, chiffre: "123 Mt", titre: "viennent des transports", texte: "C'est le premier secteur émetteur. La cible affichée pour 2030 est de 92 Mt.", sources: [secten-fiche, citepa-2026] }
   - { id: f-petrole, chiffre: "38 %", titre: "de l'énergie finale, c'est encore du pétrole", texte: "En 2024. L'électricité arrive derrière, avec 26 %, puis le gaz naturel avec 19 %.", sources: [sdes-2025] }
   - { id: f-nucleaire, chiffre: "373 TWh", titre: "d'électricité nucléaire en 2025", texte: "Soit environ 68 % de la production d'électricité, 11,3 TWh de plus qu'en 2024.", sources: [rte-2025] }
-  - { id: f-flamanville, chiffre: "23,7 Md€", titre: "pour l'EPR de Flamanville", texte: "Estimation de la Cour des comptes en euros de 2023, financement compris. Le devis initial était de 3,3 milliards et le retard de douze ans.", sources: [cdc-epr, vp-epr] }
+  - { id: f-flamanville, chiffre: "23,7 Md€", titre: "pour l'EPR de Flamanville", texte: "Estimation de la Cour des comptes en euros de 2023, financement compris. Le devis initial était de 3,3 milliards et le retard de douze ans.", sources: [cdc-epr, fi-flamanville] }
 
 frise:
   - { date: "1990", titre: "L'année de référence", texte: "C'est à partir de 1990 que l'on mesure les progrès. Depuis, les émissions françaises ont baissé d'environ un tiers.", sources: [citepa-2026] }
   - { date: "2020", titre: "Cap sur la neutralité carbone", texte: "La stratégie nationale bas-carbone vise la neutralité en 2050 : ne pas émettre plus que ce que forêts, sols et technologies peuvent absorber.", sources: [rte-2050] }
   - { date: "Octobre 2021", titre: "RTE déplie les futurs possibles", texte: "Le gestionnaire du réseau compare des scénarios sans nouveau nucléaire et avec. Le document devient la référence de presque tous les camps.", sources: [rte-2050] }
   - { date: "14 janvier 2025", titre: "La Cour des comptes tire la sonnette", texte: "Elle juge que l'accumulation de risques pourrait conduire à un échec du programme EPR2 et demande de sécuriser son financement.", sources: [cdc-epr] }
-  - { date: "12 février 2026", titre: "Une nouvelle feuille de route", texte: "Le Gouvernement publie la troisième programmation de l'énergie (PPE 3) par décret. La précédente prévoyait la fermeture de 14 réacteurs, celle-ci relance la construction.", sources: [ppe3-gouv, f24-ppe, scidem-ppe] }
-  - { date: "8 décembre 2026", titre: "Huit réacteurs de plus sur la table", texte: "Quatre sites sont retenus : Chinon, Nogent-sur-Seine, Creys-Mépieu et Le Blayais. L'investissement final n'est pas décidé, il est visé pour 2030.", sources: [vp-huit] }
-  - { date: "10 décembre 2026", titre: "EDF valide les six premiers", texte: "Penly, Gravelines, Bugey. Première mise en service visée en 2038. Il manque encore l'autorisation formelle de la Commission européenne.", sources: [edf-fid] }
+  - { date: "12 février 2026", titre: "Une nouvelle feuille de route", texte: "Le Gouvernement publie la troisième programmation de l'énergie (PPE 3) par décret. La précédente prévoyait des fermetures de réacteurs, celle-ci relance la construction.", sources: [fi-ppe3, scidem-ppe] }
+  - { date: "8 décembre 2026", titre: "Huit réacteurs de plus sur la table", texte: "Quatre sites sont retenus : Chinon, Nogent-sur-Seine, Creys-Mépieu et Le Blayais. L'investissement final n'est pas décidé.", sources: [ps-epr8] }
+  - { date: "10 décembre 2026", titre: "EDF valide les six premiers", texte: "Penly, Gravelines, Bugey. Première mise en service visée en 2038. Il manque encore l'autorisation formelle de la Commission européenne.", sources: [sfen-fid, ps-epr8] }
 
 questions:
   - id: reacteurs
@@ -76,7 +76,7 @@ questions:
 # indices : ce que le document contient (chiffre, calendrier, financement). Ce n'est pas une note.
 # variations : si les documents se contredisent ou ont changé.
 positions:
-  - { parti: rn, question: reacteurs, etat: mesure, origine: parti, resume: "Oui, à grande échelle.", detail: "Relancer le nucléaire avec de nouveaux réacteurs et rouvrir Fessenheim. Un communiqué parle de cinq paires d'EPR2 par quinquennat.", indices: [chiffre, calendrier], sources: [rn-energie, rn-groupe] }
+  - { parti: rn, question: reacteurs, etat: mesure, origine: parti, resume: "Oui, à grande échelle.", detail: "Relancer le nucléaire avec de nouveaux réacteurs et rouvrir Fessenheim. Un communiqué de 2022 parle de cinq paires d'EPR2 par quinquennat.", indices: [chiffre, calendrier], sources: [rn-energie, rn-groupe] }
   - { parti: rn, question: renouvelables, etat: mesure, origine: parti, resume: "Moratoire sur l'éolien et le solaire.", detail: "Le livret écologie prévoit aussi de démonter peu à peu les sites éoliens, en commençant par ceux en fin de vie.", indices: [], sources: [rn-ecologie, rn-groupe] }
   - { parti: rn, question: fossiles, etat: aucune }
   - { parti: rn, question: argent, etat: aucune }
@@ -91,7 +91,7 @@ positions:
   - { parti: lfi, question: fossiles, etat: mesure, origine: campagne, resume: "Sortie avant 2050.", detail: "Le programme fixe la sortie des énergies fossiles avant 2050.", indices: [calendrier], sources: [lfi-chap3] }
   - { parti: lfi, question: argent, etat: aucune }
 
-  - { parti: ps, question: reacteurs, etat: mesure, origine: parti, resume: "Six, pour renouveler le parc.", detail: "Le parti accepte les six premiers EPR2 comme renouvellement. Il juge que l'annonce de huit autres relève « davantage de l'affichage politique ».", indices: [chiffre], variations: "Une version de travail du projet, en avril 2026, évoquait un parc partiellement renouvelé. Le projet adopté ensuite reste à relire.", sources: [ps-ppe, ps-projet] }
+  - { parti: ps, question: reacteurs, etat: mesure, origine: parti, resume: "Six, pour renouveler le parc.", detail: "Le parti accepte les six premiers EPR2 comme renouvellement. Il juge que l'annonce de huit autres relève « davantage de l'affichage politique ».", indices: [chiffre], variations: "Une version de travail du projet, en avril 2026, évoquait un parc « partiellement renouvelé », notamment avec 8 nouveaux EPR2. Le projet adopté ensuite reste à relire.", sources: [ps-ppe, ps-projet] }
   - { parti: ps, question: renouvelables, etat: intention, origine: parti, resume: "À déployer, en relançant vite les appels d'offres.", detail: "Déployer les renouvelables et limiter la dépendance au nucléaire.", indices: [], sources: [ps-ppe, ps-charte] }
   - { parti: ps, question: fossiles, etat: mesure, origine: travail, resume: "Énergie 100 % décarbonée en 2050.", detail: "La version de travail d'avril 2026 vise la sortie des fossiles et un mix entièrement décarboné en 2050.", indices: [chiffre, calendrier], sources: [ps-projet] }
   - { parti: ps, question: argent, etat: aucune }
@@ -112,7 +112,7 @@ positions:
   - { parti: modem, question: argent, etat: aucune }
 
   - { parti: horizons, question: reacteurs, etat: mesure, origine: presse, resume: "Oui, 14 au total.", detail: "Huit réacteurs en plus des six déjà prévus, annoncés par son candidat.", indices: [chiffre], sources: [fi-nucleaire, repere-philippe] }
-  - { parti: horizons, question: renouvelables, etat: intention, origine: presse, resume: "À développer en complément du nucléaire.", detail: "Les installer là où elles sont jugées les plus efficaces.", indices: [], sources: [repere-philippe] }
+  - { parti: horizons, question: renouvelables, etat: intention, origine: presse, resume: "À développer, aux côtés du nucléaire.", detail: "Les installer là où elles sont jugées les plus efficaces.", indices: [], sources: [repere-philippe] }
   - { parti: horizons, question: fossiles, etat: intention, origine: presse, resume: "Électrifier massivement.", detail: "Passer à l'électricité pour les usages qui dépendent du pétrole et du gaz. Le manifeste du parti parle de décarboner l'économie et refuse la décroissance.", indices: [], sources: [repere-philippe, horizons-manifeste] }
   - { parti: horizons, question: argent, etat: mesure, origine: presse, resume: "2 Md€ par an pour l'adaptation.", detail: "Un fonds d'adaptation au changement climatique. L'origine de cet argent n'est pas précisée dans ce que nous avons lu.", indices: [chiffre], sources: [repere-philippe] }
 
@@ -122,20 +122,20 @@ commun:
   gauche: { titre: Construire de nouveaux réacteurs, seuls: [rn, lr] }
   droite: { titre: Développer l'éolien et le solaire, seuls: [lfi, ecologistes, modem] }
   deux: [renaissance, ps, horizons]
-  note: "Le MoDem soutient aussi le nucléaire, mais nous n'avons pas trouvé d'engagement explicite sur de nouveaux réacteurs. Dans la zone commune, les quantités diffèrent : six réacteurs pour le PS, quatorze pour Renaissance et Horizons."
+  note: "Le MoDem soutient aussi le nucléaire, mais nous n'avons pas trouvé d'engagement explicite sur de nouveaux réacteurs. Dans la zone commune, les quantités diffèrent : six réacteurs pour le PS (huit dans une version de travail de son projet), quatorze pour Renaissance et Horizons."
 
 debats:
   - id: d-reacteurs
     titre: Construire de nouveaux réacteurs
     objectif: "Remplacer des centrales vieillissantes et produire plus d'électricité sans énergies fossiles."
     pour:
-      - { qui: "Christophe Grudler, eurodéputé MoDem", texte: "C'est selon lui « la seule énergie de masse, pilotable et décarbonée » : elle produit quand on le décide, pas quand il y a du vent.", sources: [modem-grudler] }
+      - { qui: "Christophe Grudler, eurodéputé MoDem", texte: "C'est selon lui « la seule énergie de masse, pilotable et décarbonée ». Pilotable : on décide quand elle produit.", sources: [modem-grudler] }
       - { qui: Renaissance, texte: "Ces réacteurs réduiraient la dépendance aux énergies fossiles et soutiendraient l'électrification.", sources: [attal-messmer] }
     contre:
       - { qui: Les Écologistes, texte: "Le nucléaire serait trop cher, trop lent, trop vulnérable et trop dangereux pour les générations futures.", sources: [eco-programme] }
-      - { qui: La France insoumise, texte: "Une énergie entièrement renouvelable serait faisable. Le programme s'appuie sur des travaux de négaWatt et de RTE.", sources: [lfi-chap3] }
+      - { qui: La France insoumise, texte: "Une énergie entièrement renouvelable serait faisable. Le programme veut y arriver par la sobriété, l'efficacité et la montée des renouvelables.", sources: [lfi-chap3] }
     etabli:
-      - { texte: "À Flamanville, le coût final est estimé à 23,7 milliards d'euros de 2023, contre 3,3 milliards au devis initial.", sources: [cdc-epr, vp-epr] }
+      - { texte: "À Flamanville, le coût final est estimé à 23,7 milliards d'euros de 2023, contre 3,3 milliards au devis initial.", sources: [cdc-epr, fi-flamanville] }
       - { texte: "En 2021, RTE estimait qu'un système électrique avec du nouveau nucléaire coûterait environ 59 à 66 milliards par an à l'horizon 2060, contre 71 à 80 milliards sans, dans son scénario central.", sources: [rte-2050] }
     incertain:
       - "Le coût final et les délais réels des EPR2 : aucun n'a encore été construit."
@@ -148,13 +148,13 @@ debats:
     objectif: "Réserver l'argent public à d'autres moyens de production et freiner l'installation de nouveaux parcs."
     pour:
       - { qui: Les Républicains, texte: "Ces énergies n'apporteraient qu'une « intermittence coûteuse à gérer », avec des effets sur les paysages et la biodiversité.", sources: [lr-plan] }
-      - { qui: Rassemblement national, texte: "Le parti affirme que les éoliennes sont incompatibles avec la lutte contre le réchauffement climatique.", sources: [rn-eoliennes] }
+      - { qui: Rassemblement national, texte: "Dans un communiqué de 2020, le député RN Bruno Bilde juge les éoliennes incompatibles avec la lutte contre le réchauffement climatique.", sources: [rn-eoliennes] }
     contre:
       - { qui: Parti socialiste, texte: "Il faudrait au contraire confirmer vite les appels d'offres pour donner de la visibilité aux filières.", sources: [ps-ppe] }
       - { qui: MoDem, texte: "Le développement des énergies vertes est « indispensable », tout comme le soutien au nucléaire.", sources: [modem-transition] }
     etabli:
       - { texte: "Éolien et solaire ont produit ensemble 82,5 TWh en 2025, soit environ 15 % de l'électricité.", sources: [rte-2025] }
-      - { texte: "La feuille de route actuelle vise 48 GW de solaire en 2030, puis 55 à 80 GW en 2035.", sources: [ppe3-synthese] }
+      - { texte: "La feuille de route actuelle vise 48 GW de solaire en 2030, puis 55 à 80 GW en 2035.", sources: [an-avis-3337] }
     incertain:
       - "Combien de projets se feraient sans aide publique."
       - "Ce qui remplacerait cette production avant l'arrivée des premiers EPR2, visée en 2038."
@@ -169,7 +169,7 @@ debats:
       - { qui: La France insoumise, texte: "Il respecterait la « règle verte » : ne pas prendre à la nature plus que ce qu'elle peut reconstituer.", sources: [lfi-chap3] }
     contre:
       - { qui: Les Républicains, texte: "Le parti met en avant le risque de coupures lié à une production qui dépend de la météo.", sources: [lr-plan] }
-      - { qui: Horizons, texte: "Les renouvelables seraient un complément du nucléaire, pas un remplacement.", sources: [repere-philippe] }
+      - { qui: Horizons, texte: "Les renouvelables se développeraient aux côtés du nucléaire, là où elles sont efficaces.", sources: [repere-philippe, fi-nucleaire] }
     etabli:
       - { texte: "RTE a étudié plusieurs scénarios 100 % renouvelables, à l'horizon 2050 ou 2060.", sources: [rte-2050] }
       - { texte: "Selon RTE, se passer de nouveaux réacteurs demande d'installer des renouvelables plus vite que les pays européens les plus dynamiques.", sources: [rte-2050] }
@@ -187,16 +187,16 @@ ailleurs:
     - { nom: Éolien et solaire en 2025, part: 44, sources: [euronews-allemagne] }
     - { nom: Charbon en 2025, part: 21, sources: [euronews-allemagne] }
   texte: "L'éolien et le solaire y dépassent désormais les fossiles. Le charbon recule mais reste présent, et le pays importe plus d'électricité qu'il n'en exporte."
-  sources: [euronews-allemagne, opera-allemagne]
+  sources: [euronews-allemagne, opera-allemagne, fi-allemagne]
   prudence: "On ne peut pas en déduire ce qui se passerait en France : l'Allemagne est partie de beaucoup plus de charbon et de beaucoup moins de nucléaire."
   conteste: "L'effet de la fermeture sur les émissions de CO₂ fait l'objet de recherches. Nous avons repéré une étude de 2025, mais pas encore lu ses conclusions, donc nous n'en disons pas plus."
   conteste_sources: [plos-allemagne]
 
 qui_decide:
   - { titre: Le cap, texte: "Le Gouvernement fixe la feuille de route (la PPE) par décret. Elle a été débattue à l'Assemblée en 2025, sans vote du Parlement sur le texte final.", sources: [scidem-ppe, sfen-ppe] }
-  - { titre: L'investissement, texte: "EDF, entreprise publique, décide d'investir. Elle l'a fait le 10 décembre 2026 pour six réacteurs.", sources: [edf-fid] }
-  - { titre: Le feu vert européen, texte: "Le montage financier doit être autorisé par la Commission européenne.", sources: [edf-fid] }
-  - { titre: Le chantier, texte: "Première mise en service visée en 2038, à Penly.", sources: [edf-fid] }
+  - { titre: L'investissement, texte: "EDF, entreprise publique, décide d'investir. Elle l'a fait le 10 décembre 2026 pour six réacteurs.", sources: [sfen-fid] }
+  - { titre: Le feu vert européen, texte: "Le montage financier doit être autorisé par la Commission européenne.", sources: [sfen-fid, ps-epr8] }
+  - { titre: Le chantier, texte: "Première mise en service visée en 2038, à Penly.", sources: [ps-epr8, fi-ppe3] }
 
 idees_recues:
   - { dit: "« La France est décarbonée grâce au nucléaire. »", reponse: "Son électricité, presque. Son énergie, non : pétrole et gaz pèsent encore plus de la moitié de la consommation finale.", sources: [sdes-2025] }

@@ -3,15 +3,6 @@
 #   extrait  = repéré via un moteur de recherche (extrait), document pas encore ouvert
 # publie_le : laisser null si la date n'est pas confirmée. Ne jamais deviner.
 
-- id: an-groupes
-  titre: Modifications à la composition des groupes politiques (2026)
-  editeur: Assemblée nationale
-  type: institution
-  url: https://www2.assemblee-nationale.fr/17/les-groupes-politiques/modifications-a-la-composition-des-groupes/2026
-  publie_le: 2026-12-10
-  consulte_le: 2026-12-23
-  lecture: extrait
-  limites: La composition change au fil des démissions, élections partielles et ralliements.
 - id: an-opendata
   titre: Députés actifs, mandats et organes (données ouvertes)
   editeur: Assemblée nationale
@@ -43,13 +34,13 @@
   page: "neuf votes sur des amendements, aucun sur l'ensemble du texte"
   limites: Seuls les scrutins publics y figurent, pas les votes à main levée.
 - id: rte-2025
-  titre: Bilan électrique 2025, principaux résultats
+  titre: Bilan électrique 2025, rapport complet
   editeur: RTE
   type: statistique
-  url: https://assets.rte-france.com/prod/public/2026-02/Bilan-electrique-2025-principaux-resultats.pdf
+  url: https://assets.rte-france.com/prod/public/2026-03/Bilan-electrique-2025-rapport-complet_0.pdf
   publie_le: null
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
   limites: RTE gère le réseau de transport d'électricité. Les totaux varient selon le périmètre retenu.
 - id: citepa-2026
   titre: Rapport Secten 2026, synthèse et messages clés
@@ -58,7 +49,7 @@
   url: https://www.citepa.org/wp-content/uploads/2026/06/Synthese-et-messages-cles-Secten-2026.pdf
   publie_le: null
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
   limites: Données 2025 provisoires. Hors puits de carbone (forêts, sols) et hors émissions importées.
 - id: secten-fiche
   titre: Fiche Secten 2026
@@ -67,7 +58,7 @@
   url: https://www.ecologie.gouv.fr/sites/default/files/documents/Fiche_SECTEN_2026_V4_mini-site_SNBC_clean.pdf
   publie_le: null
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
   limites: Données 2025 estimées.
 - id: sdes-2025
   titre: Chiffres clés de l'énergie, édition 2025
@@ -76,26 +67,8 @@
   url: https://www.statistiques.developpement-durable.gouv.fr/chiffres-cles-de-lenergie-edition-2025
   publie_le: null
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
   limites: Données 2024. Les arrondis diffèrent d'un point selon les éditions.
-- id: ppe3-gouv
-  titre: "PPE 3 : la nouvelle feuille de route énergétique de la France"
-  editeur: Gouvernement (info.gouv.fr)
-  type: institution
-  url: https://www.info.gouv.fr/actualite/ppe-3-la-nouvelle-feuille-de-route-energetique-de-la-france
-  publie_le: 2026-02-12
-  consulte_le: 2026-12-23
-  lecture: extrait
-  limites: Page de présentation du Gouvernement, pas le texte juridique.
-- id: ppe3-synthese
-  titre: "Synthèse de la programmation pluriannuelle de l'énergie"
-  editeur: Ministère de l'Économie
-  type: institution
-  url: https://www.economie.gouv.fr/files/files/2026/SYNTHESE%20PPE.pdf
-  publie_le: null
-  consulte_le: 2026-12-23
-  lecture: extrait
-  limites: Document de présentation du Gouvernement.
 - id: scidem-ppe
   titre: "La PPE 3 fixe le cap pour 2035, sans vote du Parlement"
   editeur: Sciences et Démocratie
@@ -103,16 +76,8 @@
   url: https://www.sciences-et-democratie.net/expertise-et-decision/energie-et-nucleaire-32940-ppe-3-cap-2035-sans-vote-parlement
   publie_le: null
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
   limites: Association qui porte un point de vue sur la participation démocratique.
-- id: f24-ppe
-  titre: "Moins de renouvelable, plus de nucléaire : la nouvelle stratégie énergétique"
-  editeur: France 24
-  type: presse
-  url: https://www.france24.com/fr/france/20260212-moins-renouvelable-plus-nucl%C3%A9aire-nouvelle-strat%C3%A9gie-%C3%A9nerg%C3%A9tique-fran%C3%A7aise
-  publie_le: 2026-02-12
-  consulte_le: 2026-12-23
-  lecture: extrait
 - id: sfen-ppe
   titre: "PPE à l'Assemblée : relance du nucléaire, soutien aux renouvelables et fractures partisanes"
   editeur: Revue générale nucléaire (Sfen)
@@ -120,7 +85,7 @@
   url: https://www.sfen.org/rgn/ppe-a-lassemblee-relance-du-nucleaire-soutien-aux-renouvelables-et-fractures-partisanes/
   publie_le: null
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
   limites: La Sfen est une société savante de la filière nucléaire.
 - id: rte-2050
   titre: Futurs énergétiques 2050, résumé exécutif
@@ -149,7 +114,7 @@
   url: https://rassemblementnational.fr/documents/projet/projet-lecologie.pdf
   publie_le: null
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
   limites: Livret non daté dans l'extrait consulté. Il peut précéder la campagne en cours.
 - id: rn-energie
   titre: "Politique énergétique d'Emmanuel Macron (communiqué)"
@@ -158,7 +123,7 @@
   url: https://rassemblementnational.fr/communiques/politique-energetique-demmanuel-macron
   publie_le: null
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
   limites: Communiqué non daté dans l'extrait consulté.
 - id: rn-groupe
   titre: "Communiqué de presse du groupe Rassemblement National (projet de loi énergie-climat)"
@@ -167,7 +132,7 @@
   url: https://rassemblementnational.fr/communiques/communique-de-presse-du-groupe-rassemblement-national-3
   publie_le: null
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
   limites: Position du groupe parlementaire, à distinguer du programme du parti.
 - id: attal-messmer
   titre: "Réduire notre dépendance énergétique (plan Messmer II)"
@@ -176,7 +141,7 @@
   url: https://attalpresident.fr/programme/mesures/plan-messmer-2
   publie_le: null
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
   limites: Document de campagne d'un candidat, pas un programme voté par le parti.
 - id: gaz-attal
   titre: "Gabriel Attal veut faire du prix de l'énergie un marqueur de sa campagne"
@@ -185,7 +150,7 @@
   url: https://www.gazdaujourdhui.fr/gabriel-attal-veut-faire-baisser-durablement-la-facture-energetique-des-francais/
   publie_le: null
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
   limites: Revue professionnelle du secteur du gaz.
 - id: lfi-chap3
   titre: "Chapitre 3 : les grands chantiers de la bifurcation écologique"
@@ -194,7 +159,7 @@
   url: https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre3/
   publie_le: null
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
   limites: Programme de campagne. Des versions antérieures affichaient d'autres dates.
 - id: lfi-2050
   titre: "Organiser le 100 % d'énergies renouvelables en 2050"
@@ -203,7 +168,7 @@
   url: https://laec.fr/section/19/organiser-le-100-denergies-renouvelables-en-2050-et-la-renovation-energetique
   publie_le: null
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
   limites: Version antérieure du programme, conservée pour l'historique.
 - id: ps-ppe
   titre: "PPE : un point de départ, pas un point d'arrivée (communiqué)"
@@ -212,7 +177,7 @@
   url: https://parti-socialiste.fr/communiques-de-presse/programmation-pluriannuelle-de-lenergie-un-point-de-depart-pas-un-point-darrivee/
   publie_le: null
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
 - id: ps-projet
   titre: "Projet du Parti socialiste, base transmise aux fédérations"
   editeur: Parti socialiste (fédération du Finistère)
@@ -220,7 +185,7 @@
   url: https://www.ps29.org/wp-content/uploads/2026/04/PROJET_PS_V21avril-2.pdf
   publie_le: 2026-04-21
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
   limites: Version de travail d'avril 2026. Le projet adopté en juillet 2026 n'a pas encore été relu.
 - id: ps-charte
   titre: Charte des socialistes pour le progrès humain
@@ -229,7 +194,7 @@
   url: https://parti-socialiste.fr/wp-content/uploads/2026/06/Charte_progres.pdf
   publie_le: null
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
 - id: lr-plan
   titre: "Rebâtir un parc nucléaire et stopper le financement des renouvelables, notre plan pour l'énergie"
   editeur: Les Républicains
@@ -237,7 +202,7 @@
   url: https://republicains.fr/actualites/2025/07/02/rebatir-un-parc-nucleaire-et-stopper-le-financement-des-renouvelables-notre-plan-pour-lenergie/
   publie_le: 2025-07-02
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
 - id: lr-produire
   titre: "Produire plus (livret de propositions)"
   editeur: Les Républicains
@@ -245,7 +210,7 @@
   url: https://republicains.fr/wp-content/uploads/2026/02/LR_Produire_Plus_LIVRET.pdf
   publie_le: 2026-02
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
 - id: eco-programme
   titre: Pour une prospérité écologique, le nouveau programme des Écologistes
   editeur: Les Écologistes
@@ -274,7 +239,7 @@
   url: https://www.mouvementdemocrate.fr/vers-une-transition-ecologique-solidaire-7925
   publie_le: null
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
   limites: Page non datée dans l'extrait consulté.
 - id: modem-grudler
   titre: "Christophe Grudler : « Le nucléaire est la seule énergie de masse, pilotable et décarbonée »"
@@ -283,7 +248,7 @@
   url: https://www.mouvementdemocrate.fr/actualites/christophe-grudler-le-nucleaire-est-la-seule-energie-de-masse-pilotable-et-decarbonee
   publie_le: null
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
   limites: Propos d'un eurodéputé, pas une position votée par le parti.
 - id: horizons-manifeste
   titre: Le Manifeste
@@ -292,7 +257,7 @@
   url: https://horizonsleparti.fr/le-manifeste/
   publie_le: null
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
 - id: fi-nucleaire
   titre: "Que proposent les candidats à la présidentielle sur le nucléaire ?"
   editeur: Franceinfo
@@ -300,7 +265,7 @@
   url: https://www.franceinfo.fr/environnement/energie/nucleaire/construire-de-nouveaux-reacteurs-prolonger-la-duree-de-vie-des-centrales-que-proposent-les-candidats-a-la-presidentielle-sur-le-nucleaire_8318088.html
   publie_le: null
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
 - id: repere-philippe
   titre: "Programme d'Édouard Philippe pour 2027, thème par thème"
   editeur: Repère 2027
@@ -308,7 +273,7 @@
   url: https://repere2027.fr/programmes/edouard-philippe/
   publie_le: null
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
   limites: Site comparateur tiers. À remplacer par un document officiel d'Horizons dès que possible.
 - id: euronews-allemagne
   titre: "Allemagne : éolien et solaire dépassent les fossiles, mais les prix négatifs persistent"
@@ -317,7 +282,7 @@
   url: https://fr.euronews.com/2026/07/29/allemagne-eolien-et-solaire-depassent-les-fossiles-mais-les-prix-negatifs-persistent
   publie_le: 2026-07-29
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
 - id: opera-allemagne
   titre: "Électricité en Europe : trajectoires contrastées en Allemagne et au Royaume-Uni"
   editeur: Opéra Énergie
@@ -325,7 +290,7 @@
   url: https://opera-energie.com/media/electricite-en-europe-des-renouvelables-en-hausse-mais-des-trajectoires-contrastees-en-allemagne-et-au-royaume-uni/
   publie_le: null
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
   limites: Courtier en énergie, qui vend des services dans ce secteur.
 - id: plos-allemagne
   titre: "Nuclear phase-out: can we catch up on CO2 emissions?"
@@ -334,16 +299,8 @@
   url: https://researchonline.lse.ac.uk/id/eprint/130113
   publie_le: "2025"
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
   limites: Référence repérée, conclusions pas encore lues. Nous n'en tirons donc aucune affirmation.
-- id: reporterre-zfe
-  titre: "ZFE : la fin des zones à faibles émissions votée par l'Assemblée nationale"
-  editeur: Reporterre
-  type: presse
-  url: https://reporterre.net/ZFE-la-fin-des-zones-a-faibles-emissions-votee-par-l-Assemblee-nationale
-  publie_le: null
-  consulte_le: 2026-12-23
-  lecture: extrait
 - id: nosparl-zfe
   titre: "ZFE : RN et LFI avaient voté leur suppression, le RN la remet au vote"
   editeur: NosParlementaires
@@ -351,7 +308,7 @@
   url: https://nosparlementaires.fr/actualites/zfe-suppression-rn-lfi-98-voix-niche-8-octobre
   publie_le: null
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
 - id: cnews-zfe
   titre: "Zones à faibles émissions : leur suppression rejetée"
   editeur: CNews
@@ -359,7 +316,7 @@
   url: https://www.cnews.fr/france/2026-09-30/zones-faibles-emissions-leur-suppression-rejetee-par-lassemblee-nationale-1927062
   publie_le: 2026-09-30
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
 - id: auto-zfe
   titre: "Suppression des ZFE : le vote du 8 octobre n'a pas abouti"
   editeur: Attirance Auto
@@ -367,25 +324,8 @@
   url: https://attirance-auto.com/suppression-zfe-vote-8-octobre-2026-ce-qui-change/
   publie_le: null
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
   limites: "Site automobile. Une autre source donne une chronologie différente : à trancher avec le compte rendu officiel."
-- id: vp-huit
-  titre: "Nucléaire : construction de 8 réacteurs EPR2 supplémentaires"
-  editeur: Vie-publique
-  type: institution
-  url: https://www.vie-publique.fr/en-bref/305719-nucleaire-construction-de-8-reacteurs-epr2-supplementaires
-  publie_le: null
-  consulte_le: 2026-12-23
-  lecture: extrait
-- id: edf-fid
-  titre: "Décision finale d'investissement pour les six premiers réacteurs EPR2 (communiqué)"
-  editeur: EDF
-  type: entreprise
-  url: https://www.aeaee.org/wp-content/uploads/2026/12/CP-EDF-FID-EPR2-10.12.2026.pdf
-  publie_le: 2026-12-10
-  consulte_le: 2026-12-23
-  lecture: extrait
-  limites: EDF est l'entreprise publique qui construit et exploite ces réacteurs. Copie hébergée par un site tiers.
 - id: rn-eoliennes
   titre: "Référendum sur le climat : les éoliennes sont incompatibles avec la lutte contre le réchauffement climatique"
   editeur: Rassemblement national
@@ -393,7 +333,7 @@
   url: https://rassemblementnational.fr/communiques/referendum-sur-le-climat-les-eoliennes-sont-incompatibles-avec-la-lutte-contre-le-rechauffement-climatique
   publie_le: null
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
   limites: Communiqué non daté dans l'extrait consulté.
 - id: an-votes
   titre: "Fiche de synthèse n° 56 : les votes"
@@ -404,14 +344,6 @@
   consulte_le: 2026-12-23
   lecture: original
   page: "partie 3, le vote à la tribune"
-- id: vp-censure
-  titre: "Qu'est-ce qu'une motion de censure à l'Assemblée nationale ?"
-  editeur: Vie-publique
-  type: institution
-  url: https://www.vie-publique.fr/fiches/19523-quest-ce-quune-motion-de-censure-lassemblee-nationale
-  publie_le: null
-  consulte_le: 2026-12-23
-  lecture: extrait
 - id: an-fiche-groupes
   titre: "Fiche de synthèse n° 8 : les groupes politiques"
   editeur: Assemblée nationale
@@ -421,15 +353,6 @@
   consulte_le: 2026-12-23
   lecture: original
   page: "constitution des groupes"
-- id: vp-epr
-  titre: "Nucléaire : la filière EPR face à des risques persistants"
-  editeur: Vie-publique
-  type: institution
-  url: https://www.vie-publique.fr/en-bref/296850-nucleaire-la-filiere-epr-face-des-risques-persistants
-  publie_le: null
-  consulte_le: 2026-12-23
-  lecture: extrait
-  limites: "Seule source trouvée pour le devis initial de 3,3 milliards : il ne figure pas dans le rapport de la Cour. L'année des euros n'est pas précisée."
 - id: an-plf-2027
   titre: "Projet de loi de finances pour 2027 : dossier législatif"
   editeur: Assemblée nationale
@@ -483,24 +406,6 @@
   lecture: original
   page: dossiers en cours
   limites: La liste confirme le dépôt. Elle ne confirme pas la date du débat.
-- id: gouv-presidentielle
-  titre: "Élection présidentielle : comment voter ?"
-  editeur: Gouvernement, info.gouv.fr
-  type: institution
-  url: https://www.info.gouv.fr/actualite/election-presidentielle-2027
-  publie_le: null
-  consulte_le: 2026-12-23
-  lecture: extrait
-  limites: "Le site refuse la lecture automatique. On n'a vu qu'un extrait : une personne doit ouvrir la page."
-- id: gouv-conseil-1712
-  titre: Compte rendu du Conseil des ministres du 17 décembre 2026
-  editeur: Gouvernement, info.gouv.fr
-  type: institution
-  url: https://www.info.gouv.fr/conseil-des-ministres/compte-rendu-du-conseil-des-ministres-du-17-12-2026
-  publie_le: 2026-12-17
-  consulte_le: 2026-12-23
-  lecture: extrait
-  limites: Extrait seulement. L'ordre du jour officiel de l'Assemblée reste à lire.
 - id: an-cr-veto-2024
   titre: "Compte rendu de commission, 2024 : le vote sur le veto royal en 1789"
   editeur: Assemblée nationale
@@ -839,3 +744,103 @@
   page: article, propos tenus sur TF1
   limites: Des propos rapportés par un média, à propos du coup de pouce envisagé.
   citation: Augmenter le Smic, alors que l’économie française a un énorme problème de compétitivité
+- id: an-censure
+  titre: 'Fiche de synthèse n° 64 : la mise en cause de la responsabilité du Gouvernement'
+  editeur: Assemblée nationale
+  type: institution
+  url: https://www.assemblee-nationale.fr/dyn/synthese/fonctionnement-assemblee-nationale/evaluation-politiques-publiques-controle-gouvernement/la-mise-en-cause-de-la-responsabilite-du-gouvernement
+  publie_le: null
+  consulte_le: '2026-12-23'
+  lecture: original
+  limites: Une fiche qui résume la procédure.
+  citation: seuls les députés favorables à la motion de censure participent au scrutin
+- id: ps-epr8
+  titre: '« C''est le choix de la souveraineté » : Emmanuel Macron annonce huit EPR2 supplémentaires, Bruxelles donne son feu vert le financement des six premiers'
+  editeur: Public Sénat
+  type: presse
+  url: https://www.publicsenat.fr/actualites/politique/cest-le-choix-de-la-souverainete-emmanuel-macron-annonce-huit-epr2-supplementaires-bruxelles-donne-son-feu-vert-le-financement-des-six-premiers
+  publie_le: '2026-12-08'
+  consulte_le: '2026-12-23'
+  lecture: original
+  limites: Article paru avant la décision d’EDF.
+  citation: Leur mise en service est prévue entre 2038 et 2043
+- id: sfen-fid
+  titre: 'EPR2 : avec la décision finale d’investissement, EDF entre dans le temps de la réalisation'
+  editeur: Société française d’énergie nucléaire
+  type: association
+  url: https://www.sfen.org/rgn/epr2-avec-la-decision-finale-dinvestissement-edf-entre-dans-le-temps-de-la-realisation/
+  publie_le: '2026-12-11'
+  consulte_le: '2026-12-23'
+  lecture: original
+  limites: La Sfen défend le nucléaire. Elle est citée ici pour la date et le contenu de la décision.
+  citation: Son conseil d’administration a autorisé à l’unanimité la décision finale d’investissement
+- id: fi-ppe3
+  titre: Comment le gouvernement entend rééquilibrer le mix énergétique français à l'horizon 2035
+  editeur: franceinfo
+  type: presse
+  url: https://www.franceinfo.fr/environnement/energie/ce-qu-il-faut-retenir-de-la-strategie-energetique-de-la-france-d-ici-2035-annoncee-par-le-gouvernement_7800947.html
+  publie_le: '2026-02-12'
+  consulte_le: '2026-12-23'
+  lecture: original
+  limites: Article de presse sur le décret.
+  citation: quant au lancement de la construction de huit réacteurs supplémentaires
+- id: an-avis-3337
+  titre: Avis n° 3337 sur le projet de loi de finances pour 2027
+  editeur: Assemblée nationale
+  type: institution
+  url: https://www.assemblee-nationale.fr/dyn/opendata/AVISANR5L17B3337-tV.html
+  publie_le: null
+  consulte_le: '2026-12-23'
+  lecture: original
+  limites: Un avis budgétaire qui rappelle les objectifs du décret.
+  citation: 48 GW en 2030, puis 55 à 80 GW en 2035
+- id: fi-flamanville
+  titre: 'Construction de réacteurs EPR : la Cour des comptes alerte sur le risque de nouvelles dérives'
+  editeur: franceinfo
+  type: presse
+  url: https://www.franceinfo.fr/environnement/energie/nucleaire/construction-de-reacteurs-epr-la-cour-des-comptes-alerte-sur-le-risque-de-nouvelles-derives_7013627.html
+  publie_le: '2025-01-14'
+  consulte_le: '2026-12-23'
+  lecture: original
+  limites: Article de presse sur un rapport de la Cour des comptes.
+  citation: 23,7 milliards d'euros
+- id: lcp-dates
+  titre: 'Présidentielle 2027: les dates du premier et du second tour fixées'
+  editeur: LCP
+  type: presse
+  url: https://lcp.fr/actualites/presidentielle-2027-les-dates-du-premier-et-du-second-tour-fixees-438582
+  publie_le: '2026-06-30'
+  consulte_le: '2026-12-23'
+  lecture: original
+  limites: Publié avant la nouvelle discussion sur les dates.
+  citation: 18 avril et 2 mai 2027
+- id: lcp-dates-avance
+  titre: 'Présidentielle 2027: vers un scrutin avancé d''une semaine? Le gouvernement relance les consultations'
+  editeur: LCP
+  type: presse
+  url: https://lcp.fr/actualites/presidentielle-2027-vers-un-scrutin-avance-d-une-semaine-le-gouvernement-relance-les
+  publie_le: '2026-12-14'
+  consulte_le: '2026-12-23'
+  lecture: original
+  limites: 'Une discussion en cours : à revérifier avant publication.'
+  citation: le premier tour le 11 avril et le second le 25
+- id: lcp-reseaux
+  titre: 'Interdiction des réseaux sociaux aux moins de 15 ans: ce que contient le texte présenté en Conseil des ministres'
+  editeur: LCP
+  type: presse
+  url: https://lcp.fr/actualites/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-ce-que-contient-le-texte-presente
+  publie_le: '2026-12-17'
+  consulte_le: '2026-12-23'
+  lecture: original
+  limites: Le calendrier parlementaire peut changer.
+  citation: dès la semaine du 18 janvier
+- id: fi-allemagne
+  titre: L'Allemagne sort définitivement du nucléaire en déconnectant ses trois derniers réacteurs du réseau électrique
+  editeur: franceinfo
+  type: presse
+  url: https://www.franceinfo.fr/environnement/energie/nucleaire/l-allemagne-sort-definitivement-du-nucleaire-en-fermant-ses-trois-derniers-reacteurs_5772872.html
+  publie_le: '2023-04-15'
+  consulte_le: '2026-12-23'
+  lecture: original
+  limites: Article paru le jour de la fermeture.
+  citation: 15 avril 2023

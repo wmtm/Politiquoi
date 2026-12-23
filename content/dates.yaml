@@ -5,10 +5,10 @@ dates:
   - date: 2027-01-18
     titre: Débat sur les réseaux sociaux et les mineurs
     confirmee: false
-    passe: Le projet de loi est déposé à l'Assemblée. Le débat est annoncé pour les 18 et 19 janvier.
+    passe: Le projet de loi a été présenté en Conseil des ministres le 17 décembre. L'examen à l'Assemblée est annoncé à partir de la semaine du 18 janvier.
     enjeu: Il pourrait changer les règles d'accès selon l'âge.
     sources:
-      - gouv-conseil-1712
+      - lcp-reseaux
   - date: 2027-01-29
     titre: Première estimation du PIB de fin 2026
     confirmee: true
@@ -26,14 +26,16 @@ dates:
   - date: 2027-04-18
     titre: Présidentielle, premier tour
     confirmee: false
-    passe: Date annoncée. Le décret officiel n'est pas encore paru.
+    passe: "Date annoncée, mais discutée. Le Gouvernement étudie une avance d'une semaine, au 11 avril, avec une décision attendue fin janvier ou début février."
     enjeu: Les électeurs départagent les candidats. Deux restent, sauf si l'un obtient tout de suite la majorité.
     sources:
-      - gouv-presidentielle
+      - lcp-dates
+      - lcp-dates-avance
   - date: 2027-05-02
     titre: Présidentielle, second tour
     confirmee: false
-    passe: Date annoncée, liée à celle du premier tour.
+    passe: Date liée à celle du premier tour. En cas d'avance, ce serait le 25 avril.
     enjeu: Le choix du prochain président ou de la prochaine présidente.
     sources:
-      - gouv-presidentielle
+      - lcp-dates
+      - lcp-dates-avance
