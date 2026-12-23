@@ -19,12 +19,12 @@
   statut: a_relire
   relecteur: null
   resume: "L'Assemblée a voté la fin des zones à faibles émissions en avril. Le Conseil constitutionnel a annulé cette suppression en mai. En octobre, une nouvelle tentative n'a pas abouti."
-  sources: [reporterre-zfe, nosparl-zfe, cnews-zfe, auto-zfe]
-  passe: "Le 14 avril 2026, la suppression est adoptée dans la loi de simplification, par 275 voix contre 225. Le 21 mai, le Conseil constitutionnel la retire. Une proposition de loi revient en séance le 8 octobre, sans vote final selon plusieurs médias."
+  sources: [an-scrutin-6184, an-scrutins, nosparl-zfe, cnews-zfe, auto-zfe, reporterre-zfe]
+  passe: "Le 14 avril 2026, la loi de simplification, qui contient la suppression, est adoptée par 275 voix contre 225. Le 21 mai, le Conseil constitutionnel la retire. Une proposition de loi revient en séance le 8 octobre. Neuf votes portent sur des amendements, aucun sur l'ensemble du texte."
   pourquoi: "Le Conseil n'a pas jugé les ZFE bonnes ou mauvaises. Il a estimé que la mesure n'avait pas sa place dans cette loi : c'est un cavalier législatif."
   concerne: "Les conducteurs de véhicules anciens dans les grandes villes, et les personnes qui y respirent."
   debat: "Pour les uns, la mesure pénalise ceux qui ne peuvent pas changer de voiture. Pour les autres, elle protège la santé en réduisant la pollution de l'air."
-  confirme: ["Vote du 14 avril 2026 : 275 pour, 225 contre", "Suppression annulée le 21 mai 2026"]
-  incertain: ["Le déroulé exact de la séance d'octobre : nos sources se contredisent", "Une nouvelle proposition de loi"]
+  confirme: ["Vote du 14 avril 2026 sur toute la loi : 275 pour, 225 contre, 30 abstentions", "Pas de scrutin public final le 8 octobre", "Suppression annulée le 21 mai 2026"]
+  incertain: ["La date d'un éventuel retour du texte en séance"]
   suite: "Même votée par l'Assemblée, une nouvelle suppression devrait encore passer par le Sénat."
   theme: climat-energie

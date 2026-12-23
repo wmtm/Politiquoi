@@ -46,7 +46,7 @@ faits:
   - { id: f-transports, chiffre: "123 Mt", titre: "viennent des transports", texte: "C'est le premier secteur émetteur. La cible affichée pour 2030 est de 92 Mt.", sources: [secten-fiche, citepa-2026] }
   - { id: f-petrole, chiffre: "38 %", titre: "de l'énergie finale, c'est encore du pétrole", texte: "En 2024. L'électricité arrive derrière, avec 26 %, puis le gaz naturel avec 19 %.", sources: [sdes-2025] }
   - { id: f-nucleaire, chiffre: "373 TWh", titre: "d'électricité nucléaire en 2025", texte: "Soit environ 68 % de la production d'électricité, 11,3 TWh de plus qu'en 2024.", sources: [rte-2025] }
-  - { id: f-flamanville, chiffre: "23,7 Md€", titre: "pour l'EPR de Flamanville", texte: "Estimation de la Cour des comptes en euros de 2023, financement compris. Le devis initial était de 3,3 milliards et le retard d'environ douze ans.", sources: [cdc-epr] }
+  - { id: f-flamanville, chiffre: "23,7 Md€", titre: "pour l'EPR de Flamanville", texte: "Estimation de la Cour des comptes en euros de 2023, financement compris. Le devis initial était de 3,3 milliards et le retard de douze ans.", sources: [cdc-epr, vp-epr] }
 
 frise:
   - { date: "1990", titre: "L'année de référence", texte: "C'est à partir de 1990 que l'on mesure les progrès. Depuis, les émissions françaises ont baissé d'environ un tiers.", sources: [citepa-2026] }
@@ -135,8 +135,8 @@ debats:
       - { qui: Les Écologistes, texte: "Le nouveau nucléaire serait trop cher, trop lent à construire et exposerait le pays à de graves dangers.", sources: [eco-projet] }
       - { qui: La France insoumise, texte: "Une énergie entièrement renouvelable serait faisable. Le programme s'appuie sur des travaux de négaWatt et de RTE.", sources: [lfi-chap3] }
     etabli:
-      - { texte: "À Flamanville, le coût final est estimé à 23,7 milliards d'euros de 2023, contre 3,3 milliards au devis initial.", sources: [cdc-epr] }
-      - { texte: "En 2021, RTE estimait qu'un système avec du nouveau nucléaire coûterait 59 à 66 milliards par an, contre 71 à 80 milliards sans.", sources: [rte-2050] }
+      - { texte: "À Flamanville, le coût final est estimé à 23,7 milliards d'euros de 2023, contre 3,3 milliards au devis initial.", sources: [cdc-epr, vp-epr] }
+      - { texte: "En 2021, RTE estimait qu'un système électrique avec du nouveau nucléaire coûterait environ 59 à 66 milliards par an à l'horizon 2060, contre 71 à 80 milliards sans, dans son scénario central.", sources: [rte-2050] }
     incertain:
       - "Le coût final et les délais réels des EPR2 : aucun n'a encore été construit."
       - "La demande d'électricité en 2040, qui dépend de la vitesse à laquelle voitures, chauffage et usines s'électrifient."

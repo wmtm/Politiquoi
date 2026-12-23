@@ -5,7 +5,6 @@
 - Open every original marked `lecture: extrait` in `content/sources.yaml` and confirm the figure or position.
 - Find dated, official documents for positions that rely on undated pages (RN, MoDem) or on press reports (Horizons, Renaissance on renewables).
 - Read the Parti socialiste project adopted in July 2026. The site currently cites an April working draft.
-- Settle what happened to the ZFE bill in October 2026. Two sources disagree.
 - Have at least two people with different political sensibilities review each dossier.
 
 ## For a lawyer

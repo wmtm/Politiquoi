@@ -2,8 +2,10 @@
 import { cpSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, relative, dirname } from 'node:path';
 
+const resume = '<meta name="claude:search" content="PolitiQuoi ? est un prototype de site en français qui explique la politique : un dossier climat et énergie, un comparateur de huit partis, un hémicycle interactif et un jeu fait ou opinion. Couleurs pastel, gros titres, points animés. Proche d\'une encyclopédie interactive.">';
 rmSync('apercu', { recursive: true, force: true });
 cpSync('dist', 'apercu', { recursive: true });
+rmSync('apercu/404.html', { force: true });
 for (const f of readdirSync('apercu', { recursive: true, encoding: 'utf8' })) {
   const p = join('apercu', f);
   if (f.endsWith('.html')) {
@@ -11,6 +13,9 @@ for (const f of readdirSync('apercu', { recursive: true, encoding: 'utf8' })) {
     const page = (c: string) => c.replace(/^([^?#]*\/|)(?=[?#]|$)/, '$1index.html');
     writeFileSync(p, readFileSync(p, 'utf8')
       .replace(/(href|src)="\/([^"/][^"]*|)"/g, (_, a, c) => `${a}="${r}${/\.\w+$/.test(c) ? c : page(c)}"`)
-      .replace('data-racine="/"', `data-racine="${r}" data-index`));
-  } else if (f.endsWith('.css')) writeFileSync(p, readFileSync(p, 'utf8').replaceAll('url(/_astro/', 'url(./'));
+      .replace('</title>', `</title>${f === 'index.html' ? resume : ''}`)
+      .replace('data-racine="/"', `data-racine="${r}"`)
+      .replace(/"vers":"([^"]*)"/g, (_, c) => `"vers":"${page(c)}"`));
+  } else if (f.endsWith('.js')) writeFileSync(p, readFileSync(p, 'utf8').replaceAll('dico/#', 'dico/index.html#'));
+  else if (f.endsWith('.css')) writeFileSync(p, readFileSync(p, 'utf8').replaceAll('url(/_astro/', 'url(./'));
 }

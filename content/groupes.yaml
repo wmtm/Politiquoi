@@ -1,6 +1,6 @@
 # Ordre = de la gauche vers la droite de l'hémicycle, vu depuis la tribune (disposition schématique).
-date: 2026-12-09
-sources: [an-groupes, wiki-groupes]
+date: 2026-12-23
+sources: [an-opendata]
 total: 577
 limites: "Places schématiques : chaque point est un siège, pas l'emplacement exact d'un député."
 groupes:

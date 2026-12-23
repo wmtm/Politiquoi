@@ -12,15 +12,36 @@
   consulte_le: 2026-12-23
   lecture: extrait
   limites: La composition change au fil des démissions, élections partielles et ralliements.
-- id: wiki-groupes
-  titre: Liste des députés de la XVIIe législature (tableau des groupes)
-  editeur: Wikipédia
-  type: encyclopedie
-  url: https://fr.wikipedia.org/wiki/Liste_des_d%C3%A9put%C3%A9s_de_la_XVIIe_l%C3%A9gislature_de_la_Cinqui%C3%A8me_R%C3%A9publique
+- id: an-opendata
+  titre: Députés actifs, mandats et organes (données ouvertes)
+  editeur: Assemblée nationale
+  type: institution
+  url: https://data.assemblee-nationale.fr/static/openData/repository/17/amo/deputes_actifs_mandats_actifs_organes/AMO10_deputes_actifs_mandats_actifs_organes.json.zip
   publie_le: null
   consulte_le: 2026-12-23
-  lecture: extrait
-  limites: Source secondaire, utilisée en attendant de relire la page officielle de l'Assemblée.
+  lecture: original
+  page: "mandats de type GP sans date de fin, un par député"
+  limites: Photographie du jour de consultation.
+- id: an-scrutin-6184
+  titre: "Scrutin public n° 6184 : ensemble du projet de loi de simplification de la vie économique"
+  editeur: Assemblée nationale
+  type: vote
+  url: https://www.assemblee-nationale.fr/dyn/17/scrutins/6184
+  publie_le: 2026-04-14
+  consulte_le: 2026-12-23
+  lecture: original
+  page: "275 pour, 225 contre, 30 abstentions"
+  limites: Le vote porte sur toute la loi, pas seulement sur les ZFE.
+- id: an-scrutins
+  titre: "Scrutins de la XVIIe législature (données ouvertes), scrutins 8613 à 8621 du 8 octobre 2026"
+  editeur: Assemblée nationale
+  type: vote
+  url: https://data.assemblee-nationale.fr/static/openData/repository/17/loi/scrutins/Scrutins.json.zip
+  publie_le: null
+  consulte_le: 2026-12-23
+  lecture: original
+  page: "neuf votes sur des amendements, aucun sur l'ensemble du texte"
+  limites: Seuls les scrutins publics y figurent, pas les votes à main levée.
 - id: rte-2025
   titre: Bilan électrique 2025, principaux résultats
   editeur: RTE
@@ -105,19 +126,21 @@
   titre: Futurs énergétiques 2050, résumé exécutif
   editeur: RTE (via Vie-publique)
   type: recherche
-  url: https://vie-publique.fr/files/rapports/fichiers_joints/282232-resume-executif.pdf
+  url: https://www.vie-publique.fr/files/rapports/fichiers_joints/282232-resume-executif.pdf
   publie_le: 2021-10
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
+  page: "p. 28 (rythme des renouvelables) et p. 31 (coûts complets, cas central, horizon 2060)"
   limites: Étude de 2021. Coûts pour le système électrique, pas prix payés par les ménages. Hypothèses antérieures aux derniers chiffrages de l'EPR2.
 - id: cdc-epr
   titre: "La filière EPR : une dynamique nouvelle, des risques persistants"
   editeur: Cour des comptes
   type: institution
-  url: https://www.ccomptes.fr/fr/documents/73276
+  url: https://www.vie-publique.fr/files/rapport/pdf/296839.pdf
   publie_le: 2025-01-14
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
+  page: "p. 9 (coût, rentabilité, risque d'échec) et p. 26 à 28"
   limites: Rapport de janvier 2025, donc antérieur aux annonces de 2026.
 - id: rn-ecologie
   titre: "Projet : l'écologie (livret)"
@@ -383,7 +406,8 @@
   url: https://www.assemblee-nationale.fr/dyn/contenu/telechargement/629143/file/Fiche%2056%20-%20Votes.pdf
   publie_le: null
   consulte_le: 2026-12-23
-  lecture: extrait
+  lecture: original
+  page: "partie 3, le vote à la tribune"
 - id: vp-censure
   titre: "Qu'est-ce qu'une motion de censure à l'Assemblée nationale ?"
   editeur: Vie-publique
@@ -399,4 +423,14 @@
   url: https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/les-groupes-politiques
   publie_le: null
   consulte_le: 2026-12-23
+  lecture: original
+  page: "constitution des groupes"
+- id: vp-epr
+  titre: "Nucléaire : la filière EPR face à des risques persistants"
+  editeur: Vie-publique
+  type: institution
+  url: https://www.vie-publique.fr/en-bref/296850-nucleaire-la-filiere-epr-face-des-risques-persistants
+  publie_le: null
+  consulte_le: 2026-12-23
   lecture: extrait
+  limites: "Seule source trouvée pour le devis initial de 3,3 milliards : il ne figure pas dans le rapport de la Cour. L'année des euros n'est pas précisée."
