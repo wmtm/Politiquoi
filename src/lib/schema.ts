@@ -79,7 +79,12 @@ export const Lecon = z.object({
   personnages: z.array(z.object({ nom: z.string(), positions: z.array(z.number()), look, phrase: z.string() }).strict()),
   questions: z.array(z.object({ question: z.string(), reponses: z.array(z.string()), bonne: z.number(), explication: z.string() }).strict()),
 }).strict();
+const PrisePosition = z.discriminatedUnion('etat', [
+  z.object({ parti: z.string(), etat: z.literal('aucune'), detail: z.string() }).strict(),
+  z.object({ parti: z.string(), etat: z.literal('position'), origine: z.enum(['parti', 'groupe', 'campagne', 'travail', 'elu', 'presse']), resume: z.string().max(80), detail: z.string(), variations: z.string().optional(), sources: refs }).strict(),
+]);
 export const Debat = z.object({
+  positions_contexte: z.string(), positions_contexte_sources: refs, positions: z.array(PrisePosition),
   id: z.string(), titre: z.string(), ...editorial, maj: jour,
   iceberg: z.array(z.object({ titre: z.string(), type: z.string(), texte: z.string(), appui: z.string().optional(), sources: refsLibres }).strict()),
   chemins: z.array(z.object({ nom: z.string(), teinte, etapes: z.array(z.object({ titre: z.string(), nature: z.enum(['calcul', 'observe', 'etude', 'avis', 'hypothese']), pourquoi: z.string(), change: z.string(), appui: z.string(), sources: refsLibres }).strict()) }).strict()).length(4),

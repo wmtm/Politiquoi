@@ -679,3 +679,167 @@
   page: pages 16 et suivantes (extrait en ligne)
   limites: Le texte d'un historien, lu dans l'extrait diffusé en ligne.
   citation: Le clivage gauche-droite naît en 1789
+- id: an-smic-vote
+  titre: 'Proposition de loi sur les salaires et les pensions : le vote en commission'
+  editeur: Assemblée nationale, rapport n° 3350
+  type: institution
+  url: https://www.assemblee-nationale.fr/dyn/opendata/RAPPANR5L17B3350.html
+  publie_le: '2026-10-19'
+  consulte_le: '2026-12-23'
+  lecture: original
+  page: fin des travaux de la commission
+  limites: Un vote en commission, avant l'examen par toute l'Assemblée.
+  citation: elle adopte l'ensemble de la proposition de loi sans modification
+- id: an-smic-rn
+  titre: 'Débat en commission sur le SMIC à 1 700 € : le groupe RN'
+  editeur: Assemblée nationale, rapport n° 3350
+  type: institution
+  url: https://www.assemblee-nationale.fr/dyn/opendata/RAPPANR5L17B3350.html
+  publie_le: '2026-10-19'
+  consulte_le: '2026-12-23'
+  lecture: original
+  page: travaux de la commission, intervention de Angélique Ranc
+  limites: Un débat en commission, sur un texte précis. Une position de groupe n'est pas toujours celle du parti.
+  citation: Cet amendement vise à remplacer la hausse obligatoire du Smic
+- id: an-smic-epr
+  titre: 'Débat en commission sur le SMIC à 1 700 € : le groupe Ensemble pour la République'
+  editeur: Assemblée nationale, rapport n° 3350
+  type: institution
+  url: https://www.assemblee-nationale.fr/dyn/opendata/RAPPANR5L17B3350.html
+  publie_le: '2026-10-19'
+  consulte_le: '2026-12-23'
+  lecture: original
+  page: travaux de la commission, intervention de Guillaume Kasbarian
+  limites: Un débat en commission, sur un texte précis. Une position de groupe n'est pas toujours celle du parti.
+  citation: le groupe EPR votera contre cette proposition de loi
+- id: an-smic-soc
+  titre: 'Débat en commission sur le SMIC à 1 700 € : le groupe Socialistes'
+  editeur: Assemblée nationale, rapport n° 3350
+  type: institution
+  url: https://www.assemblee-nationale.fr/dyn/opendata/RAPPANR5L17B3350.html
+  publie_le: '2026-10-19'
+  consulte_le: '2026-12-23'
+  lecture: original
+  page: travaux de la commission, intervention de Gérard Leseul
+  limites: Un débat en commission, sur un texte précis. Une position de groupe n'est pas toujours celle du parti.
+  citation: nous sommes favorables aux 1 700 euros net
+- id: an-smic-dr
+  titre: 'Débat en commission sur le SMIC à 1 700 € : le groupe Droite républicaine'
+  editeur: Assemblée nationale, rapport n° 3350
+  type: institution
+  url: https://www.assemblee-nationale.fr/dyn/opendata/RAPPANR5L17B3350.html
+  publie_le: '2026-10-19'
+  consulte_le: '2026-12-23'
+  lecture: original
+  page: travaux de la commission, intervention de Thibault Bazin
+  limites: Un débat en commission, sur un texte précis. Une position de groupe n'est pas toujours celle du parti.
+  citation: nous voterons contre cette proposition de loi
+- id: an-smic-ecos
+  titre: 'Débat en commission sur le SMIC à 1 700 € : le groupe Écologiste et social'
+  editeur: Assemblée nationale, rapport n° 3350
+  type: institution
+  url: https://www.assemblee-nationale.fr/dyn/opendata/RAPPANR5L17B3350.html
+  publie_le: '2026-10-19'
+  consulte_le: '2026-12-23'
+  lecture: original
+  page: travaux de la commission, intervention de Sabrina Sebaihi
+  limites: Un débat en commission, sur un texte précis. Une position de groupe n'est pas toujours celle du parti.
+  citation: notre groupe votera ce texte
+- id: an-smic-hor
+  titre: 'Débat en commission sur le SMIC à 1 700 € : le groupe Horizons'
+  editeur: Assemblée nationale, rapport n° 3350
+  type: institution
+  url: https://www.assemblee-nationale.fr/dyn/opendata/RAPPANR5L17B3350.html
+  publie_le: '2026-10-19'
+  consulte_le: '2026-12-23'
+  lecture: original
+  page: travaux de la commission, intervention de François Gernigon
+  limites: Un débat en commission, sur un texte précis. Une position de groupe n'est pas toujours celle du parti.
+  citation: Le groupe Horizons & Indépendants ne votera pas en faveur de cette proposition de loi
+- id: lfi-smic
+  titre: 'Chapitre 2 : Partager les richesses'
+  editeur: La France insoumise, campagne 2027
+  type: parti
+  url: https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2/
+  publie_le: '2026'
+  consulte_le: '2026-12-23'
+  lecture: original
+  page: chapitre 2
+  limites: Le programme d'un candidat. Le montant est donné en net.
+  citation: Augmenter immédiatement le SMIC à 1 700 euros net mensuel
+- id: ps-smic
+  titre: 'Salaires : le compte n''y est pas'
+  editeur: Parti socialiste
+  type: parti
+  url: https://parti-socialiste.fr/communiques-de-presse/salaires-le-compte-ny-est-pas/
+  publie_le: '2026-11-09'
+  consulte_le: '2026-12-23'
+  lecture: original
+  page: communiqué
+  limites: Un communiqué de réaction, sans chiffrage détaillé.
+  citation: Porter le SMIC à 1 700 euros net
+- id: eco-accord-smic
+  titre: Les accords de coalition
+  editeur: Les Écologistes et La France insoumise
+  type: parti
+  url: https://melenchon2027.fr/programme/les-accords-de-coalition/
+  publie_le: '2026-12-01'
+  consulte_le: '2026-12-23'
+  lecture: original
+  page: l'état d'urgence social
+  limites: Un accord de coalition. Chaque parti garde aussi son propre programme.
+  citation: Nous augmenterons le SMIC à 1700 euros net en accompagnant particulièrement les TPE/PME
+- id: lcp-eco-vote
+  titre: 'Présidentielle 2027 : les Écologistes approuvent leur accord de coalition avec La France insoumise à 67 %'
+  editeur: LCP
+  type: presse
+  url: https://lcp.fr/actualites/presidentielle-2027-les-ecologistes-approuvent-leur-accord-de-coalition-avec-la-france
+  publie_le: '2026-12-13'
+  consulte_le: '2026-12-23'
+  lecture: original
+  page: article
+  limites: Un article de presse sur un vote interne.
+- id: eco-livret-smic
+  titre: Travailler mieux, livret de la campagne de Marine Tondelier
+  editeur: Les Écologistes
+  type: parti
+  url: https://lesecologistes.fr/document/17eu3XNpFUHgWjSZ82G4Dp/livret-travail.pdf
+  publie_le: 2026-11
+  consulte_le: '2026-12-23'
+  lecture: original
+  page: page 22
+  limites: Publié avant l'accord de coalition avec La France insoumise.
+  citation: Augmenter le salaire minimum à 2000€ brut par mois dès 2027
+- id: ren-droit-au-brut
+  titre: 'Supprimer la CSG : jusqu''à 270 € nets de plus'
+  editeur: Campagne de Gabriel Attal
+  type: parti
+  url: https://attalpresident.fr/programme/mesures/droit-au-brut
+  publie_le: '2026'
+  consulte_le: '2026-12-23'
+  lecture: original
+  page: mesure
+  limites: Une proposition de candidat. Le gain annoncé est son estimation.
+  citation: supprimer la CSG sur les revenus d'activité de tous les salariés, sur les 3 000 premiers euros bruts
+- id: lr-priorite-travail
+  titre: 'Priorité travail, 35 heures, salaires, retraites'
+  editeur: Les Républicains
+  type: parti
+  url: https://republicains.fr/actualites/2026/05/02/priorite-travail-france-35h-salaires-retraites/
+  publie_le: '2026-05-02'
+  consulte_le: '2026-12-23'
+  lecture: original
+  page: tribune
+  limites: La proposition d'un candidat, publiée avant la hausse de décembre.
+  citation: Passé 1 623 heures par an, je souhaite que toute heure supplémentaire travaillée ne donne plus lieu à des cotisations sociales
+- id: hor-philippe-smic
+  titre: 'Coup de pouce du Smic : la piste d’une revalorisation supérieure à la formule légale divise au Sénat'
+  editeur: Public Sénat
+  type: presse
+  url: https://www.publicsenat.fr/actualites/economie/coup-de-pouce-du-smic-la-piste-dune-revalorisation-superieure-a-la-formule-legale-divise-au-senat
+  publie_le: '2026-11-02'
+  consulte_le: '2026-12-23'
+  lecture: original
+  page: article, propos tenus sur TF1
+  limites: Des propos rapportés par un média, à propos du coup de pouce envisagé.
+  citation: Augmenter le Smic, alors que l’économie française a un énorme problème de compétitivité

@@ -206,3 +206,53 @@ arguments:
   reponse: On peut aussi répondre en augmentant les autres salaires, ou juger qu'un écart plus faible est une bonne chose.
   sources:
   - smic-experts-2026
+# Une fiche par parti, mêmes champs pour tout le monde. Question posée : faut-il augmenter fortement le SMIC ?
+positions_contexte: Le 19 octobre 2026, la commission des affaires sociales de l'Assemblée a adopté une proposition de loi de La France insoumise pour un SMIC à 1 700 € net. Nous n'avons pas trouvé de débat sur ce texte en séance le 29 octobre, jour prévu pour cela.
+positions_contexte_sources: [an-smic-vote]
+positions:
+- parti: rn
+  etat: position
+  origine: groupe
+  resume: Pas de hausse obligatoire. Inciter les entreprises.
+  detail: En commission, le groupe RN a proposé de remplacer la hausse du SMIC par un choix laissé aux entreprises, augmenter de 10 % les salaires jusqu'à trois SMIC sans cotisations patronales sur cette hausse.
+  sources: [an-smic-rn]
+- parti: renaissance
+  etat: position
+  origine: groupe
+  resume: Non. Baisser ce qui est prélevé sur la paie.
+  detail: En commission, le groupe Ensemble pour la République a annoncé voter contre. Gabriel Attal propose de supprimer la CSG sur les 3 000 premiers euros bruts de salaire.
+  sources: [an-smic-epr, ren-droit-au-brut]
+- parti: lfi
+  etat: position
+  origine: campagne
+  resume: "Oui : 1 700 € net, tout de suite."
+  detail: Le programme porte le SMIC à 1 700 € net et indexe les salaires sur les prix. Le groupe a déposé une proposition de loi en ce sens.
+  sources: [lfi-smic, an-smic-vote]
+- parti: ps
+  etat: position
+  origine: parti
+  resume: "Oui : 1 700 € net."
+  detail: Le PS demande 1 700 € net, avec une aide ciblée aux petites entreprises qui en ont besoin. En commission, le groupe socialiste a soutenu ce montant, tout en proposant des changements au texte.
+  sources: [ps-smic, an-smic-soc]
+- parti: lr
+  etat: position
+  origine: groupe
+  resume: Non. Travailler plus, avec moins de cotisations.
+  detail: En commission, le groupe Droite républicaine a annoncé voter contre. Bruno Retailleau propose qu'au-delà de 1 623 heures par an, les heures supplémentaires ne paient plus de cotisations.
+  sources: [an-smic-dr, lr-priorite-travail]
+- parti: ecologistes
+  etat: position
+  origine: parti
+  resume: "Oui : 1 700 € net."
+  detail: C'est le montant de l'accord avec La France insoumise, approuvé par les adhérents en décembre. En commission, le groupe écologiste avait annoncé voter le texte à 1 700 €.
+  variations: En novembre, la campagne de Marine Tondelier visait 2 000 € brut, avant son ralliement à Jean-Luc Mélenchon.
+  sources: [eco-accord-smic, lcp-eco-vote, an-smic-ecos, eco-livret-smic]
+- parti: modem
+  etat: aucune
+  detail: Aucune position récente trouvée. Le groupe Les Démocrates n'a pas pris la parole dans le débat en commission.
+- parti: horizons
+  etat: position
+  origine: groupe
+  resume: Non. Plutôt les heures supplémentaires.
+  detail: En commission, le groupe Horizons a refusé de soutenir le texte et défendu des heures supplémentaires sans cotisations ni impôt. Édouard Philippe juge une hausse « illusoire ».
+  sources: [an-smic-hor, hor-philippe-smic]

@@ -37,6 +37,10 @@ export function verifier(c: Contenu, pub = false): string[] {
   const huit = c.hemicycle.groupes.filter((g) => !g.horsGroupe).sort((a, b) => b.sieges - a.sieges).slice(0, 8).map((g) => g.id).sort();
   if (huit.join() !== c.partis.map((p) => p.groupe).sort().join()) e.push('partis : la sélection ne correspond plus aux huit plus grands groupes');
 
+  // Égalité de traitement sur le débat : une fiche par parti, ni plus ni moins.
+  for (const p of c.partis) if (c.debat.positions.filter((x) => x.parti === p.id).length !== 1) e.push(`debat : il faut exactement une position pour ${p.id}`);
+  if (c.debat.positions.length !== c.partis.length) e.push('debat : une position ne correspond à aucun parti suivi');
+
   const mots = new Set(c.dico.map((t) => t.id));
   for (const t of c.themes) {
     // Égalité de traitement : une réponse par parti et par question, même quand on n'a rien trouvé.

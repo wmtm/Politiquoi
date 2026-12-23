@@ -10,7 +10,8 @@
 - Have the reviewer check each sentence of the SMIC debate and the profiles against its source. Several sources show that a mechanism exists, not how large it is.
 - Find a sourced definition of « extrême gauche » and « extrême droite » for the left/right lesson.
 - The two unions' and the employers' positions on the SMIC come from annexes of the experts' report: check each on the organisation's own site.
-- Research the eight parties' positions on the SMIC.
+- Ask each of the eight parties to check its SMIC card; nothing recent was found for MoDem.
+- The Écologistes joined La France insoumise's campaign (members' vote, 13 December 2026): check whether their climate and energy entries still stand.
 - Update `content/dates.yaml` and `content/actu.yaml` every week; check the 49.3 budget page once the Conseil constitutionnel has ruled.
 - Test with five or six beginners.
 

@@ -44,6 +44,10 @@ test('les textes d’exemple sont signalés et bloquent la version publique', ()
   assert.equal(sansSource(c).length, 1);
   assert.match(verifier(c, true).join('\n'), /texte\(s\) d'exemple sans source/);
 });
+test('le débat donne une fiche à chacun des huit partis', () => {
+  const c = copie(); c.debat.positions.pop();
+  assert.match(verifier(c).join('\n'), /exactement une position pour/);
+});
 test('les nouveaux contenus sont soumis aux mêmes règles', () => {
   const c = copie(); c.lecon.statut = 'publie';
   assert.match(verifier(c).join('\n'), /lecon : « publie » sans relecteur/);
