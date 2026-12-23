@@ -958,3 +958,11 @@
   publie_le: null
   consulte_le: 2026-12-23
   lecture: original
+- id: ren-parti
+  titre: Qui sommes-nous ?
+  editeur: Renaissance
+  type: parti
+  url: https://parti-renaissance.fr/le-parti
+  publie_le: null
+  consulte_le: 2026-12-23
+  lecture: original

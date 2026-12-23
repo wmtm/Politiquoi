@@ -22,7 +22,7 @@ fiches:
   direction: { nom: "Gabriel Attal", role: "secrétaire général, depuis décembre 2024" }
   president_groupe: "Gabriel Attal"
   candidat: "Gabriel Attal, déclaré le 22 mai 2026."
-  figures_sources: [fi-parti-renaissance]
+  figures_sources: [fi-parti-renaissance, ren-parti]
   vote_simplification: { pour: 25, contre: 30, abstention: 19 }
   vote_sources: [an-scrutin-6184]
 - parti: lfi
