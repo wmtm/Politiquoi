@@ -12,7 +12,8 @@ const sujets = [...annonces.sujets.map((q) => ({ id: q.id, question: q.question 
   const doc = x.etat === 'aucune' ? null : x;
   const champ = (k: 'objectif' | 'calendrier' | 'financement' | 'date') => (doc && k in doc ? (doc as Partial<Record<typeof k, string>>)[k] : undefined);
   const note = x.etat === 'aucune' && 'detail' in x ? x.detail : null;
-  return { p, doc, args, note, champs: { 'Annoncé': champ('date'), 'Objectifs chiffrés': champ('objectif'), 'Calendrier': champ('calendrier'), 'Financement': champ('financement') } as Record<string, string | undefined>, verifie: doc ? dateFr(doc.sources.map((id) => sources.find((q) => q.id === id)!.consulte_le).sort().at(-1)!) : null };
+  const x_sources = x.etat === 'aucune' && 'sources' in x ? (x.sources as string[] | undefined) : undefined;
+  return { p, doc, args, note, x_sources, champs: { 'Annoncé': champ('date'), 'Objectifs chiffrés': champ('objectif'), 'Calendrier': champ('calendrier'), 'Financement': champ('financement') } as Record<string, string | undefined>, verifie: doc ? dateFr(doc.sources.map((id) => sources.find((q) => q.id === id)!.consulte_le).sort().at(-1)!) : null };
 }) }));
 const AUTRES = ['Annoncé', 'Objectif visé', 'Mécanisme', 'Objectifs chiffrés', 'Coût estimé', 'Financement', 'Calendrier', 'Conditions juridiques', 'Critiques documentées', 'Effets indirects possibles'];
 ---
@@ -27,11 +28,11 @@ const AUTRES = ['Annoncé', 'Objectif visé', 'Mécanisme', 'Objectifs chiffrés
     <p data-avis hidden class="petit">Noms masqués et ordre mélangé. Seule l'idée en une phrase reste visible, pour ne rien dévoiler. Un exercice pour réfléchir, pas un test d'affinité.</p>
     {sujets.map((s, i) => (
       <section data-s={s.id} hidden={i > 0}><h2>{s.question}</h2>
-        <ul class="cartes">{s.lignes.map(({ p, doc, args, verifie, champs, note }) => (
+        <ul class="cartes">{s.lignes.map(({ p, doc, args, verifie, champs, note, x_sources }) => (
           <li data-parti={p.id} style={`--c:${p.couleur}`}>
             <h3><a href={l(`partis/${p.id}/`)}>{p.nom}</a><span class="anonyme"></span></h3>
             <p class="idee">{doc ? doc.resume : <em>Position non documentée à ce jour.</em>}</p>
-            {note && <p class="petit n2">{note}</p>}
+            {note && <p class="petit n2">{note}{x_sources && <Fragment> <Src ids={x_sources} claim={note} /></Fragment>}</p>}
             {doc && <div class="n2"><p>{doc.detail}</p>{args.map((a) => <p><b>Argument avancé :</b> {a.texte}</p>)}</div>}
             {doc && <div class="n3"><dl>{AUTRES.map((a) => <div><dt>{a}</dt><dd>{champs[a] ?? 'Non documenté ici.'}</dd></div>)}</dl></div>}
             {doc && <p class="petit source"><Src ids={[...doc.sources, ...args.flatMap((a) => a.sources)]} claim={`${p.nom} : ${doc.resume}`} /> Vérifié le {verifie}.</p>}

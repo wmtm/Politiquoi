@@ -1087,3 +1087,67 @@
   publie_le: '2025-09-23'
   consulte_le: 2026-12-23
   lecture: original
+- id: ps-grand-oral
+  titre: "Présidentielle 2027 : santé, justice, éducation, culture…Que retenir du grand oral des candidats sur les services publics"
+  editeur: "Public Sénat"
+  type: presse
+  url: https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics
+  publie_le: '2026-11-12'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: ps-ecole-candidats
+  titre: "Présidentielle 2027 : que proposent les candidats pour l’école ?"
+  editeur: "Public Sénat"
+  type: presse
+  url: https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-proposent-les-candidats-pour-lecole
+  publie_le: '2026-08-31'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: fi-tond-sante
+  titre: "Présidentielle 2027 : Marine Tondelier promet l'ouverture de 2 000 centres de santé d'ici 2030 en France"
+  editeur: "franceinfo"
+  type: presse
+  url: https://www.franceinfo.fr/elections/presidentielle/presidentielle-marine-tondelier-promet-l-ouverture-de-2-000-centres-de-sante-d-ici-2030-en-france_8279639.html
+  publie_le: '2026-11-12'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: ps-projet-ecole
+  titre: "L’École, creuset de l'égalité républicaine : l’objectif des socialistes pour 2027 - Parti Socialiste"
+  editeur: "Parti socialiste"
+  type: parti
+  url: https://parti-socialiste.fr/billets/lecole-creuset-de-legalite-republicaine-lobjectif-des-socialistes-pour-2027/
+  publie_le: '2026-09-02'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: ps-regulation
+  titre: "Régulons enfin l'installation des médecins ! - Parti Socialiste"
+  editeur: "Parti socialiste"
+  type: parti
+  url: https://parti-socialiste.fr/vie-parlementaire/regulons-enfin-linstallation-des-medecins/
+  publie_le: '2023-06-13'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: lcp-budget-education
+  titre: "Budget de l'Éducation: Édouard Geffray sous le feu des critiques lors d'une audition à l'Assemblée, avant les annonces de lundi"
+  editeur: "LCP"
+  type: presse
+  url: https://lcp.fr/actualites/budget-de-l-education-edouard-geffray-sous-le-feu-des-critiques-lors-d-une-audition-a-l
+  publie_le: '2026-10-21'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: ps-philippe-v1
+  titre: "Capitalisation, suppression de 250.000 postes de fonctionnaires, autonomie des écoles, fin des 35 heures, aides pour les familles : Edouard Philippe présente son projet « massif et sérieux »"
+  editeur: "Public Sénat"
+  type: presse
+  url: https://www.publicsenat.fr/actualites/politique/capitalisation-suppression-de-250-000-postes-de-fonctionnaires-autonomie-des-ecoles-fin-des-35-heures-aides-pour-les-familles-edouard-philippe-presente-son-projet-massif-et
+  publie_le: '2026-11-18'
+  consulte_le: 2026-12-23
+  lecture: original
+- id: ps-rn-ecole-2024
+  titre: "Interdiction des portables, vouvoiement des professeurs, uniforme : Jordan Bardella promet un « big bang de l’autorité » à l’école"
+  editeur: "Public Sénat"
+  type: presse
+  url: https://www.publicsenat.fr/actualites/education/interdiction-des-portables-vouvoiement-des-professeurs-uniforme-jordan-bardella-promet-un-big-bang-de-lautorite-a-lecole
+  publie_le: '2024-06-24'
+  consulte_le: 2026-12-23
+  lecture: original
