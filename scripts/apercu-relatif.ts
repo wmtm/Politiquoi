@@ -17,5 +17,5 @@ for (const f of readdirSync('apercu', { recursive: true, encoding: 'utf8' })) {
       .replace('data-racine="/"', `data-racine="${r}"`)
       .replace(/"vers":"([^"]*)"/g, (_, c) => `"vers":"${page(c)}"`));
   } else if (f.endsWith('.js')) writeFileSync(p, readFileSync(p, 'utf8').replaceAll('dico/#', 'dico/index.html#'));
-  else if (f.endsWith('.css')) writeFileSync(p, readFileSync(p, 'utf8').replaceAll('url(/_astro/', 'url(./'));
+  else if (f.endsWith('.css')) writeFileSync(p, readFileSync(p, 'utf8').replaceAll('url(/fichiers/', 'url(./'));
 }

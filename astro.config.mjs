@@ -6,6 +6,6 @@ export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
   output: 'static',
   trailingSlash: 'always',
-  build: { inlineStylesheets: 'never' },
+  build: { inlineStylesheets: 'never', assets: 'fichiers' },
   devToolbar: { enabled: false },
 });
