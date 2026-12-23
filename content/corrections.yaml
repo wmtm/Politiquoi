@@ -13,3 +13,4 @@
 - { date: 2026-12-23, type: mise-a-jour, texte: "Ajout des positions sur les retraites et les impôts, dans les fiches et le comparateur." }
 - { date: 2026-12-23, type: mise-a-jour, texte: "Ajout des positions sur la santé et l'école, dans les fiches et le comparateur." }
 - { date: 2026-12-23, type: mise-a-jour, texte: "Ajout de six sujets au comparateur et aux fiches : immigration, sécurité et justice, logement, dette et dépenses, Europe, institutions. Les positions que nous n'avons pas trouvées sont indiquées comme non documentées." }
+- { date: 2026-12-23, type: mise-a-jour, texte: "Présidentielle : l'Élysée a avancé le scrutin d'une semaine, aux 11 et 25 avril 2027 (au lieu des 18 avril et 2 mai). Calendrier mis à jour ; le décret de convocation reste à paraître." }

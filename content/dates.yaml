@@ -23,21 +23,17 @@ dates:
     enjeu: On y verra mieux d'où vient la hausse ou la baisse.
     sources:
       - insee-pib-t3-2026
-  - date: 2027-04-18
+  - date: 2027-04-11
     titre: Présidentielle, premier tour
     confirmee: false
-    passe: "Date annoncée, mais discutée. Le 20 décembre, le ministre de l'Intérieur a annoncé qu'une majorité de partis veut avancer au 11 avril et qu'une décision sera prise sous peu."
+    passe: "Date annoncée par l'Élysée le 23 décembre, à la place du 18 avril. Le décret de convocation des électeurs doit encore paraître, au plus tard le 31 janvier."
     enjeu: Les électeurs départagent les candidats. Deux restent, sauf si l'un obtient tout de suite la majorité.
     sources:
-      - lcp-dates
-      - lcp-dates-avance
-      - fi-dates-nunez
-  - date: 2027-05-02
+      - lcp-dates-11-avril
+  - date: 2027-04-25
     titre: Présidentielle, second tour
     confirmee: false
-    passe: Date liée à celle du premier tour. En cas d'avance, ce serait le 25 avril.
+    passe: "Date annoncée par l'Élysée le 23 décembre, à la place du 2 mai. Le décret doit encore paraître."
     enjeu: Le choix du prochain président ou de la prochaine présidente.
     sources:
-      - lcp-dates
-      - lcp-dates-avance
-      - fi-dates-nunez
+      - lcp-dates-11-avril

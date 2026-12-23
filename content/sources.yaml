@@ -1344,3 +1344,13 @@
   publie_le: '2026-06-22'
   consulte_le: 2026-12-23
   lecture: original
+- id: lcp-dates-11-avril
+  titre: "Présidentielle 2027: les dates de l'élection avancées aux 11 et 25 avril, annonce l'Élysée"
+  editeur: LCP
+  type: presse
+  url: https://lcp.fr/actualites/presidentielle-2027-les-dates-de-l-election-avancees-aux-11-et-25-avril-annonce-l-elysee
+  publie_le: '2026-12-23'
+  consulte_le: '2026-12-23'
+  lecture: original
+  limites: Annonce de l'Élysée. Le décret de convocation n'est pas encore paru.
+  citation: "la date du dimanche 11 avril 2027 a été retenue"
