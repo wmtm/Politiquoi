@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PolitiQuoi expansion concepts</title>
+<meta name="claude:search" content="Proposal page with working concepts for expanding a French political education website: navigation, homepage, beginner path, political spectrum, debate page, iceberg, cause-and-effect diagram and political calendar. The reader clicks through each concept, then checks the build plan, limits and decisions. Cream, ink and violet, with a large iceberg. Also a wireframe board or design proposal.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--creme:#fff6e4;--papier:#fffdf8;--encre:#1b1726;--doux:#575064;--violet:#6a3df0;--fonce:#4d22cc;--lavande:#dccfff;--menthe:#bdf0d6;--peche:#ffcfb3;--jaune:#ffe171;--rose:#ffc6de;--bleu:#bfe1ff;--eau:#9fd0f7;--t:'Bricolage Grotesque','Trebuchet MS',sans-serif;--b:2.5px solid var(--encre)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--creme);color:var(--encre);font:17px/1.55 'Atkinson Hyperlegible',Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--t);font-weight:800;line-height:1.06;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,76px)}h2{font-size:clamp(30px,4vw,50px)}h3{font-size:24px}h4{font-size:19px;letter-spacing:0}
+p{margin:0;max-width:68ch}p+p{margin-top:.8em}ul,ol{margin:0;padding-left:1.2em}li+li{margin-top:.4em}
+a{color:inherit;text-underline-offset:3px}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:4px}[hidden]{display:none!important}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}.in{max-width:1200px;margin:auto}
+.head{display:grid;gap:14px;margin-bottom:30px}
+.lav{background:var(--lavande)}.jau{background:var(--jaune)}.men{background:var(--menthe)}.pec{background:var(--peche)}.ros{background:var(--rose)}.ble{background:var(--bleu)}.enc{background:var(--encre);color:var(--creme)}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,4vw,56px)}
+.toc{position:sticky;top:0;z-index:9;display:flex;gap:4px;overflow-x:auto;background:var(--creme);border-block:var(--b);padding:8px max(5vw,16px)}
+.toc a{flex:none;padding:10px 13px;border-radius:99px;text-decoration:none;font:600 16px/1.3 var(--t)}.toc a:hover{background:var(--lavande)}
+.mock{background:var(--papier);color:var(--encre);border:var(--b);border-radius:22px;padding:clamp(16px,2.6vw,34px)}
+.tag{display:inline-block;padding:2px 10px;border:2px dashed var(--encre);border-radius:99px;font-size:14px;line-height:1.4;background:var(--papier);color:var(--encre)}
+.tag.ok{border-style:solid;background:var(--menthe)}
+.rows{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 16px;border:var(--b);border-radius:99px;background:var(--papier);color:var(--encre);cursor:pointer;font:600 16px/1.25 var(--t);text-align:left}
+.chip[aria-pressed=true]{background:var(--encre);color:var(--creme)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border:var(--b);border-radius:99px;background:var(--violet);color:#fff;font:700 17px/1.2 var(--t);cursor:pointer;box-shadow:0 5px 0 var(--encre);text-decoration:none}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--encre)}
+.s{font-size:15px;line-height:1.45}.g{color:var(--doux)}.enc .g{color:#c9c1d8}
+.note{margin-top:22px;max-width:76ch}
+.big{font:700 clamp(20px,2.3vw,27px)/1.28 var(--t);letter-spacing:-.01em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:2px solid var(--encre)}th{font-family:var(--t)}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:14px;color:var(--doux)}.stack td:first-child::before{display:none}}
+/* hero */
+.hero{padding:clamp(28px,4vw,56px) max(5vw,16px) 0}
+.hero .in{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(20px,4vw,56px);align-items:end}
+.hero svg{display:block;width:100%;height:auto}
+.hero .txt{padding-bottom:clamp(28px,5vw,72px);display:grid;gap:20px}
+@media(max-width:760px){.hero .in{grid-template-columns:1fr}.hero .txt{padding-bottom:0}}
+/* nav */
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border-bottom:var(--b);padding-bottom:14px}
+.logo{font:800 24px/1 var(--t);letter-spacing:-.05em;margin-right:auto}.logo b{color:var(--violet)}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:18px}
+.menu div{padding:18px;border-radius:16px}
+.low{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;align-items:center}
+/* home */
+.home{display:grid;grid-template-columns:repeat(6,1fr);gap:0;padding:0;overflow:hidden}
+.home>div{grid-column:span 6;padding:clamp(18px,2.6vw,34px);border-bottom:var(--b);display:grid;gap:12px;align-content:start}.home>div:last-child{border:0}
+@media(min-width:800px){.home .h2{grid-column:span 2}.home .h3{grid-column:span 3}.home .h4{grid-column:span 4}.home .r{border-right:var(--b)}}
+.home>.new{position:relative}
+/* path */
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 18px;list-style:none;padding:0;margin:0}
+.path li{margin:0;position:relative}
+.path button{width:100%;height:100%;min-height:104px;padding:14px;border:var(--b);border-radius:18px;background:var(--papier);cursor:pointer;text-align:left;font:700 17px/1.18 var(--t);display:grid;gap:8px;align-content:start;position:relative}
+.path button[aria-pressed=true]{background:var(--violet);color:#fff}
+.path span{font-size:27px;line-height:1}
+@media(min-width:701px){.path li:not(:nth-child(4n)):after{content:'';position:absolute;top:50%;left:100%;width:20px;border-top:4px dotted var(--encre)}}
+@media(max-width:700px){.path{grid-template-columns:repeat(2,1fr);gap:12px}}
+.lesson{display:grid;gap:18px;margin-top:26px}
+/* axes */
+.axis{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:8px 14px;align-items:center;padding:12px 0;border-bottom:2px solid var(--encre)}
+.axis button{min-height:58px;border-radius:14px;width:100%;font-size:15.5px}
+.axis .r{text-align:right}.axis p{text-align:center;font:700 15.5px/1.25 var(--t)}
+@media(max-width:640px){.axis{grid-template-columns:1fr 1fr}.axis p{grid-column:1/3;grid-row:1;text-align:left}}
+.say{padding:20px;background:var(--jaune);border-radius:4px 22px 22px 22px;margin-top:22px}
+/* debate */
+.deb{display:grid;grid-template-columns:260px 1fr;gap:clamp(18px,3vw,40px);margin-top:22px}
+.deb nav{display:grid;gap:2px;align-content:start}
+.deb nav button{border:0;background:none;text-align:left;padding:9px 12px;min-height:44px;border-radius:12px;cursor:pointer;font:600 16px/1.25 var(--t)}.deb nav button:hover{background:var(--lavande)}
+.deb nav button[aria-current=true]{background:var(--encre);color:var(--creme)}
+@media(max-width:800px){.deb{grid-template-columns:1fr}.deb nav{display:flex;overflow-x:auto;padding-bottom:6px}.deb nav button{flex:none;border:2px solid var(--encre)}}
+.pane{display:grid;gap:16px;align-content:start;min-height:430px}
+.args{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.arg{border:var(--b);border-radius:18px;padding:18px;background:var(--creme);display:grid;gap:10px;align-content:start}
+details{border-top:2px solid var(--encre);padding-top:10px}summary{cursor:pointer;font:700 16px/1.4 var(--t);min-height:32px}details p,details ul{margin-top:8px}
+/* labels */
+.lab{display:inline-flex;gap:6px;align-items:center;width:fit-content;padding:3px 11px;font:700 15px/1.4 var(--t);border:2px solid var(--encre);color:var(--encre)}
+.fait{background:var(--menthe);border-radius:3px}.hyp{background:var(--jaune);border-style:dashed;border-radius:99px}.inc{background:var(--papier);border:3px dotted var(--encre);border-radius:3px}
+/* iceberg */
+.berg{position:relative;border:var(--b);border-radius:22px;overflow:hidden;background:linear-gradient(#fff1cf 0 27%,#8ec6f3 27%,#2f63b8 100%)}
+.berg>svg{position:absolute;inset:0;width:100%;height:100%}
+.berg>div{position:relative;padding:22px 16px;display:grid;gap:12px;justify-items:center}
+.air{height:270px;align-content:end}.sea{min-height:640px;align-content:start;padding-top:20px!important}
+.berg h4{justify-self:start;background:var(--papier);padding:4px 12px;border:2px solid;border-radius:99px;margin-bottom:auto}
+.berg .rows{justify-content:center;max-width:560px}
+.berg .chip{font-size:15.5px}@media(min-width:861px){.sea .rows{gap:16px 12px}.sea .chip{min-height:52px}}
+.ice{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}@media(max-width:860px){.ice{grid-template-columns:1fr}}
+.stick{display:grid;gap:12px}@media(min-width:861px){.stick{position:sticky;top:84px}}
+@media(max-width:480px){.path button,.axis button{font-size:15px;padding:10px;letter-spacing:-.01em}.node{font-size:14px;padding:9px 3px}}
+/* papillon */
+.fly{display:grid;gap:14px}
+.start{justify-self:center;padding:16px 26px;background:var(--violet);color:#fff;border:var(--b);border-radius:99px;font:800 22px/1.1 var(--t)}
+.wings{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.wings{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.wings{gap:8px}}
+.wing{padding:16px 12px 26px;border:var(--b);display:grid;justify-items:center;align-content:start}
+.wing:nth-child(1){border-radius:90px 18px 18px 60px}.wing:nth-child(4){border-radius:18px 90px 60px 18px}.wing:nth-child(2){border-radius:18px 18px 18px 60px}.wing:nth-child(3){border-radius:18px 18px 60px 18px}
+@media(max-width:900px){.wing:nth-child(n){border-radius:22px}}
+.wing h4{text-align:center;padding:14px 4px 10px}
+.node{width:100%;padding:10px 8px;background:var(--papier);border:2px solid;border-radius:12px;text-align:center;font:600 15.5px/1.2 var(--t)}
+.link{position:relative;width:46px;height:58px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.link:before{content:'';position:absolute;inset:0 auto 0 50%;border-left:4px dashed var(--encre);margin-left:-2px}
+.link i{position:relative;width:32px;height:32px;border:2.5px solid var(--encre);border-radius:50%;background:var(--papier);display:grid;place-items:center;font:800 17px/1 var(--t)}
+.link[aria-pressed=true] i{background:var(--violet);color:#fff}
+.link.solid:before{border-left-style:solid}.link.cut:before{border-left-style:dotted}.link.cut i{background:var(--encre);color:var(--creme)}
+.node.after{border-style:dotted;background:transparent;font-weight:400}.link.after i{border-style:dotted}
+/* calendar */
+.ev{display:grid;grid-template-columns:150px 1fr auto;gap:6px 20px;padding:18px 0;border-bottom:2px solid var(--encre);align-items:start}.ev time{font:800 20px/1.15 var(--t)}
+@media(max-width:640px){.ev{grid-template-columns:1fr}}
+.st{padding:3px 11px;font:700 15px/1.4 var(--t);border:2px solid;width:fit-content;border-radius:99px;background:var(--papier)}.st.prov{border-style:dashed}.st.fini{background:var(--encre);color:var(--creme)}.st.conf{border-radius:3px;background:var(--lavande)}
+.month{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.month b{text-align:center;font-size:14px}.month div{min-height:64px;padding:6px;border:2px solid #1b172633;border-radius:9px;font-size:14px;line-height:1.2}.month .on{border-color:var(--encre);background:var(--jaune);font-weight:700}
+@media(max-width:640px){.month .on span{display:none}.month div{min-height:46px}}
+.road{display:grid;grid-template-columns:repeat(6,minmax(165px,1fr));min-width:1000px;border-top:5px solid var(--encre);margin-top:14px}.road>div{padding:16px 12px 10px 0;position:relative}.road>div:before{content:'';position:absolute;top:-13px;left:0;width:20px;height:20px;border-radius:50%;background:var(--violet);border:var(--b)}
+input[type=range]{width:100%;height:44px;accent-color:var(--violet)}
+.dec{counter-reset:d;list-style:none;padding:0;display:grid;gap:0}.dec li{display:grid;grid-template-columns:1fr 1.5fr;gap:8px 32px;padding:20px 0;border-top:2px solid var(--creme);margin:0}@media(max-width:700px){.dec li{grid-template-columns:1fr}}
+.enc a:focus-visible,.enc button:focus-visible{outline-color:var(--jaune)}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.bob{animation:bob 6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(5px)}}}
+</style>
+</head>
+<body>
+<header class="hero ble"><div class="in">
+  <div class="txt">
+    <h1>Same site, three new ways in</h1>
+    <p class="big">Les bases, On en débat ? and La face cachée slot into the site you already have. Nothing gets rebuilt and no existing address changes.</p>
+    <p>Click through the seven concepts, then settle the five decisions at the end. French copy marked <span class="tag">Texte d'exemple</span> shows tone and layout. That copy has not been sourced and will not be published as it is.</p>
+    <p><a class="btn" href="#decisions">See the five decisions</a></p>
+  </div>
+  <svg viewBox="0 0 520 470" role="img" aria-label="An iceberg shaped like a question mark's dot: a small tip above the water, a large mass below">
+    <defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b9be0"/><stop offset="1" stop-color="#2f63b8"/></linearGradient></defs>
+    <circle cx="420" cy="74" r="44" fill="#ffe171" stroke="#1b1726" stroke-width="3"/>
+    <rect x="-400" y="188" width="1400" height="300" fill="url(#w)"/>
+    <g class="bob"><path d="M150 190 196 104 246 128 292 58 352 120 388 190z" fill="#fffdf8" stroke="#1b1726" stroke-width="4" stroke-linejoin="round"/><path d="M292 58 352 120 388 190H300L318 126z" fill="#dccfff"/>
+    <path d="M94 192H436L464 268 404 344 372 424 290 456 206 420 150 350 74 284z" fill="#cfe7ff" stroke="#1b1726" stroke-width="4" stroke-linejoin="round"/><path d="M436 192 464 268 404 344 372 424 290 456 330 330 300 192z" fill="#a9c9f5"/>
+    <g><circle cx="222" cy="258" r="21" fill="#fff" stroke="#1b1726" stroke-width="4"/><circle cx="286" cy="258" r="21" fill="#fff" stroke="#1b1726" stroke-width="4"/><circle cx="226" cy="264" r="9" fill="#1b1726"/><circle cx="290" cy="264" r="9" fill="#1b1726"/><path d="M264 222l42-9" stroke="#1b1726" stroke-width="7" stroke-linecap="round"/></g></g>
+    <path d="M-400 188H1000" stroke="#1b1726" stroke-width="4"/>
+  </svg>
+</div></header>
+<nav class="toc" aria-label="Sections"><a href="#nav">Navigation</a><a href="#home">Homepage</a><a href="#zero">Niveau zéro</a><a href="#spectre">Spectrum</a><a href="#debat">Debate page</a><a href="#iceberg">Iceberg</a><a href="#papillon">Effet papillon</a><a href="#dates">Calendar</a><a href="#tech">Architecture</a><a href="#limits">Limits</a><a href="#decisions">Decisions</a></nav>
+
+<section class="band" id="nav"><div class="in">
+  <div class="head"><h2>Eight universes, four doors</h2><p>Eight menu items don't fit on a phone, and they'd make a beginner choose before knowing what anything means. I suggest grouping them by what the visitor wants to do. Every universe keeps its own page and address.</p></div>
+  <div class="mock" lang="fr">
+    <div class="nav"><span class="logo">politiquoi <b>?</b></span><span id="doors" class="rows"></span><span class="chip" style="cursor:default">📂 Mon dossier</span><span class="chip" style="cursor:default">Chercher</span></div>
+    <div id="menu" class="menu" aria-live="polite"></div>
+    <div class="low"><span class="btn" style="background:var(--jaune);color:var(--encre)">Attends, je n'ai pas les bases</span><span class="s">Sur chaque page. Ouvre l'explication dans un panneau, sans perdre ta place.</span></div>
+  </div>
+  <p class="note">Le dico, the sources and the method stay in the footer and in search. On a phone, the four doors become one short menu, and the beginner button stays at the bottom of the screen.</p>
+</div></section>
+
+<section class="band pec" id="home"><div class="in">
+  <div class="head"><h2>The homepage shows one thing of each kind</h2><p>The question mark made of 577 seats stays as the opening. Below it come six short stops, each leading somewhere deeper. The party-agreement diagram moves to Les idées, and the « déclic du jour » becomes « Le fait auquel tu n'avais pas pensé ».</p></div>
+  <div class="mock home" lang="fr">
+    <div class="h4 r"><p class="s">Ouverture actuelle, conservée</p><h3 style="font-size:clamp(34px,5vw,60px)">politi<br>quoi <span style="color:var(--violet)">?</span></h3><p>La politique, sans le mal de tête.</p></div>
+    <div class="h2 jau"><h3>🎒 Je ne comprends rien à la politique</h3><p>Parfait, on commence ensemble. Pas besoin d'avoir fait Sciences Po.</p><p><a class="btn" href="#zero">Je pars de zéro</a></p></div>
+    <div class="lav"><p>💬 La question de la semaine</p><h3 style="font-size:clamp(28px,4vw,48px)">Faut-il interdire les réseaux sociaux aux moins de 15 ans ?</h3><p>Un nouveau projet de loi a été déposé à l'Assemblée le 17 décembre 2026. <span class="tag ok">Vérifié dans l'original</span></p></div>
+    <div class="h3 r ble"><h3>🧊 Et si on regardait sous la surface ?</h3><p>Le SMIC augmente. Et ensuite ?</p><p><a href="#iceberg">Plonger</a></p></div>
+    <div class="h3"><h3>💡 Le fait auquel tu n'avais pas pensé</h3><p class="big">La majorité absolue à l'Assemblée n'est pas toujours 289. Aujourd'hui, c'est 288.</p><p>Trois sièges sont vacants, et on compte sur les sièges pourvus. Pour voter une loi ordinaire, la majorité des votants suffit en général. <span class="tag ok">Vérifié dans l'original</span></p></div>
+    <div class="h3 r"><h3>🔥 Les questions qui font débat</h3><p>Faut-il augmenter fortement le SMIC ?</p><p>Faut-il supprimer ou limiter le 49.3 ?</p><p><a href="#debat">Toutes les questions</a></p></div>
+    <div class="h3 men"><h3>📅 Les prochains rendez-vous</h3><div id="next"></div><p><a href="#dates">Tout le calendrier</a></p></div>
+  </div>
+</div></section>
+
+<section class="band jau" id="zero"><div class="in">
+  <div class="head"><h2>Niveau zéro is a board, not a table of contents</h2><p>Twelve squares, in a suggested order that nobody is forced to follow. Opened squares are remembered in the browser only. Milestones say what you explored, never what you think. Pick a square.</p></div>
+  <div class="mock" lang="fr"><ol class="path" id="path"></ol><div class="lesson" id="lesson" aria-live="polite"></div></div>
+  <div class="mock" lang="fr" style="margin-top:24px"><p class="s">Le jeu du chapitre 4</p><h3>🏛️ Mais qui décide de ça ?</h3><p class="big" id="qq" style="margin:14px 0"></p><div class="rows" id="qa"></div><div id="qr" aria-live="polite" style="margin-top:16px"></div><p style="margin-top:14px"><button class="chip" id="qn">Situation suivante</button> <span class="tag">Texte d'exemple</span></p></div>
+  <p class="note">The institutions map lives once, in La mécanique. Chapter 4 opens it, so there is only one version to keep correct.</p>
+</div></section>
+
+<section class="band" id="spectre"><div class="in">
+  <div class="head"><h2>Six lines instead of one</h2><p>You move a fictional character, never yourself or a party. Each line moves on its own, and the character never gets a total, a score or a label. That's the lesson.</p></div>
+  <div class="mock" lang="fr"><p class="big">« Non, la politique ne se résume pas à gauche contre droite. »</p><div class="rows" id="who" style="margin:18px 0"></div><div id="axes"></div><div class="say" id="say" aria-live="polite"></div><p style="margin-top:14px"><span class="tag">Texte d'exemple</span></p></div>
+  <p class="note">The chapter opens with an illustrated scene of the 1789 assembly, then shows how the two words changed meaning. « Extrême gauche » and « extrême droite » get several attributed definitions, including who disputes them.</p>
+</div></section>
+
+<section class="band lav" id="debat"><div class="in">
+  <div class="head"><h2>A debate page you can walk through</h2><p>One question, sixteen short stops, always in the same order. Parties come only after the substance. « Mode débutant » adds plain definitions beside the hard words.</p></div>
+  <div class="mock" lang="fr">
+    <div class="rows" style="justify-content:space-between;align-items:center"><h3 style="font-size:clamp(28px,4vw,46px)">Faut-il augmenter fortement le SMIC ?</h3><button class="chip" id="beg" aria-pressed="false">🎒 Mode débutant</button></div>
+    <div class="deb"><nav id="dn" aria-label="Étapes du débat"></nav><div class="pane" id="dp"></div></div>
+    <div class="rows" style="margin-top:20px"><button class="chip" id="dprev">Étape précédente</button><button class="btn" id="dnext">Étape suivante</button></div>
+  </div>
+</div></section>
+
+<section class="band" id="iceberg"><div class="in">
+  <div class="head"><h2>The iceberg goes deeper without going darker</h2><p>Below the surface you find welcome effects, awkward ones and open questions, mixed together. Nothing is coloured good or bad. Every item opens on its label and its evidence.</p></div>
+  <div class="ice" lang="fr">
+    <div class="berg"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M26 30 35 13 45 17 56 5 68 16 77 30z" fill="#fffdf8" stroke="#1b1726" stroke-width="2.5" vector-effect="non-scaling-stroke"/><path d="M8 30H92L97 48 86 68 74 90 54 98 34 91 16 70 3 50z" fill="#cfe7ff" opacity=".93" stroke="#1b1726" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
+      <div class="air"><h4>Ce qu'on voit</h4><div class="rows" id="up"></div></div>
+      <div class="sea"><h4 style="margin-bottom:14px">Ce qu'on voit moins</h4><div class="rows" id="down"></div></div></div>
+    <div class="stick"><div class="mock" id="bi" aria-live="polite"></div></div>
+  </div>
+  <div class="mock" style="margin-top:24px"><h3>Your six new labels sit under the six existing ones</h3><p style="margin-top:10px">Twelve separate badges would be impossible to learn. The new ones keep the shape of their family and add a more precise name.</p>
+    <div class="duo" style="margin-top:18px" lang="fr"><div><h4>Fait</h4><p class="rows" style="margin-top:8px"><span class="lab fait">📌 Fait méconnu</span><span class="lab fait">📊 Effet observé</span></p></div><div><h4>Hypothèse</h4><p class="rows" style="margin-top:8px"><span class="lab hyp">🔗 Mécanisme possible</span><span class="lab hyp">🔬 Hypothèse étudiée</span></p></div><div><h4>Incertitude</h4><p class="rows" style="margin-top:8px"><span class="lab inc">⚖️ Résultats contrastés</span><span class="lab inc">❔ Question ouverte</span></p></div></div></div>
+</div></section>
+
+<section class="band ros" id="papillon"><div class="in">
+  <div class="head"><h2>One decision, four wings</h2><p>Each « ? » is a causal link you can question. Switch a condition on to see where a chain could break. A dashed line means a possible mechanism, and a line only becomes solid once a source read in full documents the effect. Only one is solid so far.</p></div>
+  <div class="mock" lang="fr"><div class="fly"><div class="start">🦋 Hausse du SMIC</div><div class="wings" id="wings"></div></div>
+    <h4 style="margin:26px 0 10px">Et si… ?</h4><div class="rows" id="conds"></div>
+    <div class="say" id="li" aria-live="polite"></div><p style="margin-top:14px"><span class="tag">Texte d'exemple</span> Ces chemins sont des hypothèses, pas des prévisions.</p></div>
+  <p class="note">Wings three and four start from the same decision and reach opposite answers about studying. Showing both, with their conditions, is what keeps the diagram honest. On a phone the wings fold into two columns.</p>
+</div></section>
+
+<section class="band" id="dates"><div class="in">
+  <div class="head"><h2>A calendar that says how sure it is</h2><p>These are real dates, checked on 23 December 2026. Each one shows its status and whether we read the official page or only a search extract.</p></div>
+  <div class="mock" lang="fr"><div class="rows" id="cv"></div><div id="cal" style="margin-top:14px"></div></div>
+  <p class="note">On the site, each event will offer an .ics file to add to a personal calendar. Once an event has passed, its card links to a sourced « Ce qui s'est vraiment passé ».</p>
+</div></section>
+
+<section class="band men" id="tech"><div class="in">
+  <div class="head"><h2>Still a static site: no database, no paid service</h2><p>The new universes use what exists: YAML files checked at build time, the source panel, the dictionary, the local folder and the party comparison.</p></div>
+  <div class="mock"><table class="stack"><thead><tr><th>Addition</th><th>Reuses</th><th>New</th><th>The build will refuse</th></tr></thead><tbody id="tt"></tbody></table></div>
+  <div class="duo" style="margin-top:32px"><div><h3>Weekly updates</h3><p style="margin-top:10px">A scheduled GitHub job reads Assemblée open data and INSEE release dates, then opens a to-do for an editor. It never publishes. An overdue debate shows its last review date, and past versions stay readable with a note of what changed.</p></div><div><h3>Connecting everything</h3><p style="margin-top:10px">Each subject gets one identifier, such as « smic ». Lesson, news, debate, party positions, iceberg and dates that share it link to each other automatically, and the build flags dead ends.</p></div></div>
+</div></section>
+
+<section class="band" id="limits"><div class="in">
+  <div class="head"><h2>Research and review will take longer than code</h2></div>
+  <div class="duo">
+    <div><h3>Volume</h3><p style="margin-top:10px">Your brief lists 12 chapters, 22 political concepts, 27 economic terms and 47 debate questions. Each debate has sixteen parts, with every claim sourced and approved by a person. No reviewer is named yet.</p></div>
+    <div><h3>Access to sources</h3><p style="margin-top:10px">Sénat, Légifrance, Conseil constitutionnel, DARES, DREES, Banque de France and party sites aren't readable from this workspace today. Vie-publique and info.gouv.fr refuse automated reading, so a person must open those. This matters: a search summary blamed the SMIC rise for 110,000 lost jobs, while the report itself attributes them to a freeze in employer contribution relief. Until originals are read, claims stay in draft.</p></div>
+    <div><h3>Causal claims</h3><p style="margin-top:10px">Many effects you list have mixed evidence, or none for France. Some icebergs will hold more open questions than facts. I'd rather show that than fill the gaps.</p></div>
+    <div><h3>Contested words</h3><p style="margin-top:10px">Populism, fascism and « extrême droite » need academic sources and ideally a political scientist or historian as reviewer. Encyclopedia summaries aren't enough.</p></div>
+    <div><h3>Simulators</h3><p style="margin-top:10px">Voting systems and gross pay can be calculated exactly. The effect of a policy on jobs or prices can't, so those controls will change the questions shown, never output a forecast.</p></div>
+    <div><h3>Election period</h3><p style="margin-top:10px">The presidential vote is announced for 18 April and 2 May 2027. A lawyer should check the site, its share cards and « Mon avis, pour moi » before launch. Private notes would be off by default and erasable in one tap.</p></div>
+  </div>
+</div></section>
+
+<section class="band enc" id="decisions"><div class="in">
+  <div class="head"><h2>Five decisions before I build</h2><p>My recommendation is on the right. A simple “yes to all” is enough.</p></div>
+  <ol class="dec">
+    <li><h3>Navigation</h3><p>Four doors plus Mon dossier, instead of eight items in the bar.</p></li>
+    <li><h3>Labels</h3><p>Your six new labels become more precise versions of the existing six.</p></li>
+    <li><h3>First three debates</h3><p>The SMIC, after its 1 December 2026 rise. Social networks under 15, with a new bill tabled on 17 December. The 49.3, used to pass the 2027 budget, adopted on 18 December. All three are current today and cover three different themes.</p></li>
+    <li><h3>Order of work</h3><p>First the reusable parts with the SMIC debate, iceberg and butterfly as one finished example. Then left/right and the institutions map. Then the two other debates, and the essential economics lessons.</p></li>
+    <li><h3>Who approves content</h3><p>At least one named person who reads the originals and signs off. Until then I can build everything as a draft, but the public build will stay locked.</p></li>
+  </ol>
+</div></section>
+<script src="concepts.js"></script>
+</body></html>
