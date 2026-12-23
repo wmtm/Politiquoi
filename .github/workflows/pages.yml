@@ -1,0 +1,33 @@
+name: Mettre en ligne (GitHub Pages)
+# Brouillon public : les pages non relues gardent leur bandeau et « noindex ».
+on:
+  push:
+    branches: [claude/optimistic-franklin-9nxdn1]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.mise.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+        env:
+          SITE_URL: https://wmtm.github.io
+          BASE_PATH: /Politiquoi/
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+      - id: mise
+        uses: actions/deploy-pages@v4
