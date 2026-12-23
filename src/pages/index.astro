@@ -242,18 +242,18 @@ const svg = (nom: 'berg') => `<svg class="dessin" viewBox="0 14 300 190" aria-hi
   });
 </script>
 <style>
-  .mag { padding: 0 var(--cote) 56px; max-width: calc(1360px + 2 * var(--cote)); margin-inline: auto; }
+  /* Chaque bande prend toute la largeur et cadre elle-même son contenu : sûr avec le texte agrandi. */
+  .mag { --bord-page: max(var(--cote), calc((100% - 1280px) / 2)); padding-bottom: 56px; }
   .mag h3 { margin: 0; } .mag h3 a { text-decoration: none; } .mag h3 a:hover { text-decoration: underline; }
   .mag summary { min-height: 40px; display: list-item; padding: 8px 0; font-weight: 700; cursor: pointer; } .mag details p { margin: 4px 0 10px; }
-  .tetiere { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: end; padding: 16px 0 10px; border-bottom: 3px solid var(--encre); }
+  .tetiere { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: end; padding: 16px 0 10px; margin-inline: var(--bord-page); border-bottom: 3px solid var(--encre); }
   .tetiere h1 { font-size: clamp(30px, 3.8vw, 52px); letter-spacing: -0.04em; } .tetiere p { margin: 0; }
   .bandeau { grid-column: 1 / -1; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 15px; } .bandeau b { margin-right: 6px; }
   .bandeau a { display: inline-flex; gap: 6px; align-items: center; min-height: 36px; padding: 4px 11px; border: var(--bord); border-radius: 99px; background: var(--papier); text-decoration: none; font-weight: 700; } .bandeau i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
-  .reprise { display: block; margin-top: 14px; padding: 12px 18px; background: var(--menthe); border-radius: 14px; }
-  .zone { padding: clamp(22px, 3.4vw, 48px) 0; scroll-margin-top: 80px; }
+  .reprise { display: block; margin: 14px var(--bord-page) 0; padding: 12px 18px; background: var(--menthe); border-radius: 14px; }
+  .zone { padding: clamp(22px, 3.4vw, 48px) var(--bord-page); scroll-margin-top: 80px; }
   .rubrique { font-size: clamp(27px, 3.4vw, 44px); margin: 0 0 14px; }
   .chapo { font-size: clamp(18px, 1.6vw, 22px); max-width: 46em; margin: 0 0 18px; }
-  .teinte-peche, .teinte-lavande, .teinte-jaune, .teinte-bleu, .teinte-rose, .fond { margin-inline: calc(50% - 50vw); padding-inline: max(var(--cote), calc(50vw - 680px)); }
   .teinte-peche { background: var(--peche); } .teinte-lavande { background: var(--lavande); } .teinte-jaune { background: var(--jaune); } .teinte-bleu { background: var(--bleu); } .teinte-rose { background: var(--rose); }
   .bento { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.3fr) minmax(0, 1fr); grid-template-rows: auto auto; gap: 14px; }
   .histoire { background: var(--papier); border: var(--bord); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
@@ -294,5 +294,5 @@ const svg = (nom: 'berg') => `<svg class="dessin" viewBox="0 14 300 190" aria-hi
     .partis > *, .debats > *, .jeu > *, .frise > * { flex: 0 0 85%; scroll-snap-align: start; }
     .etages li:nth-child(n + 7) { display: none; }
   }
-  .confiance { text-align: center; padding-top: 28px; margin: 0 auto; }
+  .confiance { text-align: center; padding: 28px var(--cote) 0; margin: 0 auto; }
 </style>
