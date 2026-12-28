@@ -106,7 +106,7 @@ const svg = (nom: 'berg') => `<svg class="dessin" viewBox="0 14 300 190" aria-hi
             </div>
           </article>
         ))}
-        {cartes.map((c) => (
+        {cartes.slice(0, 2).map((c) => (
           <article class="debat">
             {c.dessin === 'berg' ? <Fragment set:html={svg('berg')} /> : <Dessin nom={c.dessin} />}
             <div class="corps">
