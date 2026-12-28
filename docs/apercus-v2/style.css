@@ -1,0 +1,32 @@
+@font-face{font-family:Titre;src:url(titre.woff2) format('woff2');font-weight:200 800}
+@font-face{font-family:Texte;src:url(texte.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Texte;src:url(gras.woff2) format('woff2');font-weight:700}
+:root{color-scheme:light;--creme:#f8f5ee;--papier:#fffdf9;--encre:#302b40;--doux:#5a5368;--violet:#5a3fb0;--lavande:#c5b4ef;--menthe:#c6dfce;--peche:#f4c4a5;--jaune:#f6d991;--rose:#f0c9d5;--bleu:#c9dff0;--lin:#e5e0d9;--sauge:#b9cdb0;--sauge-f:#2f4a35;--miel:#fbeec2;--t:Titre,'Trebuchet MS',sans-serif}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--creme);color:var(--encre);font:18px/1.55 Texte,Verdana,sans-serif;overflow-wrap:break-word}
+h1,h2,h3{font-family:var(--t);font-weight:800;line-height:1.05;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,64px)}h2{font-size:clamp(26px,3.6vw,40px)}h3{font-size:22px;line-height:1.15}
+p{margin:0;max-width:66ch}p+p{margin-top:.7em}a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.avis{background:var(--encre);color:var(--creme);font-size:15px;text-align:center;padding:8px 18px}.avis p{margin:auto}
+.haut{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px max(4vw,14px);border-bottom:1.5px solid #302b4030}.haut b{font:800 24px var(--t);margin-right:auto}
+.haut a{display:inline-flex;min-height:44px;align-items:center;text-decoration:none;font:600 16px var(--t);padding:0 10px;border-radius:99px}.haut a[aria-current]{background:var(--encre);color:var(--creme)}
+.bande{padding:clamp(36px,6vw,80px) max(5vw,18px)}.large{max-width:1180px;margin:auto}.lire{max-width:780px;margin:auto}
+.pile>*+*{margin-top:18px}.petit{font-size:15px;line-height:1.45}.doux{color:var(--doux)}
+.lav{background:var(--lavande)}.jau{background:var(--jaune)}.men{background:var(--menthe)}.pec{background:var(--peche)}.lin{background:var(--lin)}.ros{background:var(--rose)}.ble{background:var(--bleu)}.sau{background:#dfe8d6}.mie{background:var(--miel)}.enc{background:var(--encre);color:var(--creme)}.enc .doux{color:#c9c1d8}
+.grille{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));margin-top:22px}
+.carte{border-radius:24px;padding:22px;background:var(--papier);color:var(--encre)}.carte>*+*{margin-top:10px}.carte.large2{grid-column:1/-1}
+.chiffre{font:800 clamp(40px,7vw,64px)/1 var(--t);letter-spacing:-.04em;display:block}
+.tag{display:inline-block;font:700 13px var(--t);letter-spacing:.02em;border:1.5px solid currentColor;border-radius:99px;padding:2px 10px}
+.tag.hyp{border-style:dashed}
+.s{display:inline-block;font-size:13px;line-height:1;text-decoration:none;background:#5a3fb01f;color:#4b3399;border-radius:99px;padding:4px 8px;vertical-align:baseline}.enc .s{background:#443d59;color:#e2d8ff}
+.bouton{display:inline-flex;min-height:48px;align-items:center;padding:10px 22px;border-radius:99px;background:var(--encre);color:#fff;font:700 17px var(--t);text-decoration:none;border:0;cursor:pointer}
+details{border-bottom:1.5px solid #302b4030}summary{cursor:pointer;min-height:44px;padding:10px 0;font:700 19px/1.25 var(--t)}details>div{padding:0 0 16px}details>div>*+*{margin-top:10px}
+.sommaire{display:flex;flex-wrap:wrap;gap:8px}.sommaire a{background:var(--papier);color:var(--encre);border-radius:99px;padding:8px 14px;font:600 15px var(--t);text-decoration:none;min-height:40px}
+.frise{list-style:none;margin:18px 0 0;padding:0}.frise li{border-left:4px solid var(--violet);padding:0 0 16px 18px}.frise b{font:800 22px var(--t);display:block}
+table{border-collapse:collapse;width:100%;margin-top:14px;font-size:15px;table-layout:fixed}th,td{border-bottom:1.5px solid #302b4030;text-align:left;vertical-align:top;padding:8px 8px 8px 0;overflow-wrap:anywhere}
+.defile{overflow-x:auto}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--violet)}
+.choix{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:10px 0}.choix button{min-height:44px;padding:6px 16px;border-radius:99px;border:1.5px solid #302b4050;background:var(--papier);font:600 16px var(--t);color:var(--encre);cursor:pointer}.choix button[aria-pressed=true]{background:var(--encre);color:var(--creme)}
+.barre{height:16px;border-radius:99px;background:var(--lin);overflow:hidden}.barre i{display:block;height:100%;background:var(--violet)}
+svg{max-width:100%;height:auto;display:block}
+ol.notes{font-size:14px;line-height:1.45;padding-left:1.4em}ol.notes li{margin-bottom:8px;overflow-wrap:anywhere}
+.vide{border:2px dashed #302b4060;background:transparent}
