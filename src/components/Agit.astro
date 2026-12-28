@@ -6,7 +6,8 @@ import { initiatives } from '../lib/contenu.ts';
 import { l } from '../lib/liens.ts';
 interface Props { page?: boolean }
 const { page = false } = Astro.props;
-const [une, ...autres] = initiatives;
+const [une, ...reste] = initiatives;
+const autres = page ? reste : reste.slice(0, 2);
 const Titre = page ? 'h1' : 'h2';
 ---
 <section class="agit" id="agit" aria-labelledby="agit-titre">
@@ -32,12 +33,12 @@ const Titre = page ? 'h1' : 'h2';
       </article>
     ))}
   </div>
-  {!page && <p><a href={l('agit/')}>Toute La France qui agit</a></p>}
+  <p>{!page && <a href={l('agit/')}>Toute La France qui agit ({initiatives.length})</a>} <a href={l('problemes/')}>Du problème à la solution</a> <a href={l('participer/')}>Participer : pas seulement voter</a></p>
   {page && <p class="petit">Une sélection de départ, ni un classement ni une recommandation. La carte par territoire viendra plus tard.</p>}
 </section>
 <style>
   .agit { background: #dfe8d6; padding: clamp(28px, 4vw, 60px) var(--cote); scroll-margin-top: 80px; }
-  .agit > * { max-width: 1180px; margin-inline: auto; } .devise { font-weight: 700; margin-block: 8px 12px; }
+  .agit > * { max-width: 1180px; margin-inline: auto; } .agit > p a { display: inline-block; margin-right: 18px; min-height: 44px; } .devise { font-weight: 700; margin-block: 8px 12px; }
   .cartes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-block: 20px; align-items: start; }
   .une { grid-column: 1 / -1; } article { background: var(--papier); border-radius: 22px; padding: clamp(18px, 2.6vw, 30px); display: grid; gap: 10px; } article p { margin: 0; }
   article h3 a { text-decoration: none; } article h3 a:hover { text-decoration: underline; }

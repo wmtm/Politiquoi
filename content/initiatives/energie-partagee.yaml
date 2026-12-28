@@ -1,0 +1,233 @@
+{
+ "id": "energie-partagee",
+ "titre": "Énergie Partagée",
+ "accroche": "Et si les habitants possédaient une part de l’énergie produite chez eux ?",
+ "domaine": "Environnement et consommation",
+ "portee": "Projets partout en France",
+ "dessin": "neuf",
+ "climat": true,
+ "statut": "brouillon",
+ "relecteur": null,
+ "maj": "2026-12-28",
+ "public": true,
+ "debats": [],
+ "accueil": {
+  "histoire": "Des habitants et des collectivités investissent ensemble dans des projets d’énergie renouvelable de leur territoire.",
+  "valeur": "7 718",
+  "quoi": "actionnaires citoyens ont confié leur épargne à Énergie Partagée.",
+  "sources": [
+   "ep-chiffres"
+  ]
+ },
+ "liens": [
+  {
+   "nom": "Les chiffres clés et la carte des projets",
+   "source": "ep-chiffres"
+  }
+ ],
+ "parties": [
+  {
+   "type": "texte",
+   "id": "idee",
+   "titre": "🌱 L’idée en 30 secondes",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Des projets solaires, éoliens ou de chaleur dont des habitants et des collectivités du territoire sont copropriétaires. L’association les accompagne et les finance."
+     ],
+     "sources": [
+      "ep-chiffres"
+     ],
+     "classe": "declare"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "probleme",
+   "titre": "🎯 Le problème auquel elle répond",
+   "fond": "f-lin",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Quand un projet appartient à des acteurs extérieurs, une partie des revenus quitte le territoire, et les habitants ont peu leur mot à dire. C’est le constat du réseau."
+     ],
+     "sources": [
+      "ep-chiffres"
+     ],
+     "classe": "opinion"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "gens",
+   "titre": "👥 Les gens derrière l’idée",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Des citoyens, des collectivités et des entreprises locales. Un recensement collaboratif suit les projets labellisés."
+     ],
+     "sources": [
+      "ep-chiffres"
+     ],
+     "classe": "declare"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "etapes",
+   "id": "marche",
+   "titre": "🛠️ Comment ça marche ?",
+   "fond": "f-jaune",
+   "etapes": [
+    {
+     "titre": "1. Un groupe local",
+     "texte": "Des habitants et des élus lancent un projet.",
+     "sources": [
+      "ep-chiffres"
+     ]
+    },
+    {
+     "titre": "2. Se regrouper",
+     "texte": "Une société locale porte l’installation.",
+     "sources": [
+      "ep-chiffres"
+     ]
+    },
+    {
+     "titre": "3. Investir",
+     "texte": "Des épargnants souscrivent des actions.",
+     "sources": [
+      "ep-chiffres"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "resultats",
+   "id": "resultats",
+   "titre": "📊 Les résultats",
+   "resultats": [
+    {
+     "classe": "declare",
+     "valeur": "50,8 M€",
+     "quoi": "confiés à Énergie Partagée par 7 718 actionnaires citoyens (et des salariés épargnants).",
+     "sources": [
+      "ep-chiffres"
+     ]
+    },
+    {
+     "classe": "declare",
+     "valeur": "2,5 €",
+     "quoi": "de retombées pour le territoire par euro investi, selon une étude du réseau.",
+     "sources": [
+      "ep-chiffres"
+     ]
+    },
+    {
+     "classe": "question",
+     "valeur": "?",
+     "quoi": "d’électricité produite et de CO₂ évité : à relever avec une méthode vérifiée.",
+     "sources": [
+      "ep-chiffres"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "texte",
+   "id": "finance",
+   "titre": "💰 Mais qui finance ?",
+   "fond": "f-lin",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "L’épargne des actionnaires, les collectivités et les revenus de l’énergie vendue. Il s’agit d’actions, pas d’un livret garanti."
+     ],
+     "sources": [
+      "ep-chiffres"
+     ],
+     "classe": "declare"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "limites",
+   "titre": "🧊 Les limites et les difficultés",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "Des chiffres maison",
+     "texte": [
+      "Les retombées locales viennent d’une étude du réseau, qui compare avec un projet privé type. Nous n’avons pas vérifié ses hypothèses."
+     ],
+     "sources": [
+      "ep-chiffres"
+     ],
+     "classe": "question"
+    },
+    {
+     "titre": "Qui peut participer",
+     "texte": [
+      "Investir suppose d’avoir de l’épargne : tout le monde n’en a pas."
+     ],
+     "sources": [
+      "ep-chiffres"
+     ],
+     "classe": "mecanisme"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "ailleurs",
+   "titre": "🔄 Est-ce que ça pourrait marcher ailleurs ?",
+   "fond": "f-bleu",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Il faut un site, des autorisations, un réseau pour raccorder et un groupe prêt à tenir plusieurs années."
+     ],
+     "sources": [
+      "ep-chiffres"
+     ],
+     "classe": "mecanisme"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "apprend",
+   "titre": "💬 Ce que ça nous apprend",
+   "fond": "f-rose",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Qui doit posséder l’énergie : l’État, des entreprises, les habitants ? La réponse peut être plurielle."
+     ],
+     "sources": [
+      "ep-chiffres"
+     ],
+     "classe": "question"
+    }
+   ],
+   "replie": false
+  }
+ ]
+}

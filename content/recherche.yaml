@@ -26,3 +26,11 @@
 - { titre: "1001mots : le langage des bébés", vers: agit/1001mots/, mots: "enfant bebe lecture langage ecole parents inegalites petite enfance" }
 - { titre: "Repair Café : réparer au lieu de jeter", vers: agit/repair-cafe/, mots: "reparer reparation dechet recyclage objet panne ecologie" }
 - { titre: "Qui possède nos médias ?", vers: debats/medias/, mots: "media medias bollore cnews canal europe 1 jdd journal television radio arcom pluralisme concentration proprietaire presse" }
+- { titre: "Devenir propriétaire quand on est jeune", vers: debats/logement-jeunes/, mots: "logement proprietaire locataire jeunes achat pret immobilier apport heritage donation loyer" }
+- { titre: "Déserts médicaux", vers: debats/acces-aux-soins/, mots: "desert medical medecin generaliste sante soins installation traitant" }
+- { titre: Solidarités Nouvelles pour le Logement, vers: agit/solidarites-nouvelles-logement/, mots: "logement insertion sans abri mal loge precarite" }
+- { titre: Énergie Partagée, vers: agit/energie-partagee/, mots: "energie citoyenne solaire eolien renouvelable investir habitants" }
+- { titre: "Siel Bleu : bouger pour sa santé", vers: agit/siel-bleu/, mots: "activite physique seniors chute prevention sante handicap" }
+- { titre: Du problème à la solution, vers: problemes/, mots: "probleme solution chomage logement soins climat parcours" }
+- { titre: "Participer : pas seulement voter", vers: participer/, mots: "citoyen participer benevolat association cooperative syndicat petition manifestation referendum consultation budget participatif" }
+- { titre: "Info, commentaire ou éditorial ?", vers: joue/info-ou-opinion/, mots: "medias esprit critique exercice jeu opinion information publicite" }

@@ -1,7 +1,7 @@
 // Les règles éditoriales que la machine peut vérifier. Elles bloquent la construction du site.
 import type * as C from './contenu.ts';
 
-type Contenu = Pick<typeof C, 'sources' | 'partis' | 'fiches' | 'personnes' | 'chiffres' | 'annonces' | 'hemicycle' | 'sujets' | 'dico' | 'actus' | 'manches' | 'themes' | 'lecon' | 'debat' | 'profils' | 'calendrier' | 'declics' | 'vraiFaux' | 'tousDossiers' | 'toutesInitiatives'>;
+type Contenu = Pick<typeof C, 'sources' | 'partis' | 'fiches' | 'personnes' | 'chiffres' | 'annonces' | 'hemicycle' | 'sujets' | 'dico' | 'actus' | 'manches' | 'themes' | 'lecon' | 'debat' | 'profils' | 'calendrier' | 'declics' | 'vraiFaux' | 'tousDossiers' | 'toutesInitiatives' | 'problemes' | 'participation'>;
 
 function refsDans(v: unknown, chemin = ''): { chemin: string; id: string }[] {
   if (Array.isArray(v)) return v.flatMap((x, i) => refsDans(x, `${chemin}[${i}]`));
@@ -26,7 +26,7 @@ export function verifier(c: Contenu, pub = false): string[] {
   const parId = new Map(c.sources.map((s) => [s.id, s]));
   if (parId.size !== c.sources.length) e.push('sources : identifiant en double');
 
-  const zones = { groupes: c.hemicycle, actu: c.actus, jeu: c.manches, themes: c.themes, fiches: c.fiches, personnes: c.personnes, chiffres: c.chiffres, annonces: c.annonces, lecon: c.lecon, debat: c.debat, profils: c.profils, dates: c.calendrier, declics: c.declics, vraiFaux: c.vraiFaux, dossiers: c.tousDossiers, initiatives: c.toutesInitiatives };
+  const zones = { groupes: c.hemicycle, actu: c.actus, jeu: c.manches, themes: c.themes, fiches: c.fiches, personnes: c.personnes, chiffres: c.chiffres, annonces: c.annonces, lecon: c.lecon, debat: c.debat, profils: c.profils, dates: c.calendrier, declics: c.declics, vraiFaux: c.vraiFaux, dossiers: c.tousDossiers, initiatives: c.toutesInitiatives, problemes: c.problemes, participation: c.participation };
   for (const [nom, zone] of Object.entries(zones))
     for (const r of refsDans(zone, nom)) if (!parId.has(r.id)) e.push(`${r.chemin} : source inconnue « ${r.id} »`);
 
@@ -52,6 +52,12 @@ export function verifier(c: Contenu, pub = false): string[] {
     for (const x of i.liens) if (!parId.has(x.source)) e.push(`${i.id} : source inconnue « ${x.source} »`);
   }
   for (const d of c.tousDossiers) for (const p of d.parties) if (p.type === 'partis' && !c.annonces.sujets.some((x) => x.id === p.sujet)) e.push(`${d.id} : sujet inconnu « ${p.sujet} »`);
+
+  for (const p of c.problemes) {
+    if (p.dossier && !c.tousDossiers.some((x) => x.id === p.dossier)) e.push(`${p.id} : débat inconnu « ${p.dossier} »`);
+    if (p.sujet && !c.annonces.sujets.some((x) => x.id === p.sujet)) e.push(`${p.id} : sujet inconnu « ${p.sujet} »`);
+    for (const i of p.initiatives) if (!c.toutesInitiatives.some((x) => x.id === i)) e.push(`${p.id} : initiative inconnue « ${i} »`);
+  }
 
   const mots = new Set(c.dico.map((t) => t.id));
   for (const t of c.themes) {

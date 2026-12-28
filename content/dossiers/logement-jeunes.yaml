@@ -1,0 +1,434 @@
+{
+ "id": "logement-jeunes",
+ "titre": "Pourquoi les jeunes ont-ils du mal à devenir propriétaires ?",
+ "question": "Pourquoi les jeunes ont-ils du mal à devenir propriétaires ?",
+ "statut": "brouillon",
+ "relecteur": null,
+ "maj": "2026-12-28",
+ "public": true,
+ "accueil": {
+  "valeur": "32 % → 16 %",
+  "quoi": "des jeunes ménages modestes (25-44 ans) propriétaires : 1973, puis 2013.",
+  "mecanisme": "Quand les prix montent, il faut plus de revenus et d’apport ; l’aide de la famille pèse alors davantage.",
+  "argument": "Au total, les moins de 30 ans sont plus souvent propriétaires qu’il y a vingt ans : ce sont les écarts qui ont grandi.",
+  "apero": "Devenir propriétaire doit-il dépendre de ses parents ?",
+  "sources": [
+   "insee-bgg-2018",
+   "insee-detention-2024"
+  ]
+ },
+ "initiatives": [
+  "solidarites-nouvelles-logement"
+ ],
+ "pont": "Une association crée des logements pour des personnes en grande difficulté. Ce n’est pas une réponse à l’accession à la propriété, et cela ne remplace pas une politique du logement.",
+ "parties": [
+  {
+   "type": "texte",
+   "id": "bref",
+   "titre": "⚡ Le débat en 30 secondes",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Acheter un logement demande des revenus, un apport et un crédit. Tout le monde n’a pas les trois.",
+      "La question n’est pas seulement « les jeunes peuvent-ils acheter ? » mais : lesquels, avec quelle aide, et est-ce un objectif pour tous ?"
+     ],
+     "sources": [
+      "insee-detention-2024",
+      "insee-bgg-2018"
+     ]
+    }
+   ],
+   "replie": false,
+   "court": "⚡ En bref"
+  },
+  {
+   "type": "texte",
+   "id": "pourquoi",
+   "titre": "🔥 Pourquoi on en parle ?",
+   "fond": "f-jaune",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Au début 2024, 80 % des ménages dont la personne de référence a moins de 30 ans sont locataires."
+     ],
+     "sources": [
+      "insee-logement-2026"
+     ],
+     "classe": "statistique"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "bases",
+   "titre": "🎒 Les bases pour comprendre",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "Propriétaire « accédant » ou non",
+     "texte": [
+      "L’accédant rembourse encore son emprunt. Le non-accédant n’a plus de prêt, ou n’en a jamais eu (héritage, donation, achat comptant)."
+     ],
+     "sources": [
+      "insee-detention-2024"
+     ]
+    },
+    {
+     "titre": "L’apport",
+     "texte": [
+      "C’est la somme qu’on met de sa poche. La hausse des prix l’a rendue plus lourde."
+     ],
+     "sources": [
+      "insee-detention-2024"
+     ]
+    },
+    {
+     "titre": "Le prêt à taux zéro",
+     "texte": [
+      "Un prêt sans intérêts, sous conditions de ressources, qui complète un autre prêt. Il vise en général ceux qui n’ont pas été propriétaires de leur résidence principale depuis deux ans."
+     ],
+     "sources": [
+      "sp-ptz"
+     ],
+     "classe": "fait"
+    }
+   ],
+   "replie": true,
+   "court": "🎒 Les bases"
+  },
+  {
+   "type": "chiffres",
+   "id": "chiffres",
+   "titre": "📊 Les chiffres qui comptent",
+   "court": "📊 Chiffres",
+   "chiffres": [
+    {
+     "valeur": "16,7 %",
+     "quoi": "des ménages de moins de 30 ans propriétaires début 2021",
+     "pourquoi": "11,2 % en 1998. La hausse est passée par le crédit : taux favorables, durées allongées.",
+     "meta": "France métropolitaine. Âge de la « personne de référence » : les jeunes vivant chez leurs parents ne sont pas comptés.",
+     "sources": [
+      "insee-detention-2024"
+     ],
+     "classe": "statistique"
+    },
+    {
+     "valeur": "70,2 %",
+     "quoi": "des ménages de 65 ans ou plus propriétaires",
+     "pourquoi": "L’écart entre générations reste très grand, même s’il diminue.",
+     "meta": "Début 2021.",
+     "sources": [
+      "insee-detention-2024"
+     ],
+     "classe": "statistique"
+    },
+    {
+     "valeur": "4 sur 10",
+     "quoi": "propriétaires récents avaient reçu une aide de leur famille dans les années 2000",
+     "pourquoi": "L’aide augmente surtout chez les ménages aisés.",
+     "meta": "Ménages de 25 à 44 ans, hors étudiants.",
+     "sources": [
+      "insee-bgg-2018"
+     ],
+     "classe": "etude"
+    },
+    {
+     "valeur": "54 ans",
+     "quoi": "l’âge moyen quand on hérite d’un logement",
+     "pourquoi": "Les acheteurs ont en moyenne 43 ans : l’héritage arrive souvent après l’achat.",
+     "meta": "Moyenne 2018-2023. Une donation arrive plus tôt, à 48 ans en moyenne.",
+     "sources": [
+      "insee-transmissions-2026"
+     ],
+     "classe": "statistique"
+    },
+    {
+     "valeur": "× 3,5",
+     "quoi": "plus de transmissions de logement entre personnes aisées que la moyenne",
+     "pourquoi": "Les logements passent souvent d’un ménage aisé à un autre.",
+     "meta": "Entre personnes du cinquième le plus aisé.",
+     "sources": [
+      "insee-transmissions-2026"
+     ],
+     "classe": "statistique"
+    }
+   ]
+  },
+  {
+   "type": "texte",
+   "id": "chiffre",
+   "titre": "Le chiffre qui change la conversation",
+   "fond": "f-jaune",
+   "blocs": [
+    {
+     "titre": "63 %",
+     "texte": [
+      "des personnes qui héritent ou reçoivent un logement en possédaient déjà un, dont 27 % en possédaient plusieurs."
+     ],
+     "sources": [
+      "insee-transmissions-2026"
+     ],
+     "classe": "statistique"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "arguments",
+   "id": "arguments",
+   "titre": "💬 Les arguments qui méritent d’être entendus",
+   "court": "💬 Arguments",
+   "camps": [
+    "Oui, l’accès s’est durci",
+    "Attention, le tableau est plus nuancé"
+   ],
+   "arguments": [
+    {
+     "camp": 0,
+     "titre": "L’écart se creuse entre les jeunes",
+     "nature": "Faits",
+     "raison": "La hausse des prix demande des revenus et un apport plus élevés.",
+     "preuve": "Entre 1973 et 2013, la part de propriétaires est passée de 45 % à 66 % chez les jeunes ménages aisés, et de 32 % à 16 % chez les modestes.",
+     "limite": "Les données de cette étude s’arrêtent en 2013.",
+     "contre": "Plus de 60 % de la baisse chez les modestes vient de changements de la population elle-même.",
+     "sources": [
+      "insee-detention-2024",
+      "insee-bgg-2018"
+     ]
+    },
+    {
+     "camp": 0,
+     "titre": "La famille compte de plus en plus",
+     "nature": "Résultat d’étude",
+     "raison": "Qui reçoit une aide a plus de chances d’acheter.",
+     "preuve": "Environ quatre propriétaires récents sur dix ont été aidés dans les années 2000.",
+     "limite": "L’aide est aussi liée à d’autres avantages (diplôme, emploi).",
+     "contre": "L’héritage arrive en moyenne à 54 ans : ce sont surtout les donations et coups de pouce qui jouent tôt.",
+     "sources": [
+      "insee-bgg-2018",
+      "insee-transmissions-2026"
+     ]
+    },
+    {
+     "camp": 1,
+     "titre": "Les moins de 30 ans sont plus souvent propriétaires qu’en 1998",
+     "nature": "Faits",
+     "raison": "La moyenne a monté, en partie grâce au crédit.",
+     "preuve": "11,2 % en 1998, 16,7 % en 2021.",
+     "limite": "La hausse profite surtout aux plus aisés.",
+     "contre": "Depuis 2010, la part recule pour le quart des ménages les plus modestes.",
+     "sources": [
+      "insee-detention-2024"
+     ]
+    },
+    {
+     "camp": 1,
+     "titre": "La forme des foyers a changé",
+     "nature": "Résultat d’étude",
+     "raison": "Plus de personnes seules et de familles monoparentales, moins de petite propriété rurale : ces foyers achètent moins.",
+     "preuve": "Cela explique plus de 60 % de la baisse chez les jeunes modestes.",
+     "limite": "Le reste de la baisse ne s’explique pas ainsi.",
+     "contre": "Que la cause soit démographique ne rend pas la situation plus facile à vivre.",
+     "sources": [
+      "insee-bgg-2018"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "texte",
+   "id": "paradoxe",
+   "titre": "Les deux choses peuvent être vraies",
+   "fond": "f-jaune",
+   "blocs": [
+    {
+     "titre": "« Les jeunes achètent plus qu’avant » et « acheter est devenu plus inégal »",
+     "texte": [
+      "La moyenne des moins de 30 ans monte, pendant que les ménages modestes décrochent. Une moyenne peut cacher deux trajectoires opposées."
+     ],
+     "sources": [
+      "insee-detention-2024",
+      "insee-bgg-2018"
+     ],
+     "classe": "contraste"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "trompe",
+   "titre": "Les chiffres qui trompent",
+   "fond": "f-lin",
+   "blocs": [
+    {
+     "titre": "« 57 % des Français sont propriétaires »",
+     "texte": [
+      "C’est 57 % des ménages, pas des personnes. Et parmi eux, 37 % n’ont plus d’emprunt, contre 20 % qui remboursent encore."
+     ],
+     "sources": [
+      "insee-logement-2026"
+     ],
+     "classe": "statistique"
+    },
+    {
+     "titre": "Deux enquêtes, deux dates",
+     "texte": [
+      "16,7 % (début 2021) et « 80 % de locataires » (début 2024) viennent de sources différentes : ne les soustrais pas l’une de l’autre."
+     ],
+     "sources": [
+      "insee-detention-2024",
+      "insee-logement-2026"
+     ]
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "personnes",
+   "id": "qui",
+   "titre": "👥 Et concrètement, pour qui ?",
+   "court": "👥 Pour qui ?",
+   "personnes": [
+    {
+     "qui": "Inès, 27 ans, salariée, parents locataires",
+     "situation": "Elle doit constituer seule son apport.",
+     "change": "Un prêt sans intérêts peut aider, mais ne remplace pas l’apport ni les revenus.",
+     "sources": [
+      "sp-ptz",
+      "insee-bgg-2018"
+     ]
+    },
+    {
+     "qui": "Hugo, 29 ans, aidé par une donation",
+     "situation": "Il achète plus tôt à salaire égal.",
+     "change": "Toute mesure sur les donations le concerne directement.",
+     "sources": [
+      "insee-transmissions-2026",
+      "insee-bgg-2018"
+     ]
+    },
+    {
+     "qui": "Monique, 68 ans, a fini de rembourser",
+     "situation": "Elle n’a plus de loyer ni d’emprunt.",
+     "change": "Des mesures sur la transmission peuvent toucher ses projets.",
+     "sources": [
+      "insee-detention-2024"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "texte",
+   "id": "autrement",
+   "titre": "🧩 Et si on faisait autrement ?",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "Aider à acheter",
+     "texte": [
+      "Prêts aidés pour les premiers achats. Risque possible : soutenir les prix si l’offre ne suit pas."
+     ],
+     "sources": [
+      "sp-ptz"
+     ],
+     "classe": "mecanisme"
+    },
+    {
+     "titre": "Mieux louer",
+     "texte": [
+      "Faire de la location un choix confortable, plutôt qu’une attente."
+     ],
+     "sources": [
+      "insee-logement-2026"
+     ],
+     "classe": "mecanisme"
+    },
+    {
+     "titre": "Agir sur la transmission",
+     "texte": [
+      "Encourager ou taxer autrement donations et héritages : les effets sur les inégalités vont en sens opposés."
+     ],
+     "sources": [
+      "insee-transmissions-2026"
+     ],
+     "classe": "mecanisme"
+    }
+   ],
+   "replie": true
+  },
+  {
+   "type": "partis",
+   "id": "partis",
+   "titre": "🏛️ Qui défend quoi ?",
+   "court": "🏛️ Partis",
+   "sujet": "logement"
+  },
+  {
+   "type": "texte",
+   "id": "incertain",
+   "titre": "❔ Ce qu’on ne sait pas encore",
+   "fond": "f-lin",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Une série récente et comparable sur les inégalités d’accès depuis 2013.",
+      "L’évolution des prix rapportés aux revenus, à ajouter avec une source relue.",
+      "Ce que les autres pays ont essayé : à documenter."
+     ],
+     "sources": [
+      "insee-bgg-2018"
+     ],
+     "classe": "question"
+    }
+   ],
+   "replie": false,
+   "court": "❔ Incertitudes"
+  },
+  {
+   "type": "texte",
+   "id": "retenir",
+   "titre": "💡 Ce que tu peux retenir",
+   "fond": "f-jaune",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "La moyenne des jeunes propriétaires a monté, les écarts aussi.",
+      "L’aide familiale est un facteur important.",
+      "Être propriétaire n’est pas le seul moyen d’être bien logé : c’est aussi un débat de valeurs."
+     ],
+     "sources": [
+      "insee-detention-2024",
+      "insee-bgg-2018"
+     ]
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "apero",
+   "titre": "☕ La question de l’apéro",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "Devenir propriétaire doit-il dépendre de ses parents ?",
+     "texte": [
+      "Et toi : faut-il aider à acheter, ou rendre la location plus sûre ?"
+     ],
+     "sources": [
+      "insee-bgg-2018"
+     ],
+     "classe": "question"
+    }
+   ],
+   "replie": false
+  }
+ ]
+}

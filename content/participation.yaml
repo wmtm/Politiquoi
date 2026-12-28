@@ -1,0 +1,150 @@
+[
+ {
+  "id": "benevolat",
+  "nom": "Le bénévolat",
+  "quoi": "Donner de son temps sans être payé.",
+  "comment": "On rejoint une association ou un groupe. En 2024, environ 24 % de la population s’engageait ainsi, de façon plus ponctuelle qu’avant.",
+  "limite": "Le temps libre n’est pas réparti également, et les associations ne peuvent pas tout faire reposer dessus.",
+  "sources": [
+   "hcva-bilan"
+  ]
+ },
+ {
+  "id": "service-civique",
+  "nom": "Le service civique",
+  "quoi": "Une mission d’intérêt général indemnisée, de 6 mois à 1 an.",
+  "comment": "Pour les 16 à 30 ans, dans un organisme public ou privé.",
+  "limite": "C’est une mission temporaire, pas un emploi.",
+  "sources": [
+   "sp-civique"
+  ]
+ },
+ {
+  "id": "association",
+  "nom": "L’association",
+  "quoi": "Au moins deux personnes qui mettent quelque chose en commun sans chercher à partager des bénéfices.",
+  "comment": "On la déclare ; la publication au Journal officiel, gratuite, lui donne la personnalité juridique. Règles différentes en Alsace-Moselle.",
+  "limite": "Elle demande de la gestion, des bénévoles et souvent des financements.",
+  "sources": [
+   "sp-asso"
+  ]
+ },
+ {
+  "id": "cooperative",
+  "nom": "La coopérative",
+  "quoi": "Une entreprise possédée et gouvernée par ses membres.",
+  "comment": "La forme « d’intérêt collectif » (SCIC) peut réunir salariés, usagers, bénévoles et collectivités.",
+  "limite": "Décider à plusieurs prend du temps.",
+  "sources": [
+   "cese-benevolat"
+  ]
+ },
+ {
+  "id": "syndicat",
+  "nom": "Le syndicat",
+  "quoi": "Une organisation qui défend les intérêts de travailleurs.",
+  "comment": "Il négocie et peut déclencher une grève. Tout salarié peut faire grève, syndiqué ou non ; la paie correspondante est retenue.",
+  "limite": "Il représente des intérêts, qui ne font pas toujours l’accord de tous.",
+  "sources": [
+   "sp-greve"
+  ]
+ },
+ {
+  "id": "projet-local",
+  "nom": "Le projet collectif local",
+  "quoi": "Des habitants règlent ensemble un besoin du quartier ou du village.",
+  "comment": "On part d’un besoin concret, puis on cherche lieu, personnes et financement.",
+  "limite": "Il dépend souvent de quelques personnes très investies.",
+  "sources": []
+ },
+ {
+  "id": "consultation",
+  "nom": "La consultation publique",
+  "quoi": "Donner son avis avant une décision ou un grand projet.",
+  "comment": "Une commission indépendante peut garantir la participation avant une enquête publique.",
+  "limite": "Un avis n’oblige pas à suivre.",
+  "sources": [
+   "vp-confiance-2022"
+  ]
+ },
+ {
+  "id": "budget-participatif",
+  "nom": "Le budget participatif",
+  "quoi": "Des habitants proposent et choisissent des projets financés par une partie du budget.",
+  "comment": "Chaque collectivité fixe ses règles : aucun cadre légal spécifique n’était prévu en 2022.",
+  "limite": "La part du budget et la participation peuvent être faibles.",
+  "sources": [
+   "vp-confiance-2022"
+  ]
+ },
+ {
+  "id": "referendum-local",
+  "nom": "Le référendum local",
+  "quoi": "Les électeurs tranchent une question qui relève de leur collectivité.",
+  "comment": "Seule la collectivité peut le déclencher. Le résultat ne décide que si au moins la moitié des inscrits a voté.",
+  "limite": "Sous ce seuil, il n’est que consultatif.",
+  "sources": [
+   "vp-referendum"
+  ]
+ },
+ {
+  "id": "petition",
+  "nom": "La pétition",
+  "quoi": "Rassembler des signatures pour porter une demande.",
+  "comment": "La Constitution prévoit un droit de pétition local ; l’Assemblée et le Sénat ont des plateformes en ligne.",
+  "limite": "Beaucoup de signatures ne créent pas automatiquement une loi.",
+  "sources": [
+   "vp-confiance-2022"
+  ]
+ },
+ {
+  "id": "manifestation",
+  "nom": "La manifestation pacifique",
+  "quoi": "Exprimer une position dans l’espace public.",
+  "comment": "Sur la voie publique, l’organisateur la déclare à l’avance (en général 3 à 15 jours francs ; règles propres à Paris).",
+  "limite": "Elle peut être interdite si un risque pour l’ordre public le justifie. Organiser sans déclaration est puni.",
+  "sources": [
+   "sp-manif"
+  ]
+ },
+ {
+  "id": "elus",
+  "nom": "Les élus locaux",
+  "quoi": "Maire, conseillers municipaux, départementaux, régionaux.",
+  "comment": "On peut les rencontrer, leur écrire, assister aux conseils.",
+  "limite": "Chaque niveau n’a de pouvoir que sur ses compétences.",
+  "sources": []
+ },
+ {
+  "id": "entrepreneuriat",
+  "nom": "L’entrepreneuriat social",
+  "quoi": "Une activité économique au service d’un besoin social ou écologique.",
+  "comment": "Sous forme d’association, de coopérative ou de société.",
+  "limite": "Il faut tenir à la fois l’équilibre financier et le but.",
+  "sources": []
+ },
+ {
+  "id": "sciences",
+  "nom": "Les sciences participatives",
+  "quoi": "Aider la recherche en observant ou en collectant des données.",
+  "comment": "On suit un protocole proposé par une équipe.",
+  "limite": "La qualité des données dépend du protocole.",
+  "sources": []
+ },
+ {
+  "id": "entraide",
+  "nom": "L’entraide",
+  "quoi": "Se rendre service directement : courses, garde, coup de main.",
+  "comment": "Sans structure nécessaire.",
+  "limite": "Elle atteint moins les personnes isolées.",
+  "sources": []
+ },
+ {
+  "id": "journalisme",
+  "nom": "Le journalisme indépendant",
+  "quoi": "S’informer et enquêter hors des grands groupes.",
+  "comment": "Par l’abonnement, le don ou la contribution.",
+  "limite": "Indépendant ne veut pas dire infaillible : vérifie aussi.",
+  "sources": []
+ }
+]

@@ -134,3 +134,9 @@ export type PartieT = z.infer<typeof Partie>;
 const fiche = { id: z.string(), titre: z.string(), ...editorial, maj: jour, public: z.boolean(), parties: z.array(Partie).min(1) };
 export const Dossier = z.object({ ...fiche, question: z.string(), initiatives: z.array(z.string()), pont: z.string(), accueil: z.object({ valeur: z.string(), quoi: z.string(), mecanisme: z.string(), argument: z.string(), apero: z.string(), sources: refs }).strict() }).strict();
 export const Initiative = z.object({ ...fiche, accroche: z.string(), domaine: z.string(), portee: z.string(), dessin: z.string(), debats: z.array(z.string()), climat: z.boolean().default(false), accueil: z.object({ histoire: z.string(), valeur: z.string(), quoi: z.string(), sources: refs }).strict(), liens: z.array(z.object({ nom: z.string(), source: z.string() }).strict()).min(1) }).strict();
+
+const avecSources = z.object({ texte: z.string(), sources: refs, classe: classe.optional() }).strict();
+export const Problemes = z.array(z.object({ id: z.string(), titre: z.string(), accroche: z.string(), dossier: z.string().nullable(), sujet: z.string().nullable(), lien: z.string().optional(), chiffres: z.array(avecSources).min(1), politiques: z.array(avecSources), initiatives: z.array(z.string()).min(1), restent: z.array(avecSources).min(1) }).strict());
+// Une forme de participation sans source reste affichée comme « cadre à documenter » : elle n'affirme rien de juridique.
+export const Participation = z.array(z.object({ id: z.string(), nom: z.string(), quoi: z.string(), comment: z.string(), limite: z.string(), sources: z.array(z.string()) }).strict());
+export const Exercices = z.array(z.object({ texte: z.string(), reponse: z.enum(['info', 'commentaire', 'editorial', 'publicite']), pourquoi: z.string() }).strict());

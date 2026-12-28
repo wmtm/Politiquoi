@@ -254,7 +254,7 @@ const svg = (nom: 'berg') => `<svg class="dessin" viewBox="0 14 300 190" aria-hi
   .premier .grande { grid-row: auto; } .premier .grande h3 { font-size: clamp(24px, 2.2vw, 32px); } .premier .grande p { font-size: 16px; }
   .autres { margin-top: 10px; } .suite { list-style: none; padding: 0; } .suite li { margin: 0; border-bottom: var(--bord); padding: 9px 0; display: grid; }
   .fond-encre { background: var(--encre); color: var(--creme); } .fond-encre a { color: inherit; }
-  .dossier { grid-column: 1 / -1; } .debat .gros { display: block; font: 800 40px/1.1 var(--titre); }
+  .debat .gros { display: block; font: 800 40px/1.1 var(--titre); }
   .etapes { padding: 0; list-style: none; counter-reset: e; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; } .etapes li { margin: 0; counter-increment: e; } .etapes a { display: block; height: 100%; background: var(--creme); color: var(--encre); border-radius: 14px; padding: 12px; text-decoration: none; font: 700 15px/1.25 var(--titre); } .etapes a::before { content: counter(e); display: block; font: 800 30px var(--titre); color: var(--violet); }
   .meme th, .meme td { overflow-wrap: anywhere; } .meme :global(.src) { white-space: normal; }
   .meme { table-layout: fixed; width: 100%; border-collapse: collapse; margin: 10px 0 16px; background: var(--papier); border-radius: 14px; } .meme th, .meme td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: var(--bord); } .meme th { width: 34%; }

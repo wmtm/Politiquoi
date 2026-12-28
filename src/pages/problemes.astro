@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import { annonces, dossiers, initiatives, problemes } from '../lib/contenu.ts';
+import { CLASSES } from '../lib/schema.ts';
+import { l } from '../lib/liens.ts';
+---
+<Base titre="Du problème à la solution" description="Un problème, des chiffres, des propositions, des actions de terrain et ce qui reste à faire." univers="agit">
+  <header class="tete"><div class="lire"><h1>Du problème à la solution</h1><p class="intro">Un problème, les chiffres, le débat, les partis, ce qui existe, ce que des gens essaient, et ce qui reste difficile.</p>
+    <nav aria-label="Les problèmes">{problemes.map((p) => <a href={`#${p.id}`}>{p.titre}</a>)}</nav></div></header>
+  {problemes.map((p) => {
+    const debat = dossiers.find((d) => d.id === p.dossier);
+    const sujet = annonces.sujets.find((s) => s.id === p.sujet);
+    const actions = initiatives.filter((i) => p.initiatives.includes(i.id));
+    const liste = (l2: typeof p.chiffres) => <ul>{l2.map((x) => <li>{x.texte} {x.classe && <span class="classe">{CLASSES[x.classe]}</span>} <Src ids={x.sources} claim={x.texte} /></li>)}</ul>;
+    return (
+      <section id={p.id}><div class="lire">
+        <h2>{p.titre}</h2><p>{p.accroche}</p>
+        <ol>
+          <li><h3>Comprendre, en chiffres</h3>{liste(p.chiffres)}</li>
+          {(debat || p.lien) && <li><h3>Le débat</h3><p>{debat ? <a href={l(`debats/${debat.id}/`)}>{debat.question}</a> : <a href={l(p.lien!)}>Le dossier Climat et énergie</a>}</p></li>}
+          {sujet && <li><h3>Ce que proposent les partis</h3><p><a href={l('comparer/')}>Comparer les positions sur « {sujet.court} »</a></p></li>}
+          {p.politiques.length > 0 && <li><h3>Ce qui existe déjà</h3>{liste(p.politiques)}</li>}
+          <li><h3>Ce que des gens essaient, et avec quels résultats</h3><ul>{actions.map((i) => <li><a href={l(`agit/${i.id}/`)}>{i.titre}</a> : <b>{i.accueil.valeur}</b> {i.accueil.quoi} <Src ids={i.accueil.sources} claim={i.accueil.quoi} /></li>)}</ul></li>
+          <li><h3>Ce qui reste difficile</h3>{liste(p.restent)}</li>
+        </ol>
+      </div></section>
+    );
+  })}
+</Base>
+<style>
+  .tete { background: #dfe8d6; padding: clamp(32px, 6vw, 72px) var(--cote); } h1 { font-size: clamp(34px, 5.5vw, 58px); margin-bottom: 14px; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; } nav a { background: var(--papier); border-radius: 99px; padding: 10px 15px; min-height: 44px; font: 600 15px var(--titre); text-decoration: none; }
+  section { padding: clamp(28px, 4vw, 56px) var(--cote); border-bottom: var(--bord); scroll-margin-top: 80px; }
+  ol { list-style: none; padding: 0; } ol > li { border-left: 4px solid #7d9a76; padding: 0 0 14px 18px; } h3 { font-size: 19px; margin: 0 0 6px; }
+  .classe { font: 700 13px/1.4 var(--titre); border: 1.5px solid currentColor; border-radius: 99px; padding: 1px 10px; }
+</style>

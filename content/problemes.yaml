@@ -1,0 +1,145 @@
+[
+ {
+  "id": "chomage",
+  "titre": "Le chômage de longue durée",
+  "accroche": "Rester longtemps sans emploi éloigne du travail, des autres et de la confiance.",
+  "dossier": null,
+  "sujet": null,
+  "chiffres": [
+   {
+    "texte": "Six mois après une sortie d’une entreprise à but d’emploi, 30 % des personnes ont un emploi salarié, contre 18 % six mois avant leur entrée.",
+    "sources": [
+     "tz-eval-2025"
+    ],
+    "classe": "evalue"
+   }
+  ],
+  "politiques": [
+   {
+    "texte": "Le dispositif Territoires zéro chômeur a été rendu permanent par le Parlement en novembre 2026.",
+    "sources": [
+     "lcp-tzcld-2026"
+    ],
+    "classe": "fait"
+   }
+  ],
+  "initiatives": [
+   "territoires-zero-chomeur"
+  ],
+  "restent": [
+   {
+    "texte": "L’attente avant embauche, les sorties rares vers l’emploi classique et un coût public qui ne se compense pas entièrement.",
+    "sources": [
+     "tz-eval-2025"
+    ],
+    "classe": "evalue"
+   }
+  ]
+ },
+ {
+  "id": "logement",
+  "titre": "Se loger",
+  "accroche": "Louer, acheter ou simplement avoir un toit : ce n’est pas le même problème.",
+  "dossier": "logement-jeunes",
+  "sujet": "logement",
+  "chiffres": [
+   {
+    "texte": "80 % des ménages de moins de 30 ans sont locataires début 2024.",
+    "sources": [
+     "insee-logement-2026"
+    ],
+    "classe": "statistique"
+   }
+  ],
+  "politiques": [
+   {
+    "texte": "Le prêt à taux zéro aide certains premiers achats, sous conditions de ressources.",
+    "sources": [
+     "sp-ptz"
+    ],
+    "classe": "fait"
+   }
+  ],
+  "initiatives": [
+   "solidarites-nouvelles-logement"
+  ],
+  "restent": [
+   {
+    "texte": "Des locataires attendent un logement durable faute de propositions.",
+    "sources": [
+     "snl-impact-2025"
+    ],
+    "classe": "declare"
+   }
+  ]
+ },
+ {
+  "id": "soins",
+  "titre": "Accéder aux soins",
+  "accroche": "Trouver un médecin, et éviter d’en avoir besoin trop tôt.",
+  "dossier": "acces-aux-soins",
+  "sujet": "sante",
+  "chiffres": [
+   {
+    "texte": "6,4 millions d’assurés sans médecin traitant en 2025.",
+    "sources": [
+     "senat-668-2026"
+    ],
+    "classe": "statistique"
+   }
+  ],
+  "politiques": [
+   {
+    "texte": "Des aides à l’installation en zone prioritaire : 205 M€ au niveau national en 2023, jugées inefficaces pour une large partie par la Cour des comptes.",
+    "sources": [
+     "cc-aides-2025"
+    ],
+    "classe": "fait"
+   }
+  ],
+  "initiatives": [
+   "siel-bleu"
+  ],
+  "restent": [
+   {
+    "texte": "La répartition des médecins et le temps médical disponible.",
+    "sources": [
+     "senat-ars-2026"
+    ],
+    "classe": "statistique"
+   }
+  ]
+ },
+ {
+  "id": "dechets-energie",
+  "titre": "Climat : consommer et produire autrement",
+  "accroche": "Réparer ses objets, produire une énergie locale : deux pistes parmi beaucoup.",
+  "dossier": null,
+  "sujet": null,
+  "lien": "les-idees/climat-energie/",
+  "chiffres": [
+   {
+    "texte": "62 % de réparations réussies parmi celles saisies en 2024 par des Repair Cafés.",
+    "sources": [
+     "rc-monitor-2024"
+    ],
+    "classe": "declare"
+   }
+  ],
+  "politiques": [],
+  "initiatives": [
+   "repair-cafe",
+   "energie-partagee"
+  ],
+  "restent": [
+   {
+    "texte": "Mesurer l’effet réel sur les déchets et les émissions, avec une évaluation indépendante.",
+    "sources": [
+     "rc-monitor-2024",
+     "ep-chiffres"
+    ],
+    "classe": "question"
+   }
+  ]
+ }
+]

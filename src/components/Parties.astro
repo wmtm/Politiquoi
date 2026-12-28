@@ -1,6 +1,7 @@
 ---
 // Les briques d'un dossier ou d'une fiche d'initiative. Chaque affirmation garde sa source à côté.
 import Src from './Src.astro';
+import Partage from './Partage.astro';
 import { CLASSES, type PartieT } from '../lib/schema.ts';
 import { annonces, partis } from '../lib/contenu.ts';
 import { l, dateFr } from '../lib/liens.ts';
@@ -17,7 +18,7 @@ const familles = (p: Extract<PartieT, { type: 'carte-medias' }>) => [...new Set(
       const corps = <Fragment>{b.texte.map((t) => <p>{t}</p>)}<p class="pied">{b.classe && <span class="classe">{CLASSES[b.classe]}</span>} <Src ids={b.sources} claim={b.titre || b.texte[0]} /></p></Fragment>;
       return p.replie && b.titre ? <details><summary>{b.titre}</summary>{corps}</details> : <div class="bloc">{b.titre && <h3>{b.titre}</h3>}{corps}</div>;
     })}
-    {p.type === 'chiffres' && <ul class="grille">{p.chiffres.map((c) => <li class="carte"><span class="nombre">{c.valeur}</span><p><b>{c.quoi}</b></p><p>{c.pourquoi}</p><p class="petit doux">{c.meta}</p><p class="pied"><span class="classe">{CLASSES[c.classe]}</span> <Src ids={c.sources} claim={`${c.valeur} ${c.quoi}`} /></p></li>)}</ul>}
+    {p.type === 'chiffres' && <ul class="grille">{p.chiffres.map((c) => <li class="carte"><span class="nombre">{c.valeur}</span><p><b>{c.quoi}</b></p><p>{c.pourquoi}</p><p class="petit doux">{c.meta}</p><p class="pied"><span class="classe">{CLASSES[c.classe]}</span> <Src ids={c.sources} claim={`${c.valeur} ${c.quoi}`} /> <Partage texte={`${c.valeur} ${c.quoi}. ${c.meta}`} ids={c.sources} ancre={p.id} /></p></li>)}</ul>}
     {p.type === 'resultats' && <ul class="grille">{p.resultats.map((c) => <li class="carte"><span class="classe">{CLASSES[c.classe]}</span><span class="nombre">{c.valeur}</span><p>{c.quoi}</p><p class="pied"><Src ids={c.sources} claim={`${c.valeur} ${c.quoi}`} /></p></li>)}</ul>}
     {p.type === 'frise' && <ol class="fil">{p.etapes.map((e) => <li><b>{e.date}</b><p>{e.texte} <Src ids={e.sources} claim={e.texte} /></p></li>)}</ol>}
     {p.type === 'etapes' && <ol class="fil">{p.etapes.map((e) => <li><b>{e.titre}</b><p>{e.texte} <Src ids={e.sources} claim={e.texte} /></p></li>)}</ol>}

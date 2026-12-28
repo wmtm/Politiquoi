@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import { participation } from '../lib/contenu.ts';
+import { l, dateFr } from '../lib/liens.ts';
+---
+<Base titre="Être citoyen, ce n'est pas seulement voter" description="Seize façons de participer : ce que c'est, comment ça marche, et les limites." univers="agit">
+  <header class="tete"><div class="lire"><h1>Être citoyen, ce n'est pas seulement voter.</h1><p class="intro">{participation.length} façons de participer. Ouvre celles qui t'intriguent. Aucune cause recommandée.</p><p class="petit">Vérifie les démarches avant d'agir : les règles changent. Brouillon non relu, {dateFr('2026-12-28')}.</p></div></header>
+  <section><div class="lire">
+    {participation.map((f) => (
+      <details id={f.id}><summary>{f.nom}</summary>
+        <p>{f.quoi}</p><p><b>Comment ça marche.</b> {f.comment}</p><p><b>La limite.</b> {f.limite}</p>
+        <p>{f.sources.length > 0 ? <Src ids={f.sources} claim={f.comment} /> : <em class="petit">Définition générale. Cadre légal à documenter.</em>}</p>
+      </details>
+    ))}
+    <p><a href={l('agit/')}>Voir des exemples dans La France qui agit</a></p>
+  </div></section>
+</Base>
+<style>
+  .tete { background: #dfe8d6; padding: clamp(32px, 6vw, 72px) var(--cote); } h1 { font-size: clamp(32px, 5vw, 54px); margin-bottom: 14px; }
+  section { padding: clamp(28px, 4vw, 56px) var(--cote); } details { border-bottom: var(--bord); } summary { min-height: 44px; padding: 10px 0; font: 700 20px/1.3 var(--titre); }
+</style>

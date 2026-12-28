@@ -1,0 +1,414 @@
+{
+ "id": "acces-aux-soins",
+ "titre": "Déserts médicaux : comment trouver un médecin près de chez soi ?",
+ "question": "Déserts médicaux : faut-il dire aux médecins où s’installer ?",
+ "statut": "brouillon",
+ "relecteur": null,
+ "maj": "2026-12-28",
+ "public": true,
+ "accueil": {
+  "valeur": "6,4 millions",
+  "quoi": "d’assurés sans médecin traitant en 2025.",
+  "mecanisme": "Il faut à la fois assez de médecins et qu’ils soient là où vivent les patients.",
+  "argument": "Les aides à l’installation coûtent cher et une large partie fonctionne mal, selon la Cour des comptes.",
+  "apero": "La liberté d’installation d’un médecin passe-t-elle avant l’accès aux soins d’un territoire ?",
+  "sources": [
+   "senat-668-2026",
+   "cc-aides-2025"
+  ]
+ },
+ "initiatives": [
+  "siel-bleu"
+ ],
+ "pont": "Une association propose de l’activité physique adaptée, dont un programme testé contre les chutes. La prévention ne remplace pas un médecin.",
+ "parties": [
+  {
+   "type": "texte",
+   "id": "bref",
+   "titre": "⚡ Le débat en 30 secondes",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Certains habitants attendent longtemps ou ne trouvent pas de médecin traitant.",
+      "Faut-il inciter les médecins, les obliger en partie, ou s’organiser autrement ?"
+     ],
+     "sources": [
+      "senat-668-2026",
+      "ps-garot-2026"
+     ]
+    }
+   ],
+   "replie": false,
+   "court": "⚡ En bref"
+  },
+  {
+   "type": "texte",
+   "id": "pourquoi",
+   "titre": "🔥 Pourquoi on en parle ?",
+   "fond": "f-jaune",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "En juin 2026, le Sénat a examiné une proposition de loi sur l’installation des médecins, adoptée plus d’un an avant par l’Assemblée. À cette date, le désaccord portait sur une régulation stricte ou plus souple."
+     ],
+     "sources": [
+      "ps-garot-2026"
+     ],
+     "classe": "fait"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "bases",
+   "titre": "🎒 Les bases pour comprendre",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "Médecin traitant",
+     "texte": [
+      "Le médecin déclaré qui coordonne les soins."
+     ],
+     "sources": [
+      "senat-668-2026"
+     ]
+    },
+    {
+     "titre": "L’APL, l’indicateur d’accès",
+     "texte": [
+      "Il estime le nombre de consultations accessibles par habitant et par an, à moins de 20 minutes en voiture."
+     ],
+     "sources": [
+      "senat-ars-2026"
+     ]
+    },
+    {
+     "titre": "Liberté d’installation",
+     "texte": [
+      "Aujourd’hui, un médecin libéral choisit où il s’installe. C’est ce que certains veulent encadrer et d’autres préserver."
+     ],
+     "sources": [
+      "ps-garot-2026"
+     ]
+    }
+   ],
+   "replie": true,
+   "court": "🎒 Les bases"
+  },
+  {
+   "type": "chiffres",
+   "id": "chiffres",
+   "titre": "📊 Les chiffres qui comptent",
+   "court": "📊 Chiffres",
+   "chiffres": [
+    {
+     "valeur": "6,4 millions",
+     "quoi": "d’assurés sans médecin traitant en 2025",
+     "pourquoi": "Sans médecin traitant, le suivi est plus difficile.",
+     "meta": "Assurés de l’assurance maladie. Tous ne cherchent pas forcément un médecin.",
+     "sources": [
+      "senat-668-2026"
+     ],
+     "classe": "statistique"
+    },
+    {
+     "valeur": "5,6 contre 1,4",
+     "quoi": "consultations par an accessibles : les 10 % les mieux dotés contre les 10 % les moins dotés",
+     "pourquoi": "L’écart va de un à quatre.",
+     "meta": "Médecine générale, selon la Drees citée par le Sénat.",
+     "sources": [
+      "senat-668-2026"
+     ],
+     "classe": "statistique"
+    },
+    {
+     "valeur": "−5 000",
+     "quoi": "généralistes entre 2010 et 2021, pour 2,5 millions d’habitants en plus",
+     "pourquoi": "La demande montait pendant que l’offre baissait.",
+     "meta": "France. Période ancienne : le nombre total de médecins a augmenté depuis.",
+     "sources": [
+      "senat-ars-2026"
+     ],
+     "classe": "statistique"
+    },
+    {
+     "valeur": "205 M€",
+     "quoi": "d’aides nationales à l’installation ou à l’exercice en zone prioritaire en 2023",
+     "pourquoi": "15 000 médecins et 2 000 étudiants bénéficiaires.",
+     "meta": "Hors aides des collectivités locales.",
+     "sources": [
+      "cc-aides-2025"
+     ],
+     "classe": "fait"
+    }
+   ]
+  },
+  {
+   "type": "texte",
+   "id": "chiffre",
+   "titre": "Le chiffre qui change la conversation",
+   "fond": "f-jaune",
+   "blocs": [
+    {
+     "titre": "8 % ou 18,4 % de la population en « zone sous-dense »",
+     "texte": [
+      "Le même calcul, pour 2015, donne 8 % si le seuil est de 2,5 consultations par an, et 18,4 % s’il est de 3. « Désert médical » n’a pas de définition unique."
+     ],
+     "sources": [
+      "senat-ars-2026"
+     ],
+     "classe": "statistique"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "arguments",
+   "id": "arguments",
+   "titre": "💬 Les arguments qui méritent d’être entendus",
+   "court": "💬 Arguments",
+   "camps": [
+    "Pour réguler l’installation",
+    "Contre la contrainte, ou pour d’autres voies"
+   ],
+   "arguments": [
+    {
+     "camp": 0,
+     "titre": "La pénurie doit être répartie",
+     "nature": "Valeurs et prévisions",
+     "raison": "Quand les médecins manquent, leur laisser choisir des zones déjà bien dotées aggrave les écarts.",
+     "preuve": "La proposition de loi interdisait de nouvelles installations dans les zones les mieux dotées, sauf pour remplacer un départ. Ses défenseurs estiment que cela concerne 17 % du territoire.",
+     "limite": "Nous n’avons pas de preuve, dans nos sources, de l’effet qu’aurait cette règle en France.",
+     "contre": "Les organisations de médecins s’y opposent : ils pourraient choisir un autre mode d’exercice.",
+     "sources": [
+      "ps-garot-2026"
+     ]
+    },
+    {
+     "camp": 1,
+     "titre": "La liberté d’installation",
+     "nature": "Valeurs",
+     "raison": "Le choix du lieu relève du professionnel.",
+     "preuve": "La majorité du Sénat a préféré un dispositif plus souple : exercer quelques jours par mois en zone en tension.",
+     "limite": "Ses critiques jugent ce cabinet secondaire difficile à organiser et à financer.",
+     "contre": "Sans contrainte, les zones peu attractives peuvent rester sans médecin.",
+     "sources": [
+      "ps-garot-2026"
+     ]
+    },
+    {
+     "camp": 1,
+     "titre": "Mieux cibler les aides et l’exercice en groupe",
+     "nature": "Résultat d’évaluation",
+     "raison": "Les médecins s’installent plus volontiers dans un cadre collectif.",
+     "preuve": "La Cour des comptes juge les aides efficaces surtout quand elles accompagnent un exercice collectif.",
+     "limite": "Une large partie des aides est jugée coûteuse et inefficace.",
+     "contre": "Cela prend du temps et ne crée pas de médecins en plus.",
+     "sources": [
+      "cc-aides-2025"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "texte",
+   "id": "penses",
+   "titre": "L’argument auquel tu n’avais pas pensé",
+   "fond": "f-rose",
+   "blocs": [
+    {
+     "titre": "Compter les médecins ne suffit pas",
+     "texte": [
+      "Le nombre d’actes de médecine générale par patient est passé de 5,5 en 2004 à 4,2 en 2020. Âge des médecins et temps de travail peuvent jouer : c’est le temps disponible qui compte."
+     ],
+     "sources": [
+      "senat-ars-2026"
+     ],
+     "classe": "mecanisme"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "paradoxe",
+   "titre": "Les deux choses peuvent être vraies",
+   "fond": "f-jaune",
+   "blocs": [
+    {
+     "titre": "« Il y a plus de médecins » et « il est plus dur d’en voir un »",
+     "texte": [
+      "L’Ordre compte 245 847 médecins en activité au 1er janvier 2026, en hausse de 14 % depuis 2010. Pourtant des départements en ont perdu, et la baisse passée des généralistes pèse encore."
+     ],
+     "sources": [
+      "senat-ars-2026"
+     ],
+     "classe": "contraste"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "trompe",
+   "titre": "Les chiffres qui trompent",
+   "fond": "f-lin",
+   "blocs": [
+    {
+     "titre": "Médecins inscrits n’est pas généralistes disponibles",
+     "texte": [
+      "Le total mêle toutes les spécialités, les salariés et les libéraux."
+     ],
+     "sources": [
+      "senat-ars-2026"
+     ]
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "personnes",
+   "id": "qui",
+   "titre": "👥 Et concrètement, pour qui ?",
+   "court": "👥 Pour qui ?",
+   "personnes": [
+    {
+     "qui": "Gérard, 74 ans, village de la Creuse",
+     "situation": "Son médecin part à la retraite.",
+     "change": "Le département a perdu 19,3 % de ses médecins entre 2010 et 2026.",
+     "sources": [
+      "senat-ars-2026"
+     ]
+    },
+    {
+     "qui": "Sara, interne en médecine",
+     "situation": "Elle choisira bientôt où exercer.",
+     "change": "Une règle d’installation changerait ses options.",
+     "sources": [
+      "ps-garot-2026"
+     ]
+    },
+    {
+     "qui": "Léa, mère de deux enfants, en banlieue",
+     "situation": "La ville est proche, mais pas forcément le médecin.",
+     "change": "Les déserts ne sont pas que ruraux : l’Essonne et les Yvelines ont perdu des généralistes.",
+     "sources": [
+      "senat-ars-2026"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "texte",
+   "id": "autrement",
+   "titre": "🧩 Et si on faisait autrement ?",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "Exercer en équipe",
+     "texte": [
+      "Maisons et centres de santé, avec plusieurs professionnels."
+     ],
+     "sources": [
+      "cc-aides-2025"
+     ],
+     "classe": "mecanisme"
+    },
+    {
+     "titre": "Un socle de services garanti",
+     "texte": [
+      "Définir ce que chaque habitant doit trouver près de chez lui, et qui en répond."
+     ],
+     "sources": [
+      "senat-ars-2026"
+     ],
+     "classe": "mecanisme"
+    },
+    {
+     "titre": "Former davantage",
+     "texte": [
+      "Le nombre de places en études de médecine agit, mais avec de longues années de décalage et sans garantir la répartition."
+     ],
+     "sources": [
+      "senat-ars-2026"
+     ],
+     "classe": "mecanisme"
+    }
+   ],
+   "replie": true
+  },
+  {
+   "type": "partis",
+   "id": "partis",
+   "titre": "🏛️ Qui défend quoi ?",
+   "court": "🏛️ Partis",
+   "sujet": "sante"
+  },
+  {
+   "type": "texte",
+   "id": "incertain",
+   "titre": "❔ Ce qu’on ne sait pas encore",
+   "fond": "f-lin",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "L’issue de la proposition de loi après juin 2026.",
+      "L’effet qu’aurait une régulation de l’installation en France.",
+      "Les comparaisons avec d’autres pays : à documenter."
+     ],
+     "sources": [
+      "ps-garot-2026"
+     ],
+     "classe": "question"
+    }
+   ],
+   "replie": false,
+   "court": "❔ Incertitudes"
+  },
+  {
+   "type": "texte",
+   "id": "retenir",
+   "titre": "💡 Ce que tu peux retenir",
+   "fond": "f-jaune",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Le manque est à la fois national et local.",
+      "Les aides financières seules ont des résultats limités.",
+      "Le débat sur la contrainte oppose aussi deux valeurs : liberté d’exercice et égalité d’accès."
+     ],
+     "sources": [
+      "cc-aides-2025",
+      "ps-garot-2026"
+     ]
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "apero",
+   "titre": "☕ La question de l’apéro",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "La liberté d’installation d’un médecin passe-t-elle avant l’accès aux soins d’un territoire ?",
+     "texte": [
+      "Et si tu étais médecin, qu’est-ce qui te ferait t’installer loin d’une grande ville ?"
+     ],
+     "sources": [
+      "ps-garot-2026"
+     ],
+     "classe": "question"
+    }
+   ],
+   "replie": false
+  }
+ ]
+}

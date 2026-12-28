@@ -1,0 +1,257 @@
+{
+ "id": "solidarites-nouvelles-logement",
+ "titre": "Solidarités Nouvelles pour le Logement",
+ "accroche": "Et si des voisins aidaient à créer un toit, le temps qu’il faut ?",
+ "domaine": "Logement et territoires",
+ "portee": "Surtout en Île-de-France",
+ "dessin": "gens",
+ "statut": "brouillon",
+ "relecteur": null,
+ "maj": "2026-12-28",
+ "public": true,
+ "debats": [
+  "logement-jeunes"
+ ],
+ "accueil": {
+  "histoire": "Des logements temporaires, avec un travailleur social et des bénévoles du quartier à côté des locataires.",
+  "valeur": "1 282",
+  "quoi": "logements en service fin 2025, selon l’association.",
+  "sources": [
+   "snl-essentiel-2025"
+  ]
+ },
+ "liens": [
+  {
+   "nom": "L’essentiel 2025 (PDF)",
+   "source": "snl-essentiel-2025"
+  },
+  {
+   "nom": "L’étude d’impact social (PDF)",
+   "source": "snl-impact-2025"
+  }
+ ],
+ "parties": [
+  {
+   "type": "texte",
+   "id": "idee",
+   "titre": "🌱 L’idée en 30 secondes",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "SNL crée des logements d’insertion et les loue à des personnes en grande difficulté, avec un accompagnement, jusqu’à un logement durable."
+     ],
+     "sources": [
+      "snl-essentiel-2025"
+     ],
+     "classe": "declare"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "probleme",
+   "titre": "🎯 Le problème auquel elle répond",
+   "fond": "f-lin",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Entre l’hébergement d’urgence et le logement social classique, certaines personnes ont besoin d’une étape. 85 % des locataires vivaient sous le seuil de pauvreté."
+     ],
+     "sources": [
+      "snl-essentiel-2025",
+      "snl-impact-2025"
+     ],
+     "classe": "declare"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "gens",
+   "titre": "👥 Les gens derrière l’idée",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Fin 2025 : 108 salariés et 1 350 bénévoles, réunis en 107 groupes locaux. L’association agit depuis près de 40 ans."
+     ],
+     "sources": [
+      "snl-essentiel-2025"
+     ],
+     "classe": "declare"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "etapes",
+   "id": "marche",
+   "titre": "🛠️ Comment ça marche ?",
+   "fond": "f-jaune",
+   "etapes": [
+    {
+     "titre": "1. Créer des logements",
+     "texte": "Souvent un par un, à partir de bâtiments existants.",
+     "sources": [
+      "snl-essentiel-2025"
+     ]
+    },
+    {
+     "titre": "2. Accueillir",
+     "texte": "Un logement temporaire, avec un loyer à payer.",
+     "sources": [
+      "snl-essentiel-2025"
+     ]
+    },
+    {
+     "titre": "3. Accompagner",
+     "texte": "Un travailleur social et un binôme de bénévoles.",
+     "sources": [
+      "snl-essentiel-2025"
+     ]
+    },
+    {
+     "titre": "4. Reloger",
+     "texte": "Vers un logement durable, le plus souvent social.",
+     "sources": [
+      "snl-impact-2025"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "resultats",
+   "id": "resultats",
+   "titre": "📊 Les résultats",
+   "resultats": [
+    {
+     "classe": "declare",
+     "valeur": "3 255",
+     "quoi": "personnes logées en 2025, dont 640 nouvelles. Une activité, pas un impact.",
+     "sources": [
+      "snl-essentiel-2025"
+     ]
+    },
+    {
+     "classe": "declare",
+     "valeur": "96 %",
+     "quoi": "des personnes parties en 2025 ont rejoint un logement durable.",
+     "sources": [
+      "snl-essentiel-2025"
+     ]
+    },
+    {
+     "classe": "declare",
+     "valeur": "62 %",
+     "quoi": "des locataires relogés moins de trois ans après leur arrivée (données 2024).",
+     "sources": [
+      "snl-impact-2025"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "texte",
+   "id": "finance",
+   "titre": "💰 Mais qui finance ?",
+   "fond": "f-lin",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "En 2025, 18,8 M€ de produits : environ 39 % de loyers et prestations, 39 % de subventions, 7 % de dons et mécénat. Le bénévolat s’y ajoute en nature."
+     ],
+     "sources": [
+      "snl-essentiel-2025"
+     ],
+     "classe": "declare"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "limites",
+   "titre": "🧊 Les limites et les difficultés",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "L’attente",
+     "texte": [
+      "Des locataires restent plus longtemps que nécessaire faute de propositions de relogement. La durée moyenne de séjour était de 3,4 ans pour les partis de 2025."
+     ],
+     "sources": [
+      "snl-essentiel-2025",
+      "snl-impact-2025"
+     ],
+     "classe": "declare"
+    },
+    {
+     "titre": "La preuve",
+     "texte": [
+      "Les résultats viennent de l’association, sans groupe de comparaison. Nous n’avons pas trouvé d’évaluation indépendante."
+     ],
+     "sources": [
+      "snl-impact-2025"
+     ],
+     "classe": "question"
+    },
+    {
+     "titre": "L’argent",
+     "texte": [
+      "L’association décrit un contexte de financements contraints."
+     ],
+     "sources": [
+      "snl-essentiel-2025"
+     ],
+     "classe": "declare"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "ailleurs",
+   "titre": "🔄 Est-ce que ça pourrait marcher ailleurs ?",
+   "fond": "f-bleu",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Le modèle dépend de logements disponibles, de financements publics et de bénévoles. Une structure liée démarre à Lyon avec la Métropole."
+     ],
+     "sources": [
+      "snl-essentiel-2025"
+     ],
+     "classe": "declare"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "apprend",
+   "titre": "💬 Ce que ça nous apprend",
+   "fond": "f-rose",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Le logement d’abord est-il une condition pour retrouver un emploi ? Qui doit le financer : la collectivité, les voisins, les deux ?"
+     ],
+     "sources": [
+      "snl-impact-2025"
+     ],
+     "classe": "question"
+    }
+   ],
+   "replie": false
+  }
+ ]
+}

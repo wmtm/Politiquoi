@@ -1,0 +1,29 @@
+---
+// Partage un chiffre ou un résumé avec sa source. Sans JavaScript, le bouton n'apparaît pas.
+import { sources } from '../lib/contenu.ts';
+interface Props { texte: string; ids: string[]; ancre?: string; nom?: string }
+const { texte, ids, ancre = '', nom = 'Partager' } = Astro.props;
+const s = sources.find((x) => x.id === ids[0])!;
+---
+<button type="button" class="partage" data-partage={`${texte}\nSource : ${s.editeur}, « ${s.titre} » ${s.url}\nPolitiQuoi ? (brouillon non relu)`} data-ancre={ancre} hidden>{nom}</button>
+<style>
+  .partage { min-height: 44px; padding: 0 14px; border: var(--bord); border-radius: 99px; background: none; color: inherit; font: 600 14px var(--titre); cursor: pointer; }
+</style>
+<script>
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-partage]')) {
+    b.hidden = false;
+    b.addEventListener('click', async () => {
+      const adresse = location.href.split('#')[0] + (b.dataset.ancre ? `#${b.dataset.ancre}` : '');
+      const texte = `${b.dataset.partage}\n${adresse}`;
+      const nom = b.textContent;
+      try {
+        if (navigator.share) return await navigator.share({ text: texte });
+        await navigator.clipboard.writeText(texte);
+        b.textContent = 'Copié';
+      } catch (e) {
+        if ((e as Error).name !== 'AbortError') b.textContent = 'Copie impossible';
+      }
+      setTimeout(() => (b.textContent = nom), 2500);
+    });
+  }
+</script>

@@ -1,0 +1,246 @@
+{
+ "id": "siel-bleu",
+ "titre": "Siel Bleu",
+ "accroche": "Et si bouger un peu chaque semaine évitait des chutes graves ?",
+ "domaine": "Santé et bien-être",
+ "portee": "France et d’autres pays européens",
+ "dessin": "gens",
+ "statut": "brouillon",
+ "relecteur": null,
+ "maj": "2026-12-28",
+ "public": true,
+ "debats": [
+  "acces-aux-soins"
+ ],
+ "accueil": {
+  "histoire": "Des cours d’activité physique adaptée pour des personnes âgées, malades ou en situation de handicap.",
+  "valeur": "−19 %",
+  "quoi": "de chutes avec blessure dans un essai de deux ans chez des femmes de 75 à 85 ans.",
+  "sources": [
+   "ossebo-2015"
+  ]
+ },
+ "liens": [
+  {
+   "nom": "Le site de l’association",
+   "source": "siel-asso"
+  },
+  {
+   "nom": "L’essai Ossébo (BMJ, en anglais)",
+   "source": "ossebo-2015"
+  }
+ ],
+ "parties": [
+  {
+   "type": "texte",
+   "id": "idee",
+   "titre": "🌱 L’idée en 30 secondes",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Une association à but non lucratif qui propose de l’activité physique adaptée pour préserver la santé et le lien social."
+     ],
+     "sources": [
+      "siel-asso"
+     ],
+     "classe": "declare"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "probleme",
+   "titre": "🎯 Le problème auquel elle répond",
+   "fond": "f-lin",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Les chutes des personnes âgées causent des blessures et font perdre de l’autonomie."
+     ],
+     "sources": [
+      "ossebo-2015"
+     ],
+     "classe": "etude"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "gens",
+   "titre": "👥 Les gens derrière l’idée",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Créée en 1997. L’association annonce 870 salariés."
+     ],
+     "sources": [
+      "siel-asso"
+     ],
+     "classe": "declare"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "etapes",
+   "id": "marche",
+   "titre": "🛠️ Comment ça marche ?",
+   "fond": "f-jaune",
+   "etapes": [
+    {
+     "titre": "1. Des séances en groupe",
+     "texte": "Une heure par semaine, dans des lieux de proximité comme des clubs seniors.",
+     "sources": [
+      "ossebo-2015"
+     ]
+    },
+    {
+     "titre": "2. Des exercices à la maison",
+     "texte": "En complément, au moins une fois par semaine.",
+     "sources": [
+      "ossebo-2015"
+     ]
+    },
+    {
+     "titre": "3. Des intervenants formés",
+     "texte": "Pendant l’essai, tous étaient salariés de Siel Bleu.",
+     "sources": [
+      "ossebo-2015"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "resultats",
+   "id": "resultats",
+   "titre": "📊 Les résultats",
+   "resultats": [
+    {
+     "classe": "declare",
+     "valeur": "1,8 million",
+     "quoi": "de bénéficiaires depuis la création. Une activité, pas un impact.",
+     "sources": [
+      "siel-asso"
+     ]
+    },
+    {
+     "classe": "evalue",
+     "valeur": "−19 %",
+     "quoi": "de chutes avec blessure : 305 contre 397, avec 706 femmes tirées au sort sur deux ans.",
+     "sources": [
+      "ossebo-2015"
+     ]
+    },
+    {
+     "classe": "evalue",
+     "valeur": "Pas net",
+     "quoi": "pour les blessures graves (68 contre 87) : l’écart peut être dû au hasard.",
+     "sources": [
+      "ossebo-2015"
+     ]
+    },
+    {
+     "classe": "evalue",
+     "valeur": "5",
+     "quoi": "chutes avec blessure liées aux exercices.",
+     "sources": [
+      "ossebo-2015"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "texte",
+   "id": "finance",
+   "titre": "💰 Mais qui finance ?",
+   "fond": "f-lin",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "L’essai a été financé par des fonds publics (ministère de la Santé, Agence nationale de la recherche, INPES, Région Île-de-France). La répartition des ressources de l’association reste à documenter."
+     ],
+     "sources": [
+      "ossebo-2015"
+     ],
+     "classe": "fait"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "limites",
+   "titre": "🧊 Les limites et les difficultés",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "Ce que l’essai ne prouve pas",
+     "texte": [
+      "Il porte sur des femmes de 75 à 85 ans à risque, et sur ce programme précis. Il ne valide pas toutes les activités de l’association."
+     ],
+     "sources": [
+      "ossebo-2015"
+     ],
+     "classe": "etude"
+    },
+    {
+     "titre": "L’assiduité",
+     "texte": [
+      "La moitié des participantes ayant commencé ont suivi 53 séances ou moins sur deux ans."
+     ],
+     "sources": [
+      "ossebo-2015"
+     ],
+     "classe": "etude"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "ailleurs",
+   "titre": "🔄 Est-ce que ça pourrait marcher ailleurs ?",
+   "fond": "f-bleu",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Le programme a été mené dans 20 lieux de 16 villes. Sa reproduction demande des intervenants formés et de la durée."
+     ],
+     "sources": [
+      "ossebo-2015"
+     ],
+     "classe": "etude"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "apprend",
+   "titre": "💬 Ce que ça nous apprend",
+   "fond": "f-rose",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Que vaut la prévention face au soin, et qui doit la payer ?"
+     ],
+     "sources": [
+      "ossebo-2015"
+     ],
+     "classe": "question"
+    }
+   ],
+   "replie": false
+  }
+ ]
+}

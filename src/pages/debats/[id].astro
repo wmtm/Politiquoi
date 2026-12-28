@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Partage from '../../components/Partage.astro';
 import Parties from '../../components/Parties.astro';
 import { dossiers, initiatives } from '../../lib/contenu.ts';
 import { l, dateFr } from '../../lib/liens.ts';
@@ -11,6 +12,7 @@ const ponts = initiatives.filter((i) => d.initiatives.includes(i.id));
   <header class="f-encre tete-d"><div class="lire">
     <p>Dossier · question de fond · Mis à jour le {dateFr(d.maj)} · Brouillon non relu</p>
     <h1>{d.titre}</h1>
+    <p><Partage nom="Partager le résumé" texte={`${d.question} ${d.accueil.valeur} ${d.accueil.quoi} ${d.accueil.argument}`} ids={d.accueil.sources} /></p>
     <nav aria-label="Dans ce dossier">{d.parties.filter((p) => p.court).map((p) => <a href={`#${p.id}`}>{p.court}</a>)}</nav>
   </div></header>
   <Parties parties={d.parties} />

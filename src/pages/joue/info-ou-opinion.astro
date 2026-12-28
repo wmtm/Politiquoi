@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { exercices } from '../../lib/contenu.ts';
+import { l } from '../../lib/liens.ts';
+const noms = { info: 'Information', commentaire: 'Commentaire', editorial: 'Éditorial', publicite: 'Publicité' } as const;
+---
+<Base titre="Info, commentaire ou éditorial ?" description="Six phrases inventées pour apprendre à reconnaître ce que tu lis." univers="debats">
+  <div class="zone"><div class="lire">
+    <h1>Info, commentaire ou éditorial ?</h1>
+    <p class="intro">Six phrases. Toutes sont inventées, la ville aussi. Choisis, puis lis pourquoi.</p>
+    <ol>{exercices.map((x) => (
+      <li class="carte" data-bonne={x.reponse}><p class="phrase">{x.texte}</p>
+        <div class="puces" role="group" aria-label="Ta réponse" hidden>{Object.entries(noms).map(([k, n]) => <button type="button" class="puce" data-r={k} aria-pressed="false">{n}</button>)}</div>
+        <p class="verdict" aria-live="polite"></p>
+        <details><summary>La réponse</summary><p><b>{noms[x.reponse]}.</b> {x.pourquoi}</p></details>
+      </li>
+    ))}</ol>
+    <p>Aucun score n'est enregistré. <a href={l('debats/medias/')}>Le dossier sur les médias</a></p>
+  </div></div>
+</Base>
+<style>
+  .zone { padding: clamp(28px, 5vw, 64px) var(--cote); } h1 { font-size: clamp(32px, 5vw, 52px); margin-bottom: 12px; }
+  ol { list-style: none; padding: 0; } li.carte { background: var(--papier); margin: 0 0 14px; } .phrase { font: 700 20px/1.35 var(--titre); }
+  summary { min-height: 44px; padding: 10px 0; font-weight: 700; }
+</style>
+<script>
+  for (const c of document.querySelectorAll<HTMLElement>('[data-bonne]')) {
+    c.querySelector<HTMLElement>('.puces')!.hidden = false;
+    c.addEventListener('click', (ev) => {
+      const b = (ev.target as Element).closest<HTMLElement>('[data-r]'); if (!b) return;
+      for (const x of c.querySelectorAll('[data-r]')) x.setAttribute('aria-pressed', String(x === b));
+      c.querySelector('.verdict')!.textContent = b.dataset.r === c.dataset.bonne ? 'Oui. Ouvre la réponse pour voir pourquoi.' : 'Pas tout à fait. Ouvre la réponse.';
+    });
+  }
+</script>

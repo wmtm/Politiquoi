@@ -1,0 +1,32 @@
+[
+ {
+  "texte": "« Le conseil municipal de Val-sur-Lune a voté mardi la fermeture de la piscine, par 14 voix contre 9. »",
+  "reponse": "info",
+  "pourquoi": "Une date, une décision, un vote : on peut le vérifier."
+ },
+ {
+  "texte": "« Cette fermeture montre surtout que la mairie n’a jamais su anticiper. »",
+  "reponse": "commentaire",
+  "pourquoi": "C’est une interprétation. Elle peut se défendre, mais elle va au-delà du fait."
+ },
+ {
+  "texte": "« Notre journal le dit : Val-sur-Lune doit rouvrir sa piscine. La rédaction. »",
+  "reponse": "editorial",
+  "pourquoi": "Le média prend position en son nom."
+ },
+ {
+  "texte": "« Aqua-Lune : le bassin privé qui remplace avantageusement votre piscine. Contenu proposé par Aqua-Lune. »",
+  "reponse": "publicite",
+  "pourquoi": "Quelqu’un a payé pour ce message. La mention est le premier indice."
+ },
+ {
+  "texte": "« Selon le maire, les réparations coûteraient 2 millions d’euros. »",
+  "reponse": "info",
+  "pourquoi": "On rapporte ce que dit une personne. L’info est qu’il l’a dit, pas que le montant est exact."
+ },
+ {
+  "texte": "« Une fois de plus, les familles modestes paieront la facture. »",
+  "reponse": "commentaire",
+  "pourquoi": "« Une fois de plus » et la prévision orientent la lecture sans rien démontrer."
+ }
+]
