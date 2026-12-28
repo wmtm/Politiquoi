@@ -1414,3 +1414,19 @@
 - {"id": "vp-confiance-2022", "titre": "Rétablir la confiance des Français dans la vie démocratique", "editeur": "Rapport publié sur Vie publique", "type": "institution", "url": "https://www.vie-publique.fr/files/rapport/pdf/283948.pdf", "publie_le": null, "consulte_le": "2026-12-28", "lecture": "extrait"}
 - {"id": "hcva-bilan", "titre": "Bilan de la vie associative 2023-2024", "editeur": "Haut Conseil à la vie associative", "type": "institution", "url": "https://www.vie-publique.fr/files/rapport/pdf/300457.pdf", "publie_le": null, "consulte_le": "2026-12-28", "lecture": "extrait"}
 - {"id": "cese-benevolat", "titre": "Avis « Engagement bénévole »", "editeur": "Conseil économique, social et environnemental", "type": "institution", "url": "https://www.vie-publique.fr/files/rapport/pdf/285548.pdf", "publie_le": null, "consulte_le": "2026-12-28", "lecture": "extrait"}
+- id: fi-cassation-4-mars
+  titre: "Affaire des assistants d'eurodéputés du FN : le pourvoi de Marine Le Pen sera examiné le 4 mars"
+  editeur: franceinfo
+  type: presse
+  url: https://www.franceinfo.fr/politique/front-national/affaire-des-assistants-fn-au-parlement-europeen/tout-comprendre-au-proces-des-assistants-parlementaires-fn/affaire-des-assistants-d-eurodeputes-du-fn-le-pourvoi-de-marine-le-pen-sera-examine-le-4-mars-la-cour-de-cassation-ayant-decide-de-ne-pas-transmettre-de-qpc-au-conseil-constitutionnel_8330304.html
+  publie_le: '2026-12-16'
+  consulte_le: '2026-12-28'
+  lecture: original
+- id: ren-reponse-48h
+  titre: Une réponse médicale en 48 heures pour chaque Français
+  editeur: Campagne de Gabriel Attal
+  type: parti
+  url: https://attalpresident.fr/programme/mesures/reponse-medicale-48-heures
+  publie_le: '2026-11-24'
+  consulte_le: '2026-12-28'
+  lecture: original

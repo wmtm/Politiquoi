@@ -19,7 +19,7 @@ fiches:
   identite_sources: [fi-parti-rn]
   direction: { nom: "Jordan Bardella", role: "président, depuis novembre 2022" }
   president_groupe: "Sébastien Chenu"
-  candidat: "Marine Le Pen s'est déclarée candidate. Sa participation dépend d'un arrêt de la Cour de cassation attendu d'ici avril 2027, après une condamnation en appel dans l'affaire des assistants parlementaires européens."
+  candidat: "Marine Le Pen s'est déclarée candidate. Sa participation dépend d'un arrêt de la Cour de cassation après une condamnation en appel dans l'affaire des assistants parlementaires européens ; son pourvoi doit être examiné le 4 mars 2027."
   figures_sources: [fi-parti-rn, rn-congres]
   vote_simplification: { pour: 118, contre: 0, abstention: 1 }
   vote_sources: [an-scrutin-6184]

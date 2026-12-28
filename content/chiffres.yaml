@@ -1,7 +1,7 @@
 # Indicateurs nationaux. « periode » : ce que mesure le chiffre. « verifie_le » : quand nous l'avons relu.
 statut: brouillon
 relecteur: null
-verifie_le: 2026-12-23
+verifie_le: 2026-12-28
 chiffres:
 - { id: population, valeur: "69,08 M", nom: "habitants", periode: "au 1er janvier 2026", mesure: "Le nombre de personnes qui vivent en France.", compte: "Il pèse sur les retraites, les écoles, les logements et les soins.", limite: "Il ne dit rien de l'âge ni de la répartition sur le territoire.", sources: [insee-accueil] }
 - { id: inflation, valeur: "2,8 %", nom: "d'inflation sur un an", periode: "novembre 2026", mesure: "La hausse générale des prix comparée au même mois un an plus tôt.", compte: "Si les revenus montent moins vite, on achète moins.", limite: "Une moyenne : ton panier à toi peut monter plus ou moins.", sources: [insee-accueil] }

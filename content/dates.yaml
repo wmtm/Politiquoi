@@ -23,6 +23,13 @@ dates:
     enjeu: On y verra mieux d'où vient la hausse ou la baisse.
     sources:
       - insee-pib-t3-2026
+  - date: 2027-03-04
+    titre: Cour de cassation, pourvoi de Marine Le Pen
+    confirmee: false
+    passe: La Cour a annoncé cet examen après avoir refusé, le 16 décembre, de saisir le Conseil constitutionnel. La condamnation prononcée en appel n’est pas définitive.
+    enjeu: La décision, rendue plus tard, peut compter pour sa candidature.
+    sources:
+      - fi-cassation-4-mars
   - date: 2027-04-11
     titre: Présidentielle, premier tour
     confirmee: false
