@@ -1,0 +1,309 @@
+{
+ "id": "territoires-zero-chomeur",
+ "titre": "Territoires zéro chômeur de longue durée",
+ "accroche": "Et si on créait l’emploi à partir des personnes, et non l’inverse ?",
+ "domaine": "Travail et économie",
+ "portee": "Environ 85 territoires en France",
+ "dessin": "gens",
+ "statut": "brouillon",
+ "relecteur": null,
+ "maj": "2026-12-28",
+ "public": true,
+ "debats": [
+  "retraite-60"
+ ],
+ "accueil": {
+  "histoire": "Samia Haddadi, 52 ans, n’avait plus travaillé depuis une dizaine d’années après un accident. Elle est salariée d’une « entreprise à but d’emploi » à Paris depuis 2021.",
+  "valeur": "+74 points",
+  "quoi": "de taux d’emploi en moyenne sur deux ans pour les personnes embauchées, comparées à des personnes similaires. Le coût pour les finances publiques reste réel.",
+  "sources": [
+   "lcp-tzcld-2026",
+   "tz-eval-2025"
+  ]
+ },
+ "parties": [
+  {
+   "type": "texte",
+   "id": "idee",
+   "titre": "🌱 L’idée en 30 secondes",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Sur un petit territoire, une « entreprise à but d’emploi » embauche en CDI, au SMIC et à temps choisi, des personnes privées durablement d’emploi, pour des travaux utiles que personne ne fait. L’État et le département versent une aide."
+     ],
+     "sources": [
+      "lcp-tzcld-2026",
+      "tz-eval-2025"
+     ],
+     "classe": "fait"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "probleme",
+   "titre": "🎯 Le problème auquel elle répond",
+   "fond": "f-lin",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Le dispositif vise des personnes restées longtemps sans emploi. Une première évaluation jugeait qu’il avait « vraisemblablement » aussi amélioré leur santé, leur insertion sociale et leur confiance. Les salariés sont en moyenne plus âgés, plus souvent des femmes et des personnes en situation de handicap que dans l’insertion par l’activité économique."
+     ],
+     "sources": [
+      "tz-eval-2025"
+     ],
+     "classe": "evalue"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "gens",
+   "titre": "👥 Les gens derrière l’idée",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Patrick Valentin propose l’idée en 1993 à Seiches-sur-le-Loir. ATD Quart Monde la reprend au début des années 2010, avec d’autres associations, dont Emmaüs France et le Secours catholique. Une première loi est votée à l’unanimité en 2016."
+     ],
+     "sources": [
+      "tz-eval-2025"
+     ],
+     "classe": "fait"
+    },
+    {
+     "titre": "Un témoignage",
+     "texte": [
+      "« C’est plus qu’un travail, c’est même un remède, ça m’a donné confiance en moi. » Samia Haddadi, citée par LCP. C’est un témoignage, pas une mesure d’effet."
+     ],
+     "sources": [
+      "lcp-tzcld-2026"
+     ],
+     "classe": "opinion"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "etapes",
+   "id": "marche",
+   "titre": "🛠️ Comment ça marche ?",
+   "fond": "f-jaune",
+   "etapes": [
+    {
+     "titre": "1. Un territoire se porte candidat",
+     "texte": "Environ 5 000 à 10 000 habitants, avec le soutien des élus et du département.",
+     "sources": [
+      "lcp-tzcld-2026",
+      "tz-eval-2025"
+     ]
+    },
+    {
+     "titre": "2. Un comité local",
+     "texte": "Il repère les personnes volontaires et les besoins non couverts.",
+     "sources": [
+      "tz-eval-2025"
+     ]
+    },
+    {
+     "titre": "3. L’entreprise embauche",
+     "texte": "Exemples : espaces verts, nettoyage, réparation d’appareils, aide aux déplacements, récupération de déchets, conciergerie pour seniors.",
+     "sources": [
+      "tz-eval-2025"
+     ]
+    },
+    {
+     "titre": "4. Sans concurrencer",
+     "texte": "Les activités doivent compléter ce qui existe, pas le remplacer.",
+     "sources": [
+      "tz-eval-2025"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "resultats",
+   "id": "resultats",
+   "titre": "📊 Les résultats",
+   "resultats": [
+    {
+     "classe": "declare",
+     "valeur": "94",
+     "quoi": "entreprises dans 85 territoires, novembre 2026. Une activité, pas un impact.",
+     "sources": [
+      "lcp-tzcld-2026"
+     ]
+    },
+    {
+     "classe": "declare",
+     "valeur": "4 300",
+     "quoi": "personnes salariées environ. Un nombre ne prouve pas une efficacité.",
+     "sources": [
+      "lcp-tzcld-2026"
+     ]
+    },
+    {
+     "classe": "evalue",
+     "valeur": "+74",
+     "quoi": "points de taux d’emploi en moyenne sur 24 mois : 77 à l’entrée, 62 deux ans après.",
+     "sources": [
+      "tz-eval-2025"
+     ]
+    },
+    {
+     "classe": "evalue",
+     "valeur": "+1 000 €",
+     "quoi": "et plus d’effet sur le salaire mensuel net.",
+     "sources": [
+      "tz-eval-2025"
+     ]
+    },
+    {
+     "classe": "evalue",
+     "valeur": "0",
+     "quoi": "effet positif détecté sur l’emploi et les salaires des autres habitants. Pas d’effet négatif non plus.",
+     "sources": [
+      "tz-eval-2025"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "texte",
+   "id": "finance",
+   "titre": "💰 Mais qui finance ?",
+   "fond": "f-lin",
+   "blocs": [
+    {
+     "titre": "Par poste à temps plein et par an",
+     "texte": [
+      "Coût brut pour les finances publiques : 26 600 €.",
+      "Dépenses évitées et recettes en plus (sur 12 mois) : 12 900 à 15 300 €.",
+      "Coût net : 40 à 50 % de la dépense engagée.",
+      "Chiffre d’affaires propre (2017-2023) : environ 4 800 € en moyenne."
+     ],
+     "sources": [
+      "tz-eval-2025"
+     ],
+     "classe": "evalue"
+    },
+    {
+     "titre": "",
+     "texte": [
+      "Conclusion du comité : l’expérience est « loin de la neutralité budgétaire ». Certains coûts évités, comme la santé, sont difficiles à chiffrer."
+     ],
+     "sources": [
+      "tz-eval-2025"
+     ],
+     "classe": "evalue"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "limites",
+   "titre": "🧊 Les limites et les difficultés",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "L’attente",
+     "texte": [
+      "Six mois en moyenne avant l’embauche ; sur 100 volontaires entre 2021 et mi-2024, les deux tiers n’étaient pas entrés en entreprise à but d’emploi."
+     ],
+     "sources": [
+      "tz-eval-2025"
+     ],
+     "classe": "evalue"
+    },
+    {
+     "titre": "Peu de sorties",
+     "texte": [
+      "Environ un salarié sur dix part chaque année : ce n’est pas un tremplin vers l’emploi classique. Six mois après une sortie, 30 % ont un emploi salarié, contre 18 % six mois avant leur entrée."
+     ],
+     "sources": [
+      "tz-eval-2025"
+     ],
+     "classe": "evalue"
+    },
+    {
+     "titre": "Des entreprises fragiles",
+     "texte": [
+      "Elles dépendent des aides, et certaines personnes à leur direction risquent l’épuisement. Préparer une candidature demande des moyens, ce qui crée des inégalités entre territoires."
+     ],
+     "sources": [
+      "tz-eval-2025"
+     ],
+     "classe": "evalue"
+    },
+    {
+     "titre": "Le budget",
+     "texte": [
+      "Le projet de budget 2027 prévoit 63 millions d’euros, contre 99 jugés nécessaires par les partisans du dispositif."
+     ],
+     "sources": [
+      "lcp-tzcld-2026"
+     ],
+     "classe": "fait"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "ailleurs",
+   "titre": "🔄 Est-ce que ça pourrait marcher ailleurs ?",
+   "fond": "f-bleu",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Pas automatiquement. Il faut un portage politique local et le soutien du département. Les évaluateurs recommandent de viser d’abord les territoires les plus en difficulté et de réserver ces emplois aux personnes qui ne peuvent pas rejoindre un autre dispositif.",
+      "Le 19 novembre 2026, le Parlement a rendu le dispositif permanent (258 voix contre 3 à l’Assemblée)."
+     ],
+     "sources": [
+      "tz-eval-2025",
+      "lcp-tzcld-2026"
+     ],
+     "classe": "contraste"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "apprend",
+   "titre": "💬 Ce que ça nous apprend",
+   "fond": "f-rose",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Peut-on garantir un emploi ? Qui doit payer, et pour quel bénéfice : des économies, ou de la dignité et du lien ? Les deux ne se mesurent pas de la même façon."
+     ],
+     "sources": [
+      "tz-eval-2025"
+     ],
+     "classe": "question"
+    }
+   ],
+   "replie": false
+  }
+ ],
+ "liens": [
+  {
+   "nom": "Le rapport d’évaluation complet (PDF)",
+   "source": "tz-eval-2025"
+  },
+  {
+   "nom": "L’article de LCP sur la loi de novembre 2026",
+   "source": "lcp-tzcld-2026"
+  }
+ ]
+}

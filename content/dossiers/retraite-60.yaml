@@ -1,0 +1,723 @@
+{
+ "id": "retraite-60",
+ "titre": "La retraite à 60 ans : à quel prix, et pour qui ?",
+ "question": "La retraite à 60 ans : à quel prix, et pour qui ?",
+ "statut": "brouillon",
+ "relecteur": null,
+ "maj": "2026-12-28",
+ "public": true,
+ "accueil": {
+  "valeur": "1,8",
+  "quoi": "cotisant par retraité en 2025. Ils étaient 2,1 en 2002.",
+  "mecanisme": "Moins il y a de cotisants par retraité, plus chacun doit verser, ou moins la pension est élevée, sauf autre argent.",
+  "argument": "Tout le monde ne profite pas aussi longtemps de sa retraite : 13 ans d’écart d’espérance de vie entre les hommes les plus modestes et les plus aisés.",
+  "apero": "Qu’est-ce qui doit ouvrir le droit à partir : l’âge, les années travaillées ou la dureté du métier ?",
+  "sources": [
+   "cor-ra-2026",
+   "insee-ev-2085"
+  ]
+ },
+ "initiatives": [
+  "territoires-zero-chomeur"
+ ],
+ "pont": "Des évaluateurs proposent que les « entreprises à but d’emploi » servent notamment en fin de parcours professionnel. Une initiative ne remplace pas un choix sur les retraites.",
+ "parties": [
+  {
+   "type": "texte",
+   "id": "bref",
+   "titre": "⚡ Le débat en 30 secondes",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "En France, les cotisations d’aujourd’hui paient les pensions d’aujourd’hui. Partir plus tôt donne du temps libre et protège ceux qui s’usent. Cela coûte aussi de l’argent, alors que le nombre de cotisants par retraité baisse.",
+      "La question n’est pas seulement « 60 ans, oui ou non ? » mais : pour qui, à quelles conditions, et payé comment ?"
+     ],
+     "sources": [
+      "cor-ra-2026"
+     ]
+    }
+   ],
+   "replie": false,
+   "court": "⚡ En bref"
+  },
+  {
+   "type": "texte",
+   "id": "pourquoi",
+   "titre": "🔥 Pourquoi on en parle ?",
+   "fond": "f-jaune",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "La réforme de 2023, qui portait l’âge à 64 ans, est suspendue pour une partie des générations depuis le 1er septembre 2026. À l’approche de l’élection d’avril 2027, les candidats proposent des âges très différents."
+     ],
+     "sources": [
+      "ar-age",
+      "fi-retraites-candidats"
+     ],
+     "classe": "fait"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "bases",
+   "titre": "🎒 Les bases pour comprendre",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "Trois « âges » qu’on confond souvent",
+     "texte": [
+      "Âge légal : le plus tôt possible, hors exceptions. Il est de 62 ans et 9 mois pour les personnes nées en 1963 et 1964, puis monte jusqu’à 64 ans pour celles nées à partir de 1969.",
+      "Taux plein : la pension sans réduction. Il faut l’âge légal et assez de trimestres (170 à 172 selon la naissance), ou atteindre 67 ans.",
+      "Âge réel de départ : ce que font les gens. En moyenne 63,1 ans en 2025."
+     ],
+     "sources": [
+      "ar-age",
+      "cor-ra-2026-syn",
+      "fi-retraites-candidats"
+     ]
+    },
+    {
+     "titre": "Universel ou sous conditions ?",
+     "texte": [
+      "60 ans pour tous : chacun peut partir à 60 ans avec une pension pleine. 60 ans sous conditions : il faut en plus une durée de cotisation, un début de carrière précoce ou un métier pénible. La différence de coût peut être grande."
+     ],
+     "sources": [
+      "fi-retraites-candidats"
+     ]
+    },
+    {
+     "titre": "Les carrières longues et pénibles existent déjà",
+     "texte": [
+      "Qui a commencé jeune peut déjà partir plus tôt, sous conditions. Il existe aussi des départs anticipés pour handicap, incapacité, amiante, et un compte de prévention de la pénibilité."
+     ],
+     "sources": [
+      "ar-longue",
+      "ar-age"
+     ]
+    },
+    {
+     "titre": "La répartition",
+     "texte": [
+      "Les actifs ne mettent pas d’argent de côté pour eux : ils financent les retraités actuels. Sur 417 milliards d’euros de ressources en 2025, 277 viennent des cotisations sur les revenus du travail."
+     ],
+     "sources": [
+      "cor-ra-2026-syn"
+     ]
+    }
+   ],
+   "replie": true,
+   "court": "🎒 Les bases"
+  },
+  {
+   "type": "chiffres",
+   "id": "chiffres",
+   "titre": "📊 Les chiffres qui comptent",
+   "court": "📊 Chiffres",
+   "chiffres": [
+    {
+     "valeur": "14,1 %",
+     "quoi": "du PIB pour les retraites en 2025 (422 milliards d’euros)",
+     "pourquoi": "La part de la richesse produite qui va aux pensions. La France est 2e, après l’Italie, parmi les pays suivis par le COR.",
+     "meta": "Tous les régimes obligatoires · 2025",
+     "sources": [
+      "cor-ra-2026-syn"
+     ],
+     "classe": "statistique"
+    },
+    {
+     "valeur": "1,8",
+     "quoi": "cotisant par retraité en 2025",
+     "pourquoi": "2,1 en 2002 ; 1,3 en 2070 selon la projection.",
+     "meta": "Tous régimes. 2070 est une hypothèse, pas un fait.",
+     "sources": [
+      "cor-ra-2026"
+     ],
+     "classe": "statistique"
+    },
+    {
+     "valeur": "−5,1 Md€",
+     "quoi": "de solde en 2025, soit −0,2 point de PIB",
+     "pourquoi": "Le déficit existe. Il resterait proche de ce niveau en 2030, puis se creuserait.",
+     "meta": "Hors produits et charges financières.",
+     "sources": [
+      "cor-ra-2026-syn"
+     ],
+     "classe": "statistique"
+    },
+    {
+     "valeur": "61,7 %",
+     "quoi": "des 55-64 ans avaient un emploi en 2025",
+     "pourquoi": "41 % en 2010. Les réformes ont joué ; le temps passé au chômage a aussi augmenté.",
+     "meta": "L’emploi des 60-64 ans reste bas par rapport à d’autres pays.",
+     "sources": [
+      "cor-ra-2026"
+     ],
+     "classe": "statistique"
+    },
+    {
+     "valeur": "13 ans",
+     "quoi": "d’écart d’espérance de vie à la naissance entre les 5 % d’hommes les plus modestes et les 5 % les plus aisés",
+     "pourquoi": "9 ans chez les femmes. Le même âge de départ ne donne pas la même retraite à tous.",
+     "meta": "2020-2024. Ce n’est pas l’effet du seul travail.",
+     "sources": [
+      "insee-ev-2085"
+     ],
+     "classe": "statistique"
+    }
+   ]
+  },
+  {
+   "type": "texte",
+   "id": "chiffre",
+   "titre": "Le chiffre qui change la conversation",
+   "fond": "f-jaune",
+   "blocs": [
+    {
+     "titre": "2 473 € par mois",
+     "texte": [
+      "Le niveau de vie moyen des retraités en 2023, à peu près comme celui de l’ensemble de la population (2 468 €).",
+      "Attention : c’est une moyenne « par unité de consommation », qui tient compte de la taille du foyer. Elle ne dit rien des petites pensions. Selon la projection du COR, ce niveau relatif tomberait à 90,3 % de celui de la population en 2070."
+     ],
+     "sources": [
+      "cor-ra-2026-syn"
+     ],
+     "classe": "statistique"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "simulateur-retraite",
+   "id": "simu",
+   "titre": "🧮 Comment ça se finance ?",
+   "court": "🧮 Simulateur",
+   "sources": [
+    "cor-ra-2026"
+   ],
+   "annees": [
+    {
+     "annee": 2030,
+     "age": "64,2 ans",
+     "pension": "1 point",
+     "prelevement": "0,5 point"
+    },
+    {
+     "annee": 2045,
+     "age": "65,6 ans",
+     "pension": "3,3 points",
+     "prelevement": "2,1 points"
+    },
+    {
+     "annee": 2070,
+     "age": "67,6 ans",
+     "pension": "7,4 points",
+     "prelevement": "5,6 points"
+    }
+   ],
+   "repere": {
+    "cotisants": 1.8,
+    "pension": 55
+   }
+  },
+  {
+   "type": "image-cotisants",
+   "id": "image",
+   "titre": "Le débat en une image",
+   "avant": {
+    "annee": "2025",
+    "valeur": 1.8
+   },
+   "apres": {
+    "annee": "2070 (projection)",
+    "valeur": 1.3
+   },
+   "note": "2070 dépend d’hypothèses sur les naissances, l’immigration et l’emploi.",
+   "sources": [
+    "cor-ra-2026"
+   ]
+  },
+  {
+   "type": "frise",
+   "id": "histoire",
+   "titre": "🕰️ Comment on en est arrivé là",
+   "court": "🕰️ Histoire",
+   "etapes": [
+    {
+     "date": "1982",
+     "texte": "L’âge légal passe de 65 à 60 ans, avec 37,5 années pour la pension pleine.",
+     "sources": [
+      "ps-reformes"
+     ]
+    },
+    {
+     "date": "1993",
+     "texte": "Réforme Balladur (privé) : 40 années au lieu de 37,5, pensions indexées sur les prix.",
+     "sources": [
+      "ps-reformes"
+     ]
+    },
+    {
+     "date": "2003",
+     "texte": "Réforme Fillon : la durée s’aligne entre public et privé.",
+     "sources": [
+      "ps-reformes"
+     ]
+    },
+    {
+     "date": "2010",
+     "texte": "L’âge légal commence à monter de 60 vers 62 ans.",
+     "sources": [
+      "ps-reformes",
+      "ccomptes-emploi"
+     ]
+    },
+    {
+     "date": "2014",
+     "texte": "Réforme Touraine : la durée de cotisation continue de s’allonger.",
+     "sources": [
+      "ps-reformes"
+     ]
+    },
+    {
+     "date": "2023",
+     "texte": "Âge légal porté à 64 ans par étapes.",
+     "sources": [
+      "cor-ra-2026-syn"
+     ]
+    },
+    {
+     "date": "2026",
+     "texte": "La montée en charge est suspendue pour certaines générations ; elle reprend ensuite.",
+     "sources": [
+      "ar-age",
+      "cor-ra-2026-syn"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "arguments",
+   "id": "arguments",
+   "titre": "💬 Les arguments qui méritent d’être entendus",
+   "court": "💬 Arguments",
+   "camps": [
+    "Pour partir plus tôt",
+    "Contre, ou pour partir plus tard"
+   ],
+   "arguments": [
+    {
+     "camp": 0,
+     "titre": "Tout le monde ne vieillit pas pareil",
+     "nature": "Faits et valeurs",
+     "raison": "À âge égal, les plus modestes profitent moins longtemps de leur retraite.",
+     "preuve": "13 ans d’écart d’espérance de vie chez les hommes ; à 65 ans, 3 ans entre hommes cadres et ouvriers, 2 ans chez les femmes.",
+     "limite": "L’écart cadres-ouvriers à 65 ans a diminué chez les hommes depuis les années 1990, et un âge unique plus bas profite aussi aux plus aisés.",
+     "contre": "Cibler la pénibilité et les carrières longues coûterait moins et viserait mieux ; mais les critères sont difficiles à fixer.",
+     "sources": [
+      "insee-ev-2085",
+      "ccomptes-emploi"
+     ]
+    },
+    {
+     "camp": 0,
+     "titre": "Reculer l’âge ne veut pas dire travailler autant plus longtemps",
+     "nature": "Résultat d’étude",
+     "raison": "Une partie des gens attend la retraite sans emploi.",
+     "preuve": "Après la réforme de 2010, chez les ouvriers, 66 % du recul est devenu du temps en emploi, contre plus de 85 % chez les cadres.",
+     "limite": "La majorité du recul a bien été travaillée, y compris chez les ouvriers.",
+     "contre": "La Cour des comptes note une nette hausse de l’emploi des 55-60 ans après 2010.",
+     "sources": [
+      "ccomptes-emploi"
+     ]
+    },
+    {
+     "camp": 0,
+     "titre": "Du temps pour les proches et la société",
+     "nature": "Valeurs",
+     "raison": "Un retraité garde des petits-enfants, aide un parent, anime une association.",
+     "preuve": "C’est l’un des arguments de Jean-Luc Mélenchon : « Le temps libre des retraités, c’est du travail civique, du temps familial. »",
+     "limite": "Nous n’avons pas d’étude qui chiffre ce que la société y gagne.",
+     "contre": "Ce temps a un coût que d’autres paient, et il existe d’autres moyens d’en libérer (retraite progressive).",
+     "sources": [
+      "fi-retraites-candidats"
+     ]
+    },
+    {
+     "camp": 1,
+     "titre": "Qui paie ?",
+     "nature": "Faits et prévisions",
+     "raison": "Moins de cotisants par retraité et un système déjà en déficit.",
+     "preuve": "1,8 cotisant par retraité et −5,1 milliards en 2025. Selon la Cour des comptes (février 2025), ramener l’âge de 64 à 63 ans aurait coûté 5,8 milliards au système en 2035.",
+     "limite": "Les dépenses en part du PIB resteraient stables jusqu’en 2045 : le COR écarte l’idée d’une dépense hors de contrôle.",
+     "contre": "On peut aussi augmenter les ressources ou modérer les pensions : c’est un choix de répartition de l’effort.",
+     "sources": [
+      "cor-ra-2026",
+      "cor-ra-2026-syn",
+      "ccomptes-situation"
+     ]
+    },
+    {
+     "camp": 1,
+     "titre": "Travailler plus longtemps soutient l’économie",
+     "nature": "Prévisions de modèles",
+     "raison": "Plus de personnes en emploi, donc plus de recettes.",
+     "preuve": "Reculer l’âge d’un an créerait 200 000 à 240 000 emplois à 20 ans, selon des simulations reprises par le COR.",
+     "limite": "Ce sont des modèles, avec une large fourchette sur le PIB (+0,1 à +0,8 %). On ne peut pas simplement les inverser pour un recul de l’âge.",
+     "contre": "Le gain se paie en temps libre, un arbitrage que le COR juge difficile à trancher.",
+     "sources": [
+      "cor-ra-2026"
+     ]
+    },
+    {
+     "camp": 1,
+     "titre": "L’argent ne peut pas servir deux fois",
+     "nature": "Valeurs",
+     "raison": "Une somme pour les pensions n’ira pas à l’école ou à l’hôpital.",
+     "preuve": "Les retraites représentent 24,3 % de la dépense publique.",
+     "limite": "Ce n’est pas automatique : tout dépend de la façon dont la mesure est financée.",
+     "contre": "Les partisans d’un départ plus tôt proposent de nouvelles recettes plutôt que des coupes.",
+     "sources": [
+      "cor-ra-2026-syn"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "texte",
+   "id": "penses",
+   "titre": "L’argument auquel tu n’avais pas pensé",
+   "fond": "f-rose",
+   "blocs": [
+    {
+     "titre": "La pension peut décrocher sans que personne ne vote une baisse",
+     "texte": [
+      "Les pensions sont revalorisées comme les prix, pas comme les salaires. Si les salaires montent, les retraités prennent du retard sur les actifs. C’est l’une des raisons pour lesquelles la dépense reste contenue dans les projections.",
+      "Objection la plus forte : en euros constants, la pension moyenne continue d’augmenter. La baisse est relative, pas absolue."
+     ],
+     "sources": [
+      "cor-ra-2026-syn"
+     ]
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "paradoxe",
+   "titre": "Les deux choses peuvent être vraies",
+   "fond": "f-jaune",
+   "blocs": [
+    {
+     "titre": "« Les retraites ne dérapent pas » et « le déficit va se creuser »",
+     "texte": [
+      "Les dépenses restent autour de 14,1 à 14,2 % du PIB jusqu’en 2045. Mais les ressources baissent, de 13,9 % en 2025 à 12,9 % en 2070. L’écart vient des deux côtés."
+     ],
+     "sources": [
+      "cor-ra-2026-syn"
+     ],
+     "classe": "statistique"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "cache",
+   "titre": "🧊 La face cachée",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "Les femmes et les aidants",
+     "texte": [
+      "Après 55 ans, les femmes sont plus souvent « ni en emploi ni en retraite » que les hommes, souvent pour des raisons familiales."
+     ],
+     "sources": [
+      "ccomptes-emploi"
+     ],
+     "classe": "statistique"
+    },
+    {
+     "titre": "La hausse des cotisations a aussi un prix",
+     "texte": [
+      "6 milliards d’euros de cotisations employeurs en plus coûteraient 15 000 à 80 000 emplois à long terme, selon les modèles repris par le COR."
+     ],
+     "sources": [
+      "cor-ra-2026"
+     ],
+     "classe": "mecanisme"
+    },
+    {
+     "titre": "Chômage, maladie, santé",
+     "texte": [
+      "Un départ plus tôt pourrait réduire des arrêts maladie et des allocations. Il pourrait aussi réduire des recettes. Nous n’avons pas de chiffrage officiel du solde pour un retour à 60 ans."
+     ],
+     "sources": [
+      "ccomptes-situation"
+     ],
+     "classe": "hypothese"
+    },
+    {
+     "titre": "La productivité pèse lourd",
+     "texte": [
+      "En 2070, la dépense irait de 14,5 % à 16,1 % du PIB selon que la productivité progresse de 1,0 % ou de 0,4 % par an."
+     ],
+     "sources": [
+      "cor-ra-2026"
+     ],
+     "classe": "hypothese"
+    }
+   ],
+   "replie": true,
+   "court": "🧊 Face cachée"
+  },
+  {
+   "type": "texte",
+   "id": "trompe",
+   "titre": "Les chiffres qui trompent",
+   "fond": "f-lin",
+   "blocs": [
+    {
+     "titre": "« 9 milliards » ou « 23 à 38 milliards » ?",
+     "texte": [
+      "Pour la mesure qu’il propose, le RN annonce 9 milliards d’euros par an ; l’Institut Montaigne l’avait chiffrée entre 23 et 38. Avant de comparer, demande : quelle mesure exacte, quelle année, coût pour les seules retraites ou pour toutes les finances publiques ?"
+     ],
+     "sources": [
+      "fi-retraites-candidats"
+     ],
+     "classe": "contraste"
+    },
+    {
+     "titre": "Points et pourcentages",
+     "texte": [
+      "Passer de 32,3 % à 37,9 % de prélèvement, c’est +5,6 points, mais environ +17 % de prélèvements."
+     ],
+     "sources": [
+      "cor-ra-2026"
+     ]
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "rien",
+   "titre": "Ce que ça coûte de ne rien faire",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "À règles inchangées, le déficit passerait de 0,2 point de PIB en 2030 à 0,9 en 2045, puis 2,4 en 2070. Et la pension relative des nouveaux retraités baisserait. Ne rien changer est aussi un choix."
+     ],
+     "sources": [
+      "cor-ra-2026-syn"
+     ],
+     "classe": "mecanisme"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "personnes",
+   "id": "qui",
+   "titre": "👥 Et concrètement, pour qui ?",
+   "court": "👥 Pour qui ?",
+   "personnes": [
+    {
+     "qui": "Karim, maçon, a commencé à 17 ans",
+     "situation": "Il peut déjà partir avant l’âge légal grâce à la « carrière longue », autour de 60 ou 61 ans selon sa naissance, s’il a tous ses trimestres.",
+     "change": "Un « 60 ans pour tous » changerait moins pour lui que pour d’autres.",
+     "sources": [
+      "ar-longue",
+      "ar-age"
+     ]
+    },
+    {
+     "qui": "Sophie, cadre, a commencé à 24 ans",
+     "situation": "Avec 40 années à réunir, elle aurait la pension pleine à 64 ans, même avec un âge légal à 60.",
+     "change": "L’âge affiché ne dit pas quand elle partirait vraiment.",
+     "sources": [
+      "fi-retraites-candidats"
+     ]
+    },
+    {
+     "qui": "Nadia, aide-soignante, 61 ans, en arrêt",
+     "situation": "Si elle ne tient pas jusqu’à l’âge légal, elle peut passer par la maladie ou le chômage.",
+     "change": "Un départ plus tôt l’aiderait ; des dispositifs ciblés aussi.",
+     "sources": [
+      "ccomptes-situation"
+     ]
+    },
+    {
+     "qui": "Lina, 22 ans, étudiante",
+     "situation": "Elle paiera des cotisations et touchera sa pension dans plus de 40 ans.",
+     "change": "Elle est concernée par le financement et par des règles qui auront changé d’ici là.",
+     "sources": [
+      "cor-ra-2026-syn"
+     ]
+    },
+    {
+     "qui": "Michel, 72 ans, retraité",
+     "situation": "Un nouvel âge ne change pas son départ.",
+     "change": "Le financement choisi peut toucher sa pension ou ses impôts.",
+     "sources": [
+      "cor-ra-2026"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "texte",
+   "id": "ailleurs",
+   "titre": "🌍 Est-ce que ça a déjà été essayé ailleurs ?",
+   "fond": "f-bleu",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "La France dépense une plus grande part de son PIB pour les retraites que presque tous les pays suivis par le COR. C’est aussi l’un de ceux où le niveau de vie des plus de 65 ans, comparé à l’ensemble de la population, est le plus élevé. Les âges de départ étrangers et les pays revenus en arrière restent à documenter."
+     ],
+     "sources": [
+      "cor-ra-2026-syn"
+     ],
+     "classe": "statistique"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "autrement",
+   "titre": "🧩 Et si on faisait autrement ?",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "Un âge flexible",
+     "texte": [
+      "Partir plus tôt avec moins, plus tard avec plus. Laisse le choix, mais protège mal les petites pensions."
+     ],
+     "sources": [
+      "cor-ra-2026"
+     ],
+     "classe": "mecanisme"
+    },
+    {
+     "titre": "La durée plutôt que l’âge",
+     "texte": [
+      "Favorise ceux qui ont commencé tôt ; pénalise les carrières hachées."
+     ],
+     "sources": [
+      "fi-retraites-candidats"
+     ],
+     "classe": "mecanisme"
+    },
+    {
+     "titre": "La pénibilité",
+     "texte": [
+      "Cibler l’usure réelle ; difficile à mesurer et à contrôler."
+     ],
+     "sources": [
+      "ar-age"
+     ],
+     "classe": "mecanisme"
+    },
+    {
+     "titre": "La retraite progressive",
+     "texte": [
+      "Réduire son temps de travail et toucher une partie de sa pension. Ce dispositif existe déjà."
+     ],
+     "sources": [
+      "ar-age"
+     ],
+     "classe": "fait"
+    },
+    {
+     "titre": "Cotisations, pensions, autres ressources",
+     "texte": [
+      "Chaque levier fait porter l’effort sur un groupe différent : salariés, entreprises, retraités ou contribuables."
+     ],
+     "sources": [
+      "cor-ra-2026"
+     ],
+     "classe": "mecanisme"
+    }
+   ],
+   "replie": true
+  },
+  {
+   "type": "partis",
+   "id": "partis",
+   "titre": "🏛️ Qui défend quoi ?",
+   "court": "🏛️ Partis",
+   "sujet": "retraites"
+  },
+  {
+   "type": "texte",
+   "id": "incertain",
+   "titre": "❔ Ce qu’on ne sait pas encore",
+   "fond": "f-lin",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Nous n’avons trouvé aucun chiffrage officiel et récent d’un retour à 60 ans.",
+      "La natalité et la productivité à long terme sont des hypothèses.",
+      "On sait mal comment les gens changeraient leur date de départ.",
+      "L’espérance de vie en bonne santé par métier reste à ajouter."
+     ],
+     "sources": [
+      "cor-ra-2026",
+      "cor-ra-2026-syn"
+     ],
+     "classe": "question"
+    }
+   ],
+   "replie": false,
+   "court": "❔ Incertitudes"
+  },
+  {
+   "type": "texte",
+   "id": "retenir",
+   "titre": "💡 Ce que tu peux retenir",
+   "fond": "f-jaune",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "« 60 ans » peut désigner des règles très différentes : regarde les conditions.",
+      "Le financement est un choix entre âge, pensions, prélèvements et autres ressources.",
+      "Les faits éclairent le coût et les écarts ; ils ne disent pas quelle répartition est juste."
+     ],
+     "sources": [
+      "cor-ra-2026"
+     ]
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "apero",
+   "titre": "☕ La question de l’apéro",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "Deux personnes ont cotisé 42 ans : l’une a commencé à 18 ans, l’autre à 24. Faut-il leur appliquer le même âge ou la même durée ?",
+     "texte": [
+      "Et toi, qui devrait faire le premier effort : les actifs, les retraités ou les entreprises ?"
+     ],
+     "sources": [
+      "cor-ra-2026"
+     ],
+     "classe": "question"
+    }
+   ],
+   "replie": false
+  }
+ ]
+}

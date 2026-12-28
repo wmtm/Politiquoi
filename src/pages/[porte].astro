@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Dessin from '../components/Dessin.astro';
 
 import { l } from '../lib/liens.ts';
+import { dossiers } from '../lib/contenu.ts';
 export function getStaticPaths() { return ['comprendre', 'debats', 'joue'].map((porte) => ({ params: { porte } })); }
 const id = Astro.params.porte as 'comprendre' | 'debats' | 'joue';
 const porte = { comprendre: { nom: 'Comprendre', teinte: 'f-jaune', dessin: 'zero' }, debats: { nom: 'Les débats', teinte: 'f-lavande', dessin: 'debat' }, joue: { nom: 'Les jeux', teinte: 'f-rose', dessin: 'de' } }[id];
@@ -17,12 +18,13 @@ const pages: Record<typeof id, Page> = {
     ['dico/', 'Le dico', 'Les mots qui font hocher la tête sans comprendre'],
   ], bientot: "les élections, la fabrique d'une loi, les valeurs derrière les choix, les grandes décisions qui ont changé la France" },
   debats: { titre: "Pas besoin d'être d'accord pour comprendre.", intro: 'Choisis une question. On te montre les arguments, les preuves et ce qui se cache dessous.', liens: [
+    ...dossiers.map((d): [string, string, string] => [`debats/${d.id}/`, d.question, 'Le dossier complet, avec chiffres, arguments et sources']),
     ['questionne/smic/', 'Faut-il augmenter fortement le SMIC ?', 'Le débat complet, en huit parties à ouvrir. 6 min'],
     ['les-idees/climat-energie/', 'Climat et énergie', 'Le grand dossier : chiffres, désaccords, partis. À ouvrir par morceaux'],
     ['questionne/smic/#face-cachee', 'La face cachée du SMIC', 'Un iceberg et quatre chemins possibles. 3 min'],
     ['questionne/profils/', "Et pour quelqu'un d'autre ?", 'La même mesure, neuf vies différentes. 2 min'],
     ['questionne/apero/', "La question de l'apéro", "Une carte à partager autour d'un verre. 1 min"],
-  ], bientot: 'les retraites, la dette, les impôts, l’immigration, les services publics' },
+  ], bientot: 'la dette, les impôts, l’immigration, les services publics' },
   joue: { titre: 'Apprendre, sans interro.', intro: 'Aucune note, aucun classement. Se tromper fait partie du jeu.', liens: [
     ['joue/vrai-faux/', 'Vrai, faux ou ça dépend ?', 'Quatre phrases, quatre explications. 2 min'],
     ['on-joue/fait-ou-opinion/', 'Fait ou opinion ?', 'Neuf phrases à trier. 3 min'],

@@ -1,0 +1,92 @@
+---
+// Les briques d'un dossier ou d'une fiche d'initiative. Chaque affirmation garde sa source à côté.
+import Src from './Src.astro';
+import { CLASSES, type PartieT } from '../lib/schema.ts';
+import { annonces, partis } from '../lib/contenu.ts';
+import { l, dateFr } from '../lib/liens.ts';
+interface Props { parties: PartieT[] }
+const { parties } = Astro.props;
+const fr = (n: number) => String(n).replace('.', ',');
+const alpha = [...partis].sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+const familles = (p: Extract<PartieT, { type: 'carte-medias' }>) => [...new Set(p.groupes.map((g) => g.famille))];
+---
+{parties.map((p) => (
+  <section class={`partie ${p.fond}`} id={p.id}><div class={['chiffres', 'resultats', 'carte-medias', 'personnes'].includes(p.type) ? 'large' : 'lire'}>
+    <h2>{p.titre}</h2>
+    {p.type === 'texte' && p.blocs.map((b) => {
+      const corps = <Fragment>{b.texte.map((t) => <p>{t}</p>)}<p class="pied">{b.classe && <span class="classe">{CLASSES[b.classe]}</span>} <Src ids={b.sources} claim={b.titre || b.texte[0]} /></p></Fragment>;
+      return p.replie && b.titre ? <details><summary>{b.titre}</summary>{corps}</details> : <div class="bloc">{b.titre && <h3>{b.titre}</h3>}{corps}</div>;
+    })}
+    {p.type === 'chiffres' && <ul class="grille">{p.chiffres.map((c) => <li class="carte"><span class="nombre">{c.valeur}</span><p><b>{c.quoi}</b></p><p>{c.pourquoi}</p><p class="petit doux">{c.meta}</p><p class="pied"><span class="classe">{CLASSES[c.classe]}</span> <Src ids={c.sources} claim={`${c.valeur} ${c.quoi}`} /></p></li>)}</ul>}
+    {p.type === 'resultats' && <ul class="grille">{p.resultats.map((c) => <li class="carte"><span class="classe">{CLASSES[c.classe]}</span><span class="nombre">{c.valeur}</span><p>{c.quoi}</p><p class="pied"><Src ids={c.sources} claim={`${c.valeur} ${c.quoi}`} /></p></li>)}</ul>}
+    {p.type === 'frise' && <ol class="fil">{p.etapes.map((e) => <li><b>{e.date}</b><p>{e.texte} <Src ids={e.sources} claim={e.texte} /></p></li>)}</ol>}
+    {p.type === 'etapes' && <ol class="fil">{p.etapes.map((e) => <li><b>{e.titre}</b><p>{e.texte} <Src ids={e.sources} claim={e.texte} /></p></li>)}</ol>}
+    {p.type === 'arguments' && p.camps.map((camp, i) => <Fragment><h3>{camp}</h3>{p.arguments.filter((a) => a.camp === i).map((a) => (
+      <details><summary>{a.titre}</summary><p><span class="classe">{a.nature}</span></p><p><b>Le raisonnement.</b> {a.raison}</p><p><b>Ce qui l’appuie.</b> {a.preuve}</p><p><b>La limite.</b> {a.limite}</p><p><b>En face.</b> {a.contre}</p><p class="pied"><Src ids={a.sources} claim={a.titre} /></p></details>))}</Fragment>)}
+    {p.type === 'personnes' && <Fragment><p><span class="classe">Personnages fictifs</span></p><ul class="grille">{p.personnes.map((x) => <li class="carte"><h3>{x.qui}</h3><p>{x.situation}</p><p><b>Ce que ça change.</b> {x.change}</p><p class="pied"><Src ids={x.sources} claim={x.situation} /></p></li>)}</ul></Fragment>}
+    {p.type === 'partis' && <Fragment><p class="petit doux">Positions annoncées, par ordre alphabétique. Aucune n’est notée ni recommandée.</p><ul class="lignes">{alpha.map((parti) => { const x = annonces.positions.find((y) => y.parti === parti.id && y.sujet === p.sujet)!; return (
+      <li><h3><a href={l(`partis/${parti.id}/`)}>{parti.nom}</a></h3>{x.etat === 'aucune' ? <p><em>Position non documentée à ce jour.</em></p> : <p>{x.resume} <span class="petit doux">({/^\d{4}-\d{2}-\d{2}$/.test(x.date) ? dateFr(x.date) : x.date})</span> <Src ids={x.sources} claim={`${parti.nom} : ${x.resume}`} /></p>}</li>); })}</ul></Fragment>}
+    {p.type === 'simulateur-retraite' && <div class="simu" data-simu>
+      <div class="carte"><h3>1. L’équilibre, selon le COR</h3><p>Pour équilibrer le système, il faudrait actionner <b>un seul</b> de ces trois leviers. <span class="classe">Projection officielle</span> <Src ids={p.sources} claim="Les leviers d’équilibre projetés par le COR" /></p>
+        <div class="puces" role="group" aria-label="Année">{p.annees.map((a, i) => <button type="button" class="puce" data-annee={JSON.stringify([a.age, a.pension, a.prelevement])} aria-pressed={i === p.annees.length - 1 ? 'true' : 'false'}>en {a.annee}</button>)}</div>
+        <div aria-live="polite">{(() => { const a = p.annees.at(-1)!; return <Fragment><p><b>Ou bien</b> un âge moyen de départ de <b data-age>{a.age}</b></p><p><b>Ou bien</b> des pensions relatives plus basses de <b data-pension>{a.pension}</b></p><p><b>Ou bien</b> des prélèvements plus hauts de <b data-prel>{a.prelevement}</b></p></Fragment>; })()}</div>
+        <p class="petit doux">Le COR précise que ce sont des calculs mécaniques, pas des propositions. Ils ignorent les effets sur l’économie.</p></div>
+      <div class="carte"><h3>2. La mécanique, à la main</h3><p><span class="classe">Illustration, pas un chiffrage</span></p>
+        <label>Cotisants par retraité : <output data-vn>{fr(p.repere.cotisants)}</output><input data-n type="range" min="1.2" max="2.4" step="0.1" value={p.repere.cotisants} /></label>
+        <label>Pension moyenne, en % du revenu d’activité moyen : <output data-vp>{p.repere.pension} %</output><input data-p type="range" min="40" max="65" step="1" value={p.repere.pension} /></label>
+        <p aria-live="polite">Chaque cotisant devrait verser environ <b data-taux>{Math.round(p.repere.pension / p.repere.cotisants)} %</b> de son revenu.</p>
+        <p class="petit doux">Calcul : pension ÷ nombre de cotisants. Il laisse de côté les impôts affectés, les frais et l’évolution des salaires.</p></div>
+    </div>}
+    {p.type === 'image-cotisants' && <figure class="carte image-cotisants">
+      <p class="grand-titre">Qui finance une pension ?</p>
+      <ul>{[p.avant, p.apres].map((x) => <li><span>{x.annee}</span><b>{fr(x.valeur)}</b><span>cotisant{x.valeur >= 2 ? 's' : ''} pour</span><b>1</b><span>retraité</span><i aria-hidden="true" style={`--n:${x.valeur / 2.4}`}></i></li>)}</ul>
+      <figcaption class="petit">{p.note} <Src ids={p.sources} claim="Cotisants par retraité" /></figcaption></figure>}
+    {p.type === 'carte-medias' && <Fragment><p>{p.intro}</p>
+      <div class="puces filtres" role="group" aria-label="Filtrer par type" hidden><button type="button" class="puce" data-famille="" aria-pressed="true">Tous</button>{familles(p).map((f) => <button type="button" class="puce" data-famille={f} aria-pressed="false">{f}</button>)}</div>
+      <ul class="grille">{p.groupes.map((g) => <li class="carte" data-groupe={g.famille}><span class="classe">{g.famille}</span><h3>{g.nom}</h3><ul class="titres">{g.medias.map((m) => <li><b>{m.nom}</b> <span class="doux">{m.genre}</span></li>)}</ul><p>{g.lien}</p><p class="petit doux">Information au : {g.au}</p><p class="pied"><Src ids={g.sources} claim={`${g.nom} : ${g.lien}`} /></p></li>)}</ul></Fragment>}
+  </div></section>
+))}
+<style>
+  .partie { padding: clamp(28px, 5vw, 64px) var(--cote); scroll-margin-top: 80px; }
+  .large { max-width: 1180px; } h2 { margin-bottom: 18px; } h3 { margin: 18px 0 8px; font-size: 21px; }
+  ul, ol { list-style: none; padding: 0; } li + li { margin: 0; }
+  .grille { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); margin-top: 14px; }
+  .carte { background: var(--papier); color: var(--encre); display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+  .carte p { margin: 0; } .carte h3 { margin: 0; }
+  .nombre { font: 800 clamp(38px, 5vw, 56px)/1 var(--titre); letter-spacing: -0.03em; }
+  .classe { display: inline-block; font: 700 13px/1.4 var(--titre); border: 1.5px solid currentColor; border-radius: 99px; padding: 1px 10px; }
+  .pied { margin-top: 6px; }
+  details { border-bottom: var(--bord); } summary { min-height: 44px; padding: 10px 0; font: 700 19px/1.3 var(--titre); } details > :last-child { padding-bottom: 12px; }
+  .fil li { border-left: 4px solid var(--violet); padding: 0 0 16px 18px; } .fil b { font: 800 21px var(--titre); } .fil p { margin: 4px 0 0; }
+  .lignes li { border-bottom: var(--bord); padding: 4px 0 12px; } .lignes h3 { margin: 8px 0 2px; } .lignes p { margin: 0; }
+  .simu { display: grid; gap: 14px; } label { display: block; margin: 10px 0; } input[type='range'] { display: block; width: 100%; min-height: 44px; accent-color: var(--violet); }
+  .image-cotisants { margin: 0; display: block; } .image-cotisants .grand-titre { font: 800 24px var(--titre); }
+  .image-cotisants li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin: 14px 0; } .image-cotisants li > span:first-child { flex-basis: 100%; font-weight: 700; } .image-cotisants b { font: 800 34px var(--titre); }
+  .image-cotisants i { display: block; flex-basis: 100%; height: 14px; border-radius: 99px; background: linear-gradient(90deg, var(--violet) calc(var(--n) * 100%), var(--lin) 0); }
+  .titres li { padding: 2px 0; }
+</style>
+<script>
+  const q = <T extends Element>(r: Element, s: string) => r.querySelector<T & HTMLElement>(s)!;
+  for (const s of document.querySelectorAll('[data-simu]')) {
+    s.addEventListener('click', (ev) => {
+      const b = (ev.target as Element).closest<HTMLElement>('[data-annee]'); if (!b) return;
+      for (const x of s.querySelectorAll('[data-annee]')) x.setAttribute('aria-pressed', String(x === b));
+      const [a, p, r] = JSON.parse(b.dataset.annee!);
+      q(s, '[data-age]').textContent = a; q(s, '[data-pension]').textContent = p; q(s, '[data-prel]').textContent = r;
+    });
+    const n = q<HTMLInputElement>(s, '[data-n]'), p = q<HTMLInputElement>(s, '[data-p]');
+    s.addEventListener('input', () => {
+      q(s, '[data-vn]').textContent = Number(n.value).toFixed(1).replace('.', ',');
+      q(s, '[data-vp]').textContent = `${p.value} %`;
+      q(s, '[data-taux]').textContent = `${Math.round(Number(p.value) / Number(n.value))} %`;
+    });
+  }
+  for (const f of document.querySelectorAll<HTMLElement>('.filtres')) {
+    f.hidden = false;
+    f.addEventListener('click', (ev) => {
+      const b = (ev.target as Element).closest<HTMLElement>('[data-famille]'); if (!b) return;
+      for (const x of f.querySelectorAll('[data-famille]')) x.setAttribute('aria-pressed', String(x === b));
+      for (const g of f.parentElement!.querySelectorAll<HTMLElement>('[data-groupe]')) g.hidden = !!b.dataset.famille && g.dataset.groupe !== b.dataset.famille;
+    });
+  }
+</script>

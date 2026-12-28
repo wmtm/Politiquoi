@@ -1,0 +1,248 @@
+{
+ "id": "1001mots",
+ "titre": "1001mots",
+ "accroche": "Et si l’école de la lecture commençait avec les bébés et leurs parents ?",
+ "domaine": "Éducation et égalité des chances",
+ "portee": "10 territoires partenaires (rapport 2023-2024)",
+ "dessin": "gens",
+ "statut": "brouillon",
+ "relecteur": null,
+ "maj": "2026-12-28",
+ "public": true,
+ "debats": [],
+ "accueil": {
+  "histoire": "Des parents reçoivent des livres, des messages et des appels d’orthophonistes ou de psychologues pendant la petite enfance de leur enfant.",
+  "valeur": "158 familles",
+  "quoi": "dans un essai avec tirage au sort en 2021 : les parents accompagnés disaient davantage lire et moins montrer d’écrans.",
+  "sources": [
+   "1001mots-loiret"
+  ]
+ },
+ "parties": [
+  {
+   "type": "texte",
+   "id": "idee",
+   "titre": "🌱 L’idée en 30 secondes",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "L’association accompagne des parents de la naissance aux 3 ans de l’enfant pour développer son langage : livres envoyés à la maison, SMS, vidéos et appels avec des spécialistes de la petite enfance."
+     ],
+     "sources": [
+      "1001mots-rapport"
+     ],
+     "classe": "declare"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "probleme",
+   "titre": "🎯 Le problème auquel elle répond",
+   "fond": "f-lin",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Les écarts entre enfants commencent avant l’école. L’association cite 200 000 enfants par an qui ne maîtrisent pas la lecture à la fin de l’école primaire ; ce chiffre reste à vérifier auprès du ministère."
+     ],
+     "sources": [
+      "1001mots-rapport"
+     ],
+     "classe": "declare"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "gens",
+   "titre": "👥 Les gens derrière l’idée",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Selon le rapport 2023-2024, l’équipe salariée compte 35 personnes à Paris, et 65 orthophonistes et psychologues indépendantes appellent les parents. Chaque parent garde la même interlocutrice."
+     ],
+     "sources": [
+      "1001mots-rapport"
+     ],
+     "classe": "declare"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "etapes",
+   "id": "marche",
+   "titre": "🛠️ Comment ça marche ?",
+   "fond": "f-jaune",
+   "etapes": [
+    {
+     "titre": "1. Une inscription",
+     "texte": "Souvent proposée par la protection maternelle et infantile (PMI) ou la Caf.",
+     "sources": [
+      "1001mots-rapport"
+     ]
+    },
+    {
+     "titre": "2. Des livres à la maison",
+     "texte": "Un parcours type comprend plusieurs livres envoyés à la famille.",
+     "sources": [
+      "1001mots-rapport"
+     ]
+    },
+    {
+     "titre": "3. Des appels et des messages",
+     "texte": "Une spécialiste appelle et propose une mission concrète à faire avec l’enfant.",
+     "sources": [
+      "1001mots-rapport"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "resultats",
+   "id": "resultats",
+   "titre": "📊 Les résultats",
+   "resultats": [
+    {
+     "classe": "declare",
+     "valeur": "10 000",
+     "quoi": "enfants accompagnés en 2023, selon l’association. Une activité, pas un impact.",
+     "sources": [
+      "1001mots-rapport"
+     ]
+    },
+    {
+     "classe": "etude",
+     "valeur": "158",
+     "quoi": "familles dans l’essai du Loiret (février à juin 2021) : 100 accompagnées, 58 témoins, tirées au sort.",
+     "sources": [
+      "1001mots-loiret"
+     ]
+    },
+    {
+     "classe": "etude",
+     "valeur": "+0,7",
+     "quoi": "écart-type sur l’ensemble des pratiques parentales chez les parents d’enfants de 0 à 12 mois.",
+     "sources": [
+      "1001mots-loiret"
+     ]
+    },
+    {
+     "classe": "declare",
+     "valeur": "9 % / 21 %",
+     "quoi": "de risque de retard de langage, accompagnés contre non accompagnés, dans une étude plus large présentée par l’association. Méthode à vérifier.",
+     "sources": [
+      "1001mots-impact"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "texte",
+   "id": "finance",
+   "titre": "💰 Mais qui finance ?",
+   "fond": "f-lin",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Des fonds publics, des fondations, des entreprises mécènes et des dons de particuliers. Les comptes certifiés sont annoncés sur le site de l’association."
+     ],
+     "sources": [
+      "1001mots-rapport"
+     ],
+     "classe": "declare"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "limites",
+   "titre": "🧊 Les limites et les difficultés",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "Ce que l’essai mesure",
+     "texte": [
+      "Des pratiques déclarées par les parents, sur quelques mois et un seul département. Il ne mesure pas la réussite scolaire des années plus tard."
+     ],
+     "sources": [
+      "1001mots-loiret"
+     ],
+     "classe": "question"
+    },
+    {
+     "titre": "Qui publie",
+     "texte": [
+      "La synthèse est diffusée par l’association elle-même, même si l’étude a été menée avec un chercheur extérieur."
+     ],
+     "sources": [
+      "1001mots-loiret"
+     ],
+     "classe": "fait"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "ailleurs",
+   "titre": "🔄 Est-ce que ça pourrait marcher ailleurs ?",
+   "fond": "f-bleu",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "L’association vise un déploiement bien plus large et s’appuie sur des partenaires publics locaux. Le coût par enfant et la qualité à grande échelle restent à suivre."
+     ],
+     "sources": [
+      "1001mots-rapport"
+     ],
+     "classe": "question"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "apprend",
+   "titre": "💬 Ce que ça nous apprend",
+   "fond": "f-rose",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Comment réduire les inégalités avant l’école, et jusqu’où une politique publique peut-elle entrer dans la vie des familles sans les juger ?"
+     ],
+     "sources": [
+      "1001mots-rapport"
+     ],
+     "classe": "question"
+    }
+   ],
+   "replie": false
+  }
+ ],
+ "liens": [
+  {
+   "nom": "La page d’impact de l’association",
+   "source": "1001mots-impact"
+  },
+  {
+   "nom": "La synthèse de l’étude du Loiret",
+   "source": "1001mots-loiret"
+  },
+  {
+   "nom": "Le rapport annuel 2023-2024",
+   "source": "1001mots-rapport"
+  }
+ ]
+}

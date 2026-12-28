@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Parties from '../../components/Parties.astro';
+import { dossiers, initiatives } from '../../lib/contenu.ts';
+import { l, dateFr } from '../../lib/liens.ts';
+export function getStaticPaths() { return dossiers.map((d) => ({ params: { id: d.id }, props: { d } })); }
+const { d } = Astro.props;
+const ponts = initiatives.filter((i) => d.initiatives.includes(i.id));
+---
+<Base titre={d.titre} description={d.accueil.quoi} univers="debats">
+  <header class="f-encre tete-d"><div class="lire">
+    <p>Dossier · question de fond · Mis à jour le {dateFr(d.maj)} · Brouillon non relu</p>
+    <h1>{d.titre}</h1>
+    <nav aria-label="Dans ce dossier">{d.parties.filter((p) => p.court).map((p) => <a href={`#${p.id}`}>{p.court}</a>)}</nav>
+  </div></header>
+  <Parties parties={d.parties} />
+  <section class="suite-d"><div class="lire">
+    <h2>Pendant qu’on en débat, certains expérimentent des solutions.</h2>
+    <p>{d.pont}</p>
+    <ul>{ponts.map((i) => <li><a href={l(`agit/${i.id}/`)}><b>{i.titre}</b><span>{i.accroche}</span></a></li>)}</ul>
+    <p><a href={l('agit/')}>Toute La France qui agit</a> · <a href={l('debats/')}>Tous les débats</a></p>
+  </div></section>
+</Base>
+<style>
+  .tete-d { padding: clamp(32px, 6vw, 80px) var(--cote); } .tete-d h1 { margin: 12px 0 22px; font-size: clamp(34px, 5.5vw, 62px); }
+  .tete-d nav { display: flex; flex-wrap: wrap; gap: 8px; } .tete-d nav a { background: var(--creme); color: var(--encre); border-radius: 99px; padding: 10px 15px; min-height: 44px; font: 600 15px var(--titre); text-decoration: none; }
+  .suite-d { background: #dfe8d6; padding: clamp(32px, 5vw, 64px) var(--cote); } .suite-d ul { list-style: none; padding: 0; margin: 16px 0; }
+  .suite-d li a { display: block; background: var(--papier); border-radius: 18px; padding: 16px 20px; text-decoration: none; } .suite-d li b { display: block; font: 800 21px var(--titre); }
+</style>

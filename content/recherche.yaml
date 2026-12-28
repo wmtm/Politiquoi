@@ -20,3 +20,8 @@
 - { titre: "Les dates qui comptent", vers: calendrier/, mots: "date election presidentielle 2027 quand calendrier agenda voter inscription" }
 - { titre: "Vrai, faux ou ça dépend ?", vers: joue/vrai-faux/, mots: "jeu quiz jouer verifier intox" }
 - { titre: "La question de l'apéro", vers: questionne/apero/, mots: "carte partager discuter amis apero" }
+- { titre: "La retraite à 60 ans : à quel prix ?", vers: debats/retraite-60/, mots: "retraite retraites pension 60 62 64 ans age cotisation trimestres penibilite carriere longue" }
+- { titre: La France qui agit, vers: agit/, mots: "initiative association benevole solution citoyen agir solidarite" }
+- { titre: Territoires zéro chômeur de longue durée, vers: agit/territoires-zero-chomeur/, mots: "chomage chomeur emploi travail entreprise but emploi tzcld" }
+- { titre: "1001mots : le langage des bébés", vers: agit/1001mots/, mots: "enfant bebe lecture langage ecole parents inegalites petite enfance" }
+- { titre: "Repair Café : réparer au lieu de jeter", vers: agit/repair-cafe/, mots: "reparer reparation dechet recyclage objet panne ecologie" }

@@ -38,6 +38,7 @@ const donnees = {
       <nav aria-label="Navigation principale">
         {PORTES.map((p) => <a href={l(`${p.id}/`)} aria-current={univers === p.id ? 'page' : undefined}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={p.trace} /></svg><span class="grand">{p.nom}</span><span class="court" aria-hidden="true">{p.court}</span></a>)}
       </nav>
+      <a class="agit-lien" href={l('agit/')} aria-current={univers === 'agit' ? 'page' : undefined}><span aria-hidden="true">🌱</span><span class="mots">La France qui agit</span></a>
       <a class="rond" href={l('recherche/')} aria-label="Chercher"><Icone nom="loupe" taille={24} /></a>
       <button class="rond" type="button" id="bouton-outils" aria-label="Mes outils : calendrier, dico, déclics, lisibilité"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4" /></svg></button>
     </header>
@@ -50,7 +51,7 @@ const donnees = {
           <p class="petit doux">Dernière mise à jour du site : {dateFr(maj)}.</p>
         </div>
         <ul>
-          <li><a href={l('calendrier/')}>Les dates qui comptent</a></li><li><a href={l('dico/')}>Le dico</a></li><li><a href={l('comparer/')}>Même sujet, différentes solutions</a></li><li><a href={l('chiffres/')}>La France en chiffres</a></li><li><a href={l('joue/')}>Les jeux</a></li><li><a href={l('sources/')}>Toutes les sources</a></li>
+          <li><a href={l('agit/')}>La France qui agit</a></li><li><a href={l('calendrier/')}>Les dates qui comptent</a></li><li><a href={l('dico/')}>Le dico</a></li><li><a href={l('comparer/')}>Même sujet, différentes solutions</a></li><li><a href={l('chiffres/')}>La France en chiffres</a></li><li><a href={l('joue/')}>Les jeux</a></li><li><a href={l('sources/')}>Toutes les sources</a></li>
         </ul>
         <ul>
           <li><a href={l('methode/')}>Notre méthode</a></li><li><a href={l('corrections/')}>Journal des corrections</a></li><li><a href={l('a-propos/')}>À propos</a></li><li><a href={l('a-propos/#erreur')}>Signaler une erreur</a></li>

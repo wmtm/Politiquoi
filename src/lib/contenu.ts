@@ -35,3 +35,13 @@ export const profils = lire('profils.yaml', S.Profils);
 export const calendrier = lire('dates.yaml', S.Dates);
 export const declics = lire('declics.yaml', S.Declics);
 export const vraiFaux = lire('vrai-faux.yaml', S.VraiFaux);
+
+// APERCU=1 construit aussi les textes qui attendent une première lecture.
+const tout = process.env.APERCU === '1';
+const dossier = <T extends z.ZodType<{ id: string; public: boolean }>>(nom: string, schema: T) => readdirSync(join(racine, nom)).filter((f) => f.endsWith('.yaml')).map((f) => lire(`${nom}/${f}`, schema));
+export const tousDossiers = dossier('dossiers', S.Dossier) as z.infer<typeof S.Dossier>[];
+export const toutesInitiatives = dossier('initiatives', S.Initiative) as z.infer<typeof S.Initiative>[];
+const ordre = ['retraite-60', 'medias', 'territoires-zero-chomeur', '1001mots', 'repair-cafe'];
+const rang = (a: { id: string }, b: { id: string }) => ordre.indexOf(a.id) - ordre.indexOf(b.id);
+export const dossiers = tousDossiers.filter((d) => d.public || tout).sort(rang);
+export const initiatives = toutesInitiatives.filter((d) => d.public || tout).sort(rang);

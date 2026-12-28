@@ -1,0 +1,48 @@
+---
+// La section « La France qui agit » : la même sur l'accueil et sur sa page.
+import Dessin from './Dessin.astro';
+import Src from './Src.astro';
+import { initiatives } from '../lib/contenu.ts';
+import { l } from '../lib/liens.ts';
+interface Props { page?: boolean }
+const { page = false } = Astro.props;
+const [une, ...autres] = initiatives;
+const Titre = page ? 'h1' : 'h2';
+---
+<section class="agit" id="agit" aria-labelledby="agit-titre">
+  <Titre id="agit-titre">🌱 La France qui agit</Titre>
+  <p class="devise">Ils ne font pas toujours la une. Pourtant, ils font bouger les choses.</p>
+  {page && <p>La politique, ce n'est pas seulement les élections, les discours et les débats. C'est aussi des citoyens, des associations, des chercheurs, des entrepreneurs et des communautés qui cherchent des solutions concrètes aux problèmes du quotidien. Découvre leurs initiatives, leurs résultats, leurs difficultés et ce que l'on peut en apprendre.</p>}
+  <div class="cartes">
+    <article class="une">
+      <p class="etiquette">Une idée qui mérite d’être connue</p>
+      <Dessin nom={une!.dessin} />
+      <h3><a href={l(`agit/${une!.id}/`)}>{une!.accroche}</a></h3>
+      <p>{une!.accueil.histoire}</p>
+      <p><b class="nombre">{une!.accueil.valeur}</b> {une!.accueil.quoi} <Src ids={une!.accueil.sources} claim={une!.accueil.histoire} /></p>
+      <p><a class="bouton" href={l(`agit/${une!.id}/`)}>Découvrir l’initiative</a></p>
+    </article>
+    {autres.map((i) => (
+      <article>
+        <p class="etiquette">{i.domaine}</p>
+        <h3><a href={l(`agit/${i.id}/`)}>{i.accroche}</a></h3>
+        <p>{i.accueil.histoire}</p>
+        <p><b class="nombre">{i.accueil.valeur}</b> {i.accueil.quoi} <Src ids={i.accueil.sources} claim={i.accueil.quoi} /></p>
+        <p><a href={l(`agit/${i.id}/`)}>{i.titre} : résultats et limites</a></p>
+      </article>
+    ))}
+  </div>
+  {!page && <p><a href={l('agit/')}>Toute La France qui agit</a></p>}
+  {page && <p class="petit">Une sélection de départ, ni un classement ni une recommandation. La carte par territoire viendra plus tard.</p>}
+</section>
+<style>
+  .agit { background: #dfe8d6; padding: clamp(28px, 4vw, 60px) var(--cote); scroll-margin-top: 80px; }
+  .agit > * { max-width: 1180px; margin-inline: auto; } .devise { font-weight: 700; margin-block: 8px 12px; }
+  .cartes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-block: 20px; align-items: start; }
+  .une { grid-column: 1 / -1; } article { background: var(--papier); border-radius: 22px; padding: clamp(18px, 2.6vw, 30px); display: grid; gap: 10px; } article p { margin: 0; }
+  article h3 a { text-decoration: none; } article h3 a:hover { text-decoration: underline; }
+  .une :global(.dessin) { max-height: 190px; width: 100%; }
+  .nombre { display: block; font: 800 clamp(34px, 4.5vw, 52px)/1.05 var(--titre); }
+  .etiquette { font: 700 14px var(--titre); color: #2f4a35; }
+  @media (max-width: 760px) { .cartes { grid-template-columns: minmax(0, 1fr); } }
+</style>

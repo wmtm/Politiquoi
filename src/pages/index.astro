@@ -2,8 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Dessin from '../components/Dessin.astro';
 import Src from '../components/Src.astro';
+import Agit from '../components/Agit.astro';
 import { D } from '../lib/dessins.js';
-import { actus, calendrier, chiffres, debat, fiches, hemicycle, partis, sources, themes, vraiFaux } from '../lib/contenu.ts';
+import { actus, calendrier, chiffres, debat, dossiers, fiches, hemicycle, partis, sources, themes, vraiFaux } from '../lib/contenu.ts';
 import { sieges } from '../lib/comparer.ts';
 import { l, dateFr } from '../lib/liens.ts';
 import { MARQUE } from '../lib/marque.ts';
@@ -90,18 +91,26 @@ const svg = (nom: 'berg') => `<svg class="dessin" viewBox="0 14 300 190" aria-hi
       </section>
     </div>
 
-    <section class="zone fond-encre" id="voter" aria-labelledby="voter-titre">
-      <h2 id="voter-titre" class="rubrique">🗳️ Avant de voter, je veux comprendre.</h2>
-      <p class="chapo">Présidentielle 2027. Six étapes, dans l'ordre que tu veux. Aucun test, aucun conseil de vote.</p>
-      <ol class="etapes">{["Comprendre l'élection", 'Comprendre les enjeux', 'Découvrir candidats et partis', 'Comparer les programmes', 'Examiner les conséquences', 'Préparer sa réflexion'].map((e) => <li><a href={l('voter/')}>{e}</a></li>)}</ol>
-      <p>Tu as les informations. Le choix t'appartient.</p>
-    </section>
-
     <section class="zone teinte-lavande" aria-labelledby="avis">
-      <h2 id="avis" class="rubrique">💬 Et toi, t'en penses quoi ?</h2>
+      <h2 id="avis" class="rubrique">🔥 Les questions qui divisent</h2>
       <div class="debats">
-        {cartes.map((c, i) => (
-          <article class={i ? 'debat' : 'debat large-carte'}>
+        {dossiers.map((d) => (
+          <article class="debat dossier">
+            <div class="corps">
+              <h3><a href={l(`debats/${d.id}/`)}>{d.question}</a></h3>
+              <p><b class="gros">{d.accueil.valeur}</b> {d.accueil.quoi} <Src ids={d.accueil.sources} claim={d.accueil.quoi} /></p>
+              <p><b>Le mécanisme.</b> {d.accueil.mecanisme}</p>
+              <p><b>Un argument.</b> {d.accueil.argument}</p>
+              <p><b>À toi :</b> <em>{d.accueil.apero}</em></p>
+              <p class="meta"><a href={l(`debats/${d.id}/`)}>Le dossier complet</a></p>
+            </div>
+          </article>
+        ))}
+        {!dossiers.some((d) => d.id === 'medias') && (
+          <article class="debat dossier"><div class="corps"><h3>Qui possède nos médias… et qui influence nos opinions ?</h3><p class="meta">En préparation : ce dossier sera mis en ligne après relecture.</p></div></article>
+        )}
+        {cartes.map((c) => (
+          <article class="debat">
             {c.dessin === 'berg' ? <Fragment set:html={svg('berg')} /> : <Dessin nom={c.dessin} />}
             <div class="corps">
               <h3><a href={l(c.vers)}>{c.q}</a></h3>
@@ -117,6 +126,15 @@ const svg = (nom: 'berg') => `<svg class="dessin" viewBox="0 14 300 190" aria-hi
           </article>
         ))}
       </div>
+    </section>
+
+    <Agit />
+
+    <section class="zone fond-encre" id="voter" aria-labelledby="voter-titre">
+      <h2 id="voter-titre" class="rubrique">🗳️ Avant de voter, je veux comprendre.</h2>
+      <p class="chapo">Présidentielle 2027. Six étapes, dans l'ordre que tu veux. Aucun test, aucun conseil de vote.</p>
+      <ol class="etapes">{["Comprendre l'élection", 'Comprendre les enjeux', 'Découvrir candidats et partis', 'Comparer les programmes', 'Examiner les conséquences', 'Préparer sa réflexion'].map((e) => <li><a href={l('voter/')}>{e}</a></li>)}</ol>
+      <p>Tu as les informations. Le choix t'appartient.</p>
     </section>
 
     <section class="zone" aria-labelledby="meme">
@@ -217,8 +235,7 @@ const svg = (nom: 'berg') => `<svg class="dessin" viewBox="0 14 300 190" aria-hi
   .debats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
   .debat { background: var(--papier); border-radius: 18px; overflow: hidden; } .debat .corps { padding: 16px 20px; display: grid; gap: 6px; } .debat p { margin: 0; } .debat h3 { font-size: clamp(22px, 2.2vw, 30px); } .debat details { border-top: var(--bord); }
   .debat :global(.dessin) { aspect-ratio: 300 / 100; width: 100%; background: var(--lin); }
-  .large-carte { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } .large-carte :global(.dessin) { aspect-ratio: auto; height: 100%; }
-  @media (max-width: 800px) { .debats, .large-carte { grid-template-columns: minmax(0, 1fr); } .large-carte :global(.dessin) { height: auto; aspect-ratio: 300 / 140; } }
+  @media (max-width: 800px) { .debats { grid-template-columns: minmax(0, 1fr); } }
   .fond { background: #172b4a; color: #f4f8ff; } .fond a { color: inherit; } .fond :global(.src) { background: #2b446b; color: #e6eeff; }
   .etages { list-style: none; padding: 0; margin: 0; } .etages li { margin: 0; border-bottom: 1.5px solid #f4f8ff40; } .etages summary { font: 700 19px/1.3 var(--titre); } .etages summary span { display: block; margin-left: 1.1em; font: 400 14px var(--texte); opacity: 0.85; }
   .declic { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; align-items: center; } .declic[hidden] { display: none; } .declic h3 { font-size: clamp(26px, 3vw, 40px); } @media (max-width: 700px) { .declic { grid-template-columns: minmax(0, 1fr); } }
@@ -240,6 +257,7 @@ const svg = (nom: 'berg') => `<svg class="dessin" viewBox="0 14 300 190" aria-hi
   .premier .grande { grid-row: auto; } .premier .grande h3 { font-size: clamp(24px, 2.2vw, 32px); } .premier .grande p { font-size: 16px; }
   .autres { margin-top: 10px; } .suite { list-style: none; padding: 0; } .suite li { margin: 0; border-bottom: var(--bord); padding: 9px 0; display: grid; }
   .fond-encre { background: var(--encre); color: var(--creme); } .fond-encre a { color: inherit; }
+  .dossier { grid-column: 1 / -1; } .debat .gros { display: block; font: 800 40px/1.1 var(--titre); }
   .etapes { padding: 0; list-style: none; counter-reset: e; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; } .etapes li { margin: 0; counter-increment: e; } .etapes a { display: block; height: 100%; background: var(--creme); color: var(--encre); border-radius: 14px; padding: 12px; text-decoration: none; font: 700 15px/1.25 var(--titre); } .etapes a::before { content: counter(e); display: block; font: 800 30px var(--titre); color: var(--violet); }
   .meme th, .meme td { overflow-wrap: anywhere; } .meme :global(.src) { white-space: normal; }
   .meme { table-layout: fixed; width: 100%; border-collapse: collapse; margin: 10px 0 16px; background: var(--papier); border-radius: 14px; } .meme th, .meme td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: var(--bord); } .meme th { width: 34%; }

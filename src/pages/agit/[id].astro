@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import Parties from '../../components/Parties.astro';
+import Dessin from '../../components/Dessin.astro';
+import { dossiers, initiatives, sources } from '../../lib/contenu.ts';
+import { l, dateFr } from '../../lib/liens.ts';
+export function getStaticPaths() { return initiatives.map((i) => ({ params: { id: i.id }, props: { i } })); }
+const { i } = Astro.props;
+const debats = dossiers.filter((d) => i.debats.includes(d.id));
+---
+<Base titre={i.titre} description={i.accroche} univers="agit">
+  <header class="tete-i"><div class="lire">
+    <p><a href={l('agit/')}>🌱 La France qui agit</a> · {i.domaine} · {i.portee}</p>
+    <h1>{i.titre}</h1>
+    <p class="intro">{i.accroche}</p>
+    <p class="petit">Mis à jour le {dateFr(i.maj)} · Brouillon non relu. Illustration : pas de photo sans les droits.</p>
+    <div class="image"><Dessin nom={i.dessin} /></div>
+  </div></header>
+  <Parties parties={i.parties} />
+  <section class="suite-i"><div class="lire">
+    <h2>🔍 Découvrir l’initiative</h2>
+    <ul>{i.liens.map((x) => <li><a href={sources.find((s) => s.id === x.source)!.url} rel="noopener">{x.nom}</a></li>)}</ul>
+    <p class="petit">Aucun appel au don ni à l’engagement : à toi de voir.</p>
+    {debats.length > 0 && <p>Le débat lié : {debats.map((d) => <a href={l(`debats/${d.id}/`)}>{d.question}</a>)}</p>}
+    {i.climat && <p>Le dossier lié : <a href={l('les-idees/climat-energie/')}>Climat et énergie</a></p>}
+    <p><a href={l('agit/')}>Toutes les initiatives</a></p>
+  </div></section>
+</Base>
+<style>
+  .tete-i { background: #dfe8d6; padding: clamp(32px, 6vw, 72px) var(--cote); } .tete-i h1 { margin: 10px 0 16px; font-size: clamp(34px, 5.5vw, 62px); } .image { max-width: 320px; margin-top: 18px; }
+  .suite-i { background: #dfe8d6; padding: clamp(32px, 5vw, 64px) var(--cote); } .suite-i ul { margin: 14px 0; }
+</style>

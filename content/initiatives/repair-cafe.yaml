@@ -1,0 +1,237 @@
+{
+ "id": "repair-cafe",
+ "titre": "Repair Café",
+ "accroche": "Et si on réparait nos objets au lieu de les remplacer ?",
+ "domaine": "Environnement et consommation",
+ "portee": "Un réseau international, présent en France",
+ "dessin": "neuf",
+ "statut": "brouillon",
+ "relecteur": null,
+ "maj": "2026-12-28",
+ "public": true,
+ "debats": [],
+ "climat": true,
+ "accueil": {
+  "histoire": "Tu apportes un objet cassé, et des bénévoles essaient de le réparer avec toi.",
+  "valeur": "62 %",
+  "quoi": "de réparations réussies parmi celles saisies en 2024 (données déclarées par les lieux participants).",
+  "sources": [
+   "rc-monitor-2024"
+  ]
+ },
+ "parties": [
+  {
+   "type": "texte",
+   "id": "idee",
+   "titre": "🌱 L’idée en 30 secondes",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Des rencontres gratuites où des bénévoles aident à réparer vêtements, meubles, appareils, vélos ou jouets. On apprend en faisant."
+     ],
+     "sources": [
+      "rc-apropos"
+     ],
+     "classe": "declare"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "probleme",
+   "titre": "🎯 Le problème auquel elle répond",
+   "fond": "f-lin",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Beaucoup d’objets sont jetés alors qu’une réparation simple les ferait durer, et les savoir-faire se perdent. Les chiffres français sur les déchets restent à ajouter."
+     ],
+     "sources": [
+      "rc-apropos"
+     ],
+     "classe": "declare"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "gens",
+   "titre": "👥 Les gens derrière l’idée",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Martine Postma organise le premier Repair Café à Amsterdam le 18 octobre 2009, puis crée une fondation qui aide les groupes locaux depuis 2011. Sur place, ce sont des bénévoles."
+     ],
+     "sources": [
+      "rc-apropos"
+     ],
+     "classe": "declare"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "etapes",
+   "id": "marche",
+   "titre": "🛠️ Comment ça marche ?",
+   "fond": "f-jaune",
+   "etapes": [
+    {
+     "titre": "1. Apporter",
+     "texte": "Un objet cassé, de chez soi.",
+     "sources": [
+      "rc-apropos"
+     ]
+    },
+    {
+     "titre": "2. Réparer ensemble",
+     "texte": "Avec des bénévoles qui ont des outils et des savoir-faire.",
+     "sources": [
+      "rc-apropos"
+     ]
+    },
+    {
+     "titre": "3. Noter",
+     "texte": "Certains lieux saisissent chaque réparation dans le RepairMonitor.",
+     "sources": [
+      "rc-monitor-2024"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "resultats",
+   "id": "resultats",
+   "titre": "📊 Les résultats",
+   "resultats": [
+    {
+     "classe": "declare",
+     "valeur": "Plus de 37 000",
+     "quoi": "réparations saisies en 2024 par 215 Repair Cafés, dont 44 en France.",
+     "sources": [
+      "rc-monitor-2024"
+     ]
+    },
+    {
+     "classe": "declare",
+     "valeur": "62 %",
+     "quoi": "de ces réparations ont réussi. Ce ne sont pas tous les lieux du réseau.",
+     "sources": [
+      "rc-monitor-2024"
+     ]
+    },
+    {
+     "classe": "question",
+     "valeur": "?",
+     "quoi": "tonnes de déchets évitées : aucune évaluation indépendante dans nos sources.",
+     "sources": [
+      "rc-monitor-2024"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "texte",
+   "id": "finance",
+   "titre": "💰 Mais qui finance ?",
+   "fond": "f-lin",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "La fondation internationale cite des soutiens, dont la fondation DOEN, liée à la loterie néerlandaise. Le financement de chaque lieu français reste à documenter."
+     ],
+     "sources": [
+      "rc-financeurs"
+     ],
+     "classe": "declare"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "limites",
+   "titre": "🧊 Les limites et les difficultés",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "Des objets impossibles à réparer",
+     "texte": [
+      "En 2024, les échecs venaient souvent de produits impossibles à ouvrir ou à réparer, et de pièces détachées manquantes."
+     ],
+     "sources": [
+      "rc-monitor-2024"
+     ],
+     "classe": "declare"
+    },
+    {
+     "titre": "Le bénévolat",
+     "texte": [
+      "Le modèle repose sur des bénévoles : l’offre dépend des lieux et des dates."
+     ],
+     "sources": [
+      "rc-apropos"
+     ],
+     "classe": "mecanisme"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "ailleurs",
+   "titre": "🔄 Est-ce que ça pourrait marcher ailleurs ?",
+   "fond": "f-bleu",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Le réseau existe déjà dans des dizaines de pays. Il faut un lieu, des outils et des personnes qui savent réparer."
+     ],
+     "sources": [
+      "rc-apropos"
+     ],
+     "classe": "declare"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "apprend",
+   "titre": "💬 Ce que ça nous apprend",
+   "fond": "f-rose",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Réparer relève-t-il d’un geste individuel, de la conception des produits, ou des deux ?"
+     ],
+     "sources": [
+      "rc-monitor-2024"
+     ],
+     "classe": "question"
+    }
+   ],
+   "replie": false
+  }
+ ],
+ "liens": [
+  {
+   "nom": "Le site de Repair Café",
+   "source": "rc-apropos"
+  },
+  {
+   "nom": "Les résultats 2024 du RepairMonitor (PDF)",
+   "source": "rc-monitor-2024"
+  }
+ ]
+}
