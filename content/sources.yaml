@@ -1430,3 +1430,27 @@
   publie_le: '2026-11-24'
   consulte_le: '2026-12-28'
   lecture: original
+- id: hor-prog-sante
+  titre: "Santé : le programme"
+  editeur: Campagne d’Édouard Philippe
+  type: parti
+  url: https://www.edouardphilippe.fr/programme/sante
+  publie_le: '2026-11-30'
+  consulte_le: '2026-12-28'
+  lecture: original
+- id: hor-prog-logement
+  titre: "Logement : le programme"
+  editeur: Campagne d’Édouard Philippe
+  type: parti
+  url: https://www.edouardphilippe.fr/programme/logement
+  publie_le: '2026-11-20'
+  consulte_le: '2026-12-28'
+  lecture: original
+- id: ozap-cnews-recours
+  titre: "Amende record de l’Arcom contre CNews : la chaîne annonce un recours devant le Conseil d’État"
+  editeur: Puremédias
+  type: presse
+  url: https://www.ozap.com/actu/amende-record-de-larcom-contre-cnews-la-chaine-conteste-la-sanction-et-annonce-un-recours-devant-le-conseil-detat/658454
+  publie_le: '2026-12-14'
+  consulte_le: '2026-12-28'
+  lecture: original

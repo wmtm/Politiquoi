@@ -438,9 +438,10 @@
      "valeur": "650 000 €",
      "quoi": "d’amendes prononcées le 14 décembre 2026",
      "pourquoi": "Deux sanctions distinctes : 400 000 et 250 000 euros.",
-     "meta": "Les éventuels recours ne sont pas connus à la date de ce dossier.",
+     "meta": "CNews a annoncé qu’elle contestera ces décisions devant le Conseil d’État.",
      "sources": [
-      "fi-arcom-650k"
+      "fi-arcom-650k",
+      "ozap-cnews-recours"
      ],
      "classe": "fait"
     }
