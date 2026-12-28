@@ -1,0 +1,689 @@
+{
+ "id": "medias",
+ "titre": "Qui possède nos médias… et qui influence nos opinions ?",
+ "question": "Qui possède nos médias… et qui influence nos opinions ?",
+ "statut": "brouillon",
+ "relecteur": null,
+ "maj": "2026-12-28",
+ "public": true,
+ "accueil": {
+  "valeur": "31,03 %",
+  "quoi": "du capital de Louis Hachette Group (Europe 1, JDD) au groupe Bolloré, fin 2025.",
+  "mecanisme": "Un actionnaire peut peser sans détenir la majorité : il faut regarder aussi les droits de vote et la direction.",
+  "argument": "Une ligne éditoriale affirmée relève de la liberté d’expression ; la loi exige pourtant le pluralisme à la télévision et à la radio.",
+  "apero": "Un média peut-il avoir une opinion et rester honnête sur les faits ?",
+  "sources": [
+   "lhg-ra-2025",
+   "ce-pluralisme-2024"
+  ]
+ },
+ "initiatives": [],
+ "pont": "Les initiatives d’éducation aux médias et de journalisme indépendant restent à rechercher.",
+ "parties": [
+  {
+   "type": "texte",
+   "id": "bref",
+   "titre": "⚡ Le débat en 30 secondes",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "En France, plusieurs grands médias appartiennent à de grands groupes privés ; d’autres sont publics ou indépendants. Vincent Bolloré est le cas le plus discuté.",
+      "Posséder un média, le diriger et influencer son public sont trois choses différentes. Ce dossier les sépare."
+     ],
+     "sources": [
+      "lhg-ra-2025",
+      "senat-concentration-2022"
+     ]
+    }
+   ],
+   "replie": false,
+   "court": "⚡ En bref"
+  },
+  {
+   "type": "texte",
+   "id": "pourquoi",
+   "titre": "🔥 Pourquoi on en parle ?",
+   "fond": "f-jaune",
+   "blocs": [
+    {
+     "titre": "12 juin 2026",
+     "texte": [
+      "L’Arcom, le régulateur, met CNews en demeure sur le pluralisme des opinions en mars 2025."
+     ],
+     "sources": [
+      "arcom-cnews-2026"
+     ],
+     "classe": "fait"
+    },
+    {
+     "titre": "3 septembre 2026",
+     "texte": [
+      "Le fondateur de Frontières annonce que Lagardère News prend 25 % de son média."
+     ],
+     "sources": [
+      "fi-frontieres"
+     ],
+     "classe": "opinion"
+    },
+    {
+     "titre": "14 décembre 2026",
+     "texte": [
+      "L’Arcom inflige à CNews deux amendes d’un total de 650 000 euros, pour des séquences sur la guerre en Ukraine et sur la Palestine."
+     ],
+     "sources": [
+      "fi-arcom-650k"
+     ],
+     "classe": "fait"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "bases",
+   "titre": "🎒 Les bases pour comprendre",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "Posséder n’est pas diriger",
+     "texte": [
+      "Un actionnaire détient une part du capital. Les droits de vote disent son poids en assemblée. Le contrôle est la capacité de décider. La direction de la rédaction choisit les contenus."
+     ],
+     "sources": [
+      "lhg-ra-2025",
+      "fi-canal-controle"
+     ]
+    },
+    {
+     "titre": "Ce que la loi demande aux chaînes",
+     "texte": [
+      "La loi de 1986 impose aux chaînes l’honnêteté, le pluralisme et l’indépendance de l’information ; l’Arcom veille à leur respect. Depuis 2024, le pluralisme ne se compte pas seulement en temps de parole des politiques : chroniqueurs, animateurs et invités comptent aussi."
+     ],
+     "sources": [
+      "ce-pluralisme-2024"
+     ]
+    },
+    {
+     "titre": "Mise en garde, mise en demeure, sanction, recours",
+     "texte": [
+      "La mise en garde est un avertissement. La mise en demeure est un ordre formel de se conformer : un nouveau manquement peut ouvrir une procédure de sanction. La sanction peut être une amende. La chaîne peut la contester devant le Conseil d’État."
+     ],
+     "sources": [
+      "fi-arcom-garde-2024",
+      "arcom-cnews-2026",
+      "fi-arcom-200k"
+     ]
+    },
+    {
+     "titre": "Info, commentaire, éditorial",
+     "texte": [
+      "Une information rapporte un fait vérifiable. Un commentaire l’interprète. Un éditorial défend le point de vue de son auteur ou du média. Un même programme peut mêler les trois."
+     ],
+     "sources": [
+      "arcom-cnews-2026"
+     ]
+    }
+   ],
+   "replie": true,
+   "court": "🎒 Les bases"
+  },
+  {
+   "type": "carte-medias",
+   "id": "carte",
+   "titre": "🗺️ Qui possède quoi ?",
+   "court": "🗺️ Qui possède quoi ?",
+   "intro": "Une sélection de grands acteurs, pas tous les médias français. Les dates des informations diffèrent : elles sont indiquées sur chaque fiche.",
+   "groupes": [
+    {
+     "id": "canal",
+     "nom": "Canal+",
+     "famille": "Groupe privé",
+     "lien": "Société cotée autonome depuis la scission de Vivendi fin 2024. Le groupe Bolloré détient environ 30 % de son capital. Canal+ dit ne pas être « contrôlé » par lui, tout en le désignant comme actionnaire de référence.",
+     "medias": [
+      {
+       "nom": "CNews",
+       "genre": "Télévision d’information"
+      },
+      {
+       "nom": "Canal+",
+       "genre": "Télévision"
+      }
+     ],
+     "au": "2026",
+     "sources": [
+      "ps-canal-30",
+      "fi-canal-controle"
+     ]
+    },
+    {
+     "id": "lhg",
+     "nom": "Louis Hachette Group",
+     "famille": "Groupe privé",
+     "lien": "Groupe Bolloré : 31,03 % du capital et 31,05 % des droits de vote au 31 décembre 2025. Louis Hachette détient 66,29 % de Lagardère SA.",
+     "medias": [
+      {
+       "nom": "Europe 1",
+       "genre": "Radio"
+      },
+      {
+       "nom": "Europe 2, RFM",
+       "genre": "Radios musicales"
+      },
+      {
+       "nom": "Le Journal du Dimanche, JDNews",
+       "genre": "Presse"
+      },
+      {
+       "nom": "Frontières (25 %, annoncé en septembre 2026)",
+       "genre": "Média en ligne"
+      }
+     ],
+     "au": "31 décembre 2025 (Frontières : 3 septembre 2026)",
+     "sources": [
+      "lhg-ra-2025",
+      "lag-news",
+      "fi-frontieres"
+     ]
+    },
+    {
+     "id": "tf1",
+     "nom": "Bouygues (groupe TF1)",
+     "famille": "Groupe privé",
+     "lien": "Bouygues est l’actionnaire principal de TF1. TF1 a annoncé en décembre 2026 un projet d’achat de M6, envisagé pour 2028 et non réalisé.",
+     "medias": [
+      {
+       "nom": "TF1, LCI",
+       "genre": "Télévision"
+      }
+     ],
+     "au": "10 décembre 2026",
+     "sources": [
+      "fi-tf1-m6"
+     ]
+    },
+    {
+     "id": "m6",
+     "nom": "RTL Group (groupe M6)",
+     "famille": "Groupe privé",
+     "lien": "RTL Group est l’actionnaire de référence de M6.",
+     "medias": [
+      {
+       "nom": "M6",
+       "genre": "Télévision"
+      },
+      {
+       "nom": "RTL",
+       "genre": "Radio"
+      }
+     ],
+     "au": "10 décembre 2026",
+     "sources": [
+      "fi-tf1-m6"
+     ]
+    },
+    {
+     "id": "cma",
+     "nom": "CMA Media (groupe CMA CGM)",
+     "famille": "Groupe privé",
+     "lien": "Branche médias de l’armateur CMA CGM, dirigé par Rodolphe Saadé. Elle est aussi entrée au capital de M6 fin 2022.",
+     "medias": [
+      {
+       "nom": "BFMTV",
+       "genre": "Télévision d’information"
+      },
+      {
+       "nom": "RMC",
+       "genre": "Radio et télévision"
+      },
+      {
+       "nom": "La Provence, Corse Matin, La Tribune",
+       "genre": "Presse"
+      },
+      {
+       "nom": "Brut",
+       "genre": "Média en ligne"
+      }
+     ],
+     "au": "depuis l’été 2024",
+     "sources": [
+      "fi-cma"
+     ]
+    },
+    {
+     "id": "lvmh",
+     "nom": "LVMH",
+     "famille": "Groupe privé",
+     "lien": "LVMH, dirigé par Bernard Arnault, possède le groupe Les Échos-Le Parisien.",
+     "medias": [
+      {
+       "nom": "Les Échos, Le Parisien",
+       "genre": "Presse"
+      }
+     ],
+     "au": "2022",
+     "sources": [
+      "senat-concentration-2022"
+     ]
+    },
+    {
+     "id": "dassault",
+     "nom": "Dassault",
+     "famille": "Groupe privé",
+     "lien": "Le groupe Dassault a conservé Le Figaro et ses déclinaisons.",
+     "medias": [
+      {
+       "nom": "Le Figaro, Figaro Magazine",
+       "genre": "Presse"
+      }
+     ],
+     "au": "2022",
+     "sources": [
+      "senat-concentration-2022"
+     ]
+    },
+    {
+     "id": "lemonde",
+     "nom": "Groupe Le Monde",
+     "famille": "Indépendance encadrée",
+     "lien": "En 2024, Xavier Niel a placé ses actions dans un fonds de dotation où siège notamment la rédaction, et qui ne peut pas revendre le groupe sans l’accord des journalistes.",
+     "medias": [
+      {
+       "nom": "Le Monde, Le Nouvel Obs",
+       "genre": "Presse"
+      }
+     ],
+     "au": "fonds créé en 2024",
+     "sources": [
+      "ina-lemonde"
+     ]
+    },
+    {
+     "id": "mediapart",
+     "nom": "Mediapart",
+     "famille": "Indépendant",
+     "lien": "Détenu à 100 % depuis 2019 par le Fonds pour une presse libre, un fonds à but non lucratif. Financé par ses abonnés.",
+     "medias": [
+      {
+       "nom": "Mediapart",
+       "genre": "Média en ligne"
+      }
+     ],
+     "au": "2022",
+     "sources": [
+      "senat-concentration-2022"
+     ]
+    },
+    {
+     "id": "public",
+     "nom": "Audiovisuel public",
+     "famille": "Service public",
+     "lien": "Financé par de l’argent public. Son financement et sa neutralité ont fait l’objet d’une commission d’enquête parlementaire en 2026, dont les conclusions sont débattues.",
+     "medias": [
+      {
+       "nom": "France Télévisions",
+       "genre": "Télévision"
+      },
+      {
+       "nom": "Radio France",
+       "genre": "Radio"
+      }
+     ],
+     "au": "avril 2026",
+     "sources": [
+      "lcp-audiovisuel-2026"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "frise",
+   "id": "histoire",
+   "titre": "🕰️ Comment on en est arrivé là",
+   "court": "🕰️ Histoire",
+   "etapes": [
+    {
+     "date": "2016",
+     "texte": "Grève à i-Télé, devenue ensuite CNews, sur l’indépendance de la rédaction.",
+     "sources": [
+      "rsf-itele-2016"
+     ]
+    },
+    {
+     "date": "2021",
+     "texte": "Grève à Europe 1 ; des dizaines de journalistes partent ensuite.",
+     "sources": [
+      "ps-europe1-2022"
+     ]
+    },
+    {
+     "date": "2022",
+     "texte": "Devant le Sénat, Vincent Bolloré décrit un intérêt « uniquement économique ».",
+     "sources": [
+      "fi-bollore-2022"
+     ]
+    },
+    {
+     "date": "2023",
+     "texte": "Au JDD, 40 jours de grève contre la nomination de Geoffroy Lejeune, venu de Valeurs actuelles.",
+     "sources": [
+      "fi-jdd-2023"
+     ]
+    },
+    {
+     "date": "2024",
+     "texte": "Le Conseil d’État demande à l’Arcom de contrôler plus largement le pluralisme. L’Arcom adresse une mise en garde à CNews.",
+     "sources": [
+      "ce-pluralisme-2024",
+      "fi-arcom-garde-2024"
+     ]
+    },
+    {
+     "date": "2024",
+     "texte": "Vivendi se scinde : Canal+ et Louis Hachette Group deviennent des sociétés distinctes.",
+     "sources": [
+      "lhg-ra-2025",
+      "fi-canal-controle"
+     ]
+    },
+    {
+     "date": "2026",
+     "texte": "Mise en demeure (juin), amende de 200 000 euros (juillet), puis de 650 000 euros (décembre).",
+     "sources": [
+      "arcom-cnews-2026",
+      "fi-arcom-200k",
+      "fi-arcom-650k"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "chiffres",
+   "id": "chiffres",
+   "titre": "📊 Les chiffres qui comptent",
+   "court": "📊 Chiffres",
+   "chiffres": [
+    {
+     "valeur": "31,03 %",
+     "quoi": "du capital de Louis Hachette Group détenus par le groupe Bolloré",
+     "pourquoi": "31,05 % des droits de vote. Ce n’est pas la majorité, mais c’est de loin le premier actionnaire déclaré.",
+     "meta": "Au 31 décembre 2025 · source : l’entreprise",
+     "sources": [
+      "lhg-ra-2025"
+     ],
+     "classe": "fait"
+    },
+    {
+     "valeur": "168 heures",
+     "quoi": "de programmes de CNews regardées par l’Arcom",
+     "pourquoi": "Les émissions les plus suivies de mars 2025.",
+     "meta": "Un échantillon : il ne décrit ni toute l’année ni toute la chaîne.",
+     "sources": [
+      "arcom-cnews-2026"
+     ],
+     "classe": "fait"
+    },
+    {
+     "valeur": "Plus de 3/4",
+     "quoi": "des séquences sur plusieurs grands thèmes montraient des points de vue convergents",
+     "pourquoi": "C’est l’évaluation de l’Arcom qui fonde la mise en demeure.",
+     "meta": "Mars 2025, échantillon ci-dessus. La chaîne a saisi le Conseil d’État.",
+     "sources": [
+      "arcom-cnews-2026"
+     ],
+     "classe": "fait"
+    },
+    {
+     "valeur": "650 000 €",
+     "quoi": "d’amendes prononcées le 14 décembre 2026",
+     "pourquoi": "Deux sanctions distinctes : 400 000 et 250 000 euros.",
+     "meta": "Les éventuels recours ne sont pas connus à la date de ce dossier.",
+     "sources": [
+      "fi-arcom-650k"
+     ],
+     "classe": "fait"
+    }
+   ]
+  },
+  {
+   "type": "arguments",
+   "id": "arguments",
+   "titre": "💬 Les arguments qui méritent d’être entendus",
+   "court": "💬 Arguments",
+   "camps": [
+    "Pour des identités éditoriales et l’investissement privé",
+    "Sur les risques de la concentration"
+   ],
+   "arguments": [
+    {
+     "camp": 0,
+     "titre": "Une ligne éditoriale, c’est la liberté d’expression",
+     "nature": "Valeurs",
+     "raison": "Des médias différents, c’est plus de choix pour le public.",
+     "preuve": "Vincent Bolloré défend des médias « libres », qui « déplaisent » pour cette raison.",
+     "limite": "À la télévision et à la radio, les fréquences sont limitées et la loi impose le pluralisme.",
+     "contre": "La liberté d’un actionnaire n’est pas celle d’une rédaction.",
+     "sources": [
+      "fi-bollore-2026",
+      "ce-pluralisme-2024"
+     ]
+    },
+    {
+     "camp": 0,
+     "titre": "Il faut bien quelqu’un pour investir",
+     "nature": "Faits et prévisions",
+     "raison": "Des médias fragiles ont besoin de capitaux.",
+     "preuve": "Le Sénat a documenté les difficultés des groupes de presse indépendants. Vincent Bolloré a présenté les médias comme un secteur rentable et son intérêt comme économique.",
+     "limite": "L’argument ne dit pas quelles garanties accompagnent l’argent.",
+     "contre": "Abonnements, fondations et argent public sont d’autres modèles, avec leurs propres dépendances.",
+     "sources": [
+      "senat-concentration-2022",
+      "fi-bollore-2022"
+     ]
+    },
+    {
+     "camp": 1,
+     "titre": "L’indépendance des rédactions",
+     "nature": "Faits et valeurs",
+     "raison": "Quand une rédaction s’oppose à un changement de direction, elle peut partir en masse.",
+     "preuve": "Grèves à i-Télé (2016) et au JDD (2023), départs à Europe 1 (2021).",
+     "limite": "Une grève montre un conflit, pas à elle seule une intervention de l’actionnaire.",
+     "contre": "Vincent Bolloré affirme : « Je n’interviens pas. »",
+     "sources": [
+      "rsf-itele-2016",
+      "fi-jdd-2023",
+      "ps-europe1-2022",
+      "fi-bollore-2026"
+     ]
+    },
+    {
+     "camp": 1,
+     "titre": "Le pluralisme à l’antenne",
+     "nature": "Décision du régulateur",
+     "raison": "Une chaîne qui répète les mêmes points de vue réduit la diversité offerte au public.",
+     "preuve": "Mise en demeure de juin 2026, après examen de 168 heures de programmes.",
+     "limite": "Elle porte sur un mois et un échantillon ; elle est contestée devant le Conseil d’État.",
+     "contre": "En 2024, l’Arcom n’avait prononcé qu’une mise en garde ; les règles d’évaluation ont changé depuis.",
+     "sources": [
+      "arcom-cnews-2026",
+      "fi-arcom-garde-2024",
+      "ce-pluralisme-2024"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "texte",
+   "id": "penses",
+   "titre": "L’argument auquel tu n’avais pas pensé",
+   "fond": "f-rose",
+   "blocs": [
+    {
+     "titre": "Compter le temps de parole des politiques ne suffit pas",
+     "texte": [
+      "Un débat sans aucun élu peut pencher fortement d’un côté. C’est pourquoi le Conseil d’État demande de regarder aussi les chroniqueurs, animateurs et invités. Objection : classer les opinions d’un intervenant est plus difficile et plus discutable que chronométrer un député."
+     ],
+     "sources": [
+      "ce-pluralisme-2024"
+     ],
+     "classe": "mecanisme"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "trompe",
+   "titre": "Les chiffres qui trompent",
+   "fond": "f-lin",
+   "blocs": [
+    {
+     "titre": "Une étude n’est pas une décision",
+     "texte": [
+      "Reporters sans frontières a analysé plus de 700 000 bandeaux de quatre chaînes en mars 2025 et accuse CNews de contourner les règles. L’Arcom a dit ne pas obtenir les mêmes résultats sur ces « rattrapages nocturnes » ; RSF maintient les siens. RSF est aussi partie à des recours contre la chaîne."
+     ],
+     "sources": [
+      "fi-rsf-etude"
+     ],
+     "classe": "contraste"
+    },
+    {
+     "titre": "Un média n’est pas tout un public",
+     "texte": [
+      "Regarder une chaîne ne veut pas dire voter d’une façon donnée. Ce dossier ne s’appuie sur aucune étude qui établirait un effet sur le vote."
+     ],
+     "sources": [
+      "fi-rsf-etude"
+     ],
+     "classe": "question"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "reponses",
+   "titre": "Ce que répondent les intéressés",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "Vincent Bolloré",
+     "texte": [
+      "En mars 2026, devant des députés, il dit ne pas intervenir dans les contenus, défend des médias « libres » et accuse l’Arcom d’avoir « confisqué » C8, dont la fréquence n’a pas été reconduite début 2025."
+     ],
+     "sources": [
+      "fi-bollore-2026"
+     ],
+     "classe": "opinion"
+    },
+    {
+     "titre": "CNews",
+     "texte": [
+      "Après l’amende de juillet 2026, la chaîne a indiqué déposer un recours devant le Conseil d’État."
+     ],
+     "sources": [
+      "fi-arcom-200k"
+     ],
+     "classe": "fait"
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "cache",
+   "titre": "🧊 La face cachée",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "La concentration ne concerne pas un seul propriétaire",
+     "texte": [
+      "Bouygues, CMA CGM, LVMH et Dassault possèdent aussi de grands médias : la question des garanties se pose pour chacun."
+     ],
+     "sources": [
+      "senat-concentration-2022",
+      "fi-cma",
+      "fi-tf1-m6"
+     ],
+     "classe": "fait"
+    },
+    {
+     "titre": "Qui paie oriente aussi les contraintes",
+     "texte": [
+      "Publicité, abonnements, actionnaire ou argent public : chaque modèle crée ses propres dépendances."
+     ],
+     "sources": [
+      "senat-concentration-2022"
+     ],
+     "classe": "mecanisme"
+    }
+   ],
+   "replie": true,
+   "court": "🧊 Face cachée"
+  },
+  {
+   "type": "texte",
+   "id": "incertain",
+   "titre": "❔ Ce qu’on ne sait pas encore",
+   "fond": "f-lin",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "L’issue des recours devant le Conseil d’État.",
+      "L’effet des médias sur les votes.",
+      "La situation récente de certains actionnariats : plusieurs fiches datent de 2022.",
+      "Une comparaison de la couverture d’un même fait par plusieurs médias reste à faire."
+     ],
+     "sources": [
+      "arcom-cnews-2026"
+     ],
+     "classe": "question"
+    }
+   ],
+   "replie": false,
+   "court": "❔ Incertitudes"
+  },
+  {
+   "type": "texte",
+   "id": "retenir",
+   "titre": "💡 Ce que tu peux retenir",
+   "fond": "f-jaune",
+   "blocs": [
+    {
+     "titre": "",
+     "texte": [
+      "Capital, droits de vote, contrôle et direction éditoriale sont quatre choses différentes.",
+      "Une décision de l’Arcom, une étude d’ONG et une opinion n’ont pas le même poids.",
+      "Une ligne politique ne prouve pas à elle seule qu’une information est fausse."
+     ],
+     "sources": [
+      "lhg-ra-2025",
+      "fi-rsf-etude"
+     ]
+    }
+   ],
+   "replie": false
+  },
+  {
+   "type": "texte",
+   "id": "apero",
+   "titre": "☕ La question de l’apéro",
+   "fond": "",
+   "blocs": [
+    {
+     "titre": "Un média peut-il avoir une opinion et rester honnête sur les faits ?",
+     "texte": [
+      "Et quelles garanties voudrais-tu pour une rédaction, quel que soit le propriétaire ?"
+     ],
+     "sources": [
+      "ce-pluralisme-2024"
+     ],
+     "classe": "question"
+    }
+   ],
+   "replie": false
+  }
+ ]
+}

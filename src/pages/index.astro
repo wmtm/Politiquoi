@@ -106,9 +106,6 @@ const svg = (nom: 'berg') => `<svg class="dessin" viewBox="0 14 300 190" aria-hi
             </div>
           </article>
         ))}
-        {!dossiers.some((d) => d.id === 'medias') && (
-          <article class="debat dossier"><div class="corps"><h3>Qui possède nos médias… et qui influence nos opinions ?</h3><p class="meta">En préparation : ce dossier sera mis en ligne après relecture.</p></div></article>
-        )}
         {cartes.map((c) => (
           <article class="debat">
             {c.dessin === 'berg' ? <Fragment set:html={svg('berg')} /> : <Dessin nom={c.dessin} />}
