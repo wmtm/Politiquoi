@@ -1454,3 +1454,27 @@
   publie_le: '2026-12-14'
   consulte_le: '2026-12-28'
   lecture: original
+- id: ce-creches-2016
+  titre: "Installation de crèches de Noël par les personnes publiques"
+  editeur: Conseil d’État
+  type: institution
+  url: https://www.conseil-etat.fr/site/actualites/installation-de-creches-de-noel-par-les-personnes-publiques
+  publie_le: '2016-11-09'
+  consulte_le: '2026-12-29'
+  lecture: original
+- id: landot-creches-2026
+  titre: "Crèches de Noël en mairie : le déféré-laïcité reste aux anges"
+  editeur: Blog juridique Landot avocats
+  type: editorial
+  url: https://blog.landot-avocats.net/2026/12/28/creches-de-noel-en-mairie-le-defere-laicite-reste-aux-anges-le-refere-suspension-sort-parfois-du-purgatoire-et-la-rfgp-attend-au-jugement-dernier/
+  publie_le: '2026-12-28'
+  consulte_le: '2026-12-29'
+  lecture: original
+- id: cath-istres-2026
+  titre: "Crèche de Noël à la mairie d’Istres : la justice déboute ses opposants"
+  editeur: cath.ch
+  type: presse
+  url: https://cath.ch/newsf/creche-de-noel-a-la-mairie-francaise-distres-la-justice-deboute-ses-opposants-2026-12-21
+  publie_le: '2026-12-21'
+  consulte_le: '2026-12-29'
+  lecture: original

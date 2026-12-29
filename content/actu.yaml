@@ -52,3 +52,27 @@
     - "Les mesures que le Conseil constitutionnel pourrait retirer."
     - "Les règles qui s'appliqueront au 1er janvier."
   suite: "La décision du Conseil constitutionnel. Tu n'as rien à faire."
+- id: creches-mairies
+  question: 'Crèches de Noël : ont-elles leur place à la mairie ?'
+  dessin: salle
+  date: '2026-12-17'
+  titre: 'Crèches en mairie : des décisions de justice différentes'
+  statut: brouillon
+  relecteur: null
+  resume: Il ne s’agit pas des sapins ou des guirlandes, mais des crèches, qui représentent la naissance de Jésus. En décembre 2026, des juges saisis en urgence ont fait retirer l’une et laissé d’autres en place.
+  sources:
+  - ce-creches-2016
+  - landot-creches-2026
+  - cath-istres-2026
+  passe: Le 17 décembre, le tribunal administratif d’Orléans a suspendu la crèche de la mairie de Vierzon et ordonné son retrait. Le même jour, celui de Marseille a laissé en place la crèche de la mairie d’Istres. D’autres demandes ont été rejetées à Carcassonne et à Nomexy, faute d’urgence.
+  pourquoi: La loi de 1905 interdit les signes religieux sur les emplacements publics. En 2016, le Conseil d’État a jugé qu’une crèche peut aussi être une décoration de fête. Dans une mairie, elle n’est en principe pas permise, sauf circonstances particulières lui donnant un caractère culturel, artistique ou festif, par exemple un usage local.
+  concerne: 'Les communes et leurs habitants. L’Alsace-Moselle est un cas à part : la loi de 1905 ne s’y applique pas.'
+  debat: Pour les uns, la crèche est une tradition culturelle et festive. Pour les autres, une mairie doit rester neutre envers toutes les religions.
+  confirme:
+  - Dans la rue, une crèche est en principe permise pendant les fêtes, sauf prosélytisme
+  - Dans une mairie, elle est en principe interdite, avec des exceptions jugées au cas par cas
+  - Les juges saisis en urgence n’apprécient pas tous l’urgence de la même façon
+  incertain:
+  - 'Ce que diront les juges sur le fond : une décision en urgence n’est pas un jugement définitif'
+  - 'Si la crèche de Vierzon a bien été retirée : nous ne l’avons pas vérifié'
+  suite: Les jugements sur le fond, rendus bien après les fêtes.
